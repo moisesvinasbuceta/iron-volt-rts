@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>IRON VOLT v0.3 — Demo Pública RTS</title>
+  <title>IRON VOLT v0.4 — Yermo Rojo RTS</title>
   <style>
     *, *::before, *::after { box-sizing: border-box; user-select: none; -webkit-user-select: none; }
     html, body {
       margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden;
-      background: #0c0f13; color: #e2e8f0;
+      background: #0b0e12; color: #e2e8f0;
       font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
       font-size: 13px;
     }
@@ -16,39 +16,37 @@
     .hidden { display: none !important; }
     .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
 
-    /* LAYOUT */
-    #viewportContainer { position: relative; flex: 1; height: 100%; overflow: hidden; background: #12100e; min-width: 0; }
-    #gameCanvas { display: block; width: 100%; height: 100%; cursor: crosshair; image-rendering: pixelated; }
+    #viewportContainer { position: relative; flex: 1; height: 100%; overflow: hidden; background: #14100d; min-width: 0; }
+    #gameCanvas { display: block; width: 100%; height: 100%; cursor: crosshair; }
 
     .hud-panel {
-      width: 288px; height: 100%; flex-shrink: 0; display: flex; flex-direction: column;
+      width: 298px; height: 100%; flex-shrink: 0; display: flex; flex-direction: column;
       position: relative; z-index: 20;
-      background: linear-gradient(180deg, #1b2029 0%, #10141a 100%);
-      border-left: 2px solid #3c4758;
+      background: linear-gradient(180deg, #1a2029 0%, #0f1319 100%);
+      border-left: 2px solid #414d60;
       box-shadow: inset 1px 0 0 rgba(255,255,255,0.06);
     }
-    @media (max-width: 780px) { .hud-panel { width: 242px; } }
+    @media (max-width: 780px) { .hud-panel { width: 248px; } }
 
     .scanlines {
       position: absolute; inset: 0; pointer-events: none;
-      background: repeating-linear-gradient(0deg, rgba(0,0,0,0.08) 0px, rgba(0,0,0,0.08) 1px, transparent 1px, transparent 3px);
+      background: repeating-linear-gradient(0deg, rgba(0,0,0,0.07) 0px, rgba(0,0,0,0.07) 1px, transparent 1px, transparent 3px);
     }
 
-    /* BUTTONS */
     .metal-btn {
-      background: linear-gradient(180deg, #2b3442 0%, #1b212b 100%);
-      border: 1px solid #465367; color: #e2e8f0; border-radius: 4px;
+      background: linear-gradient(180deg, #2a3342 0%, #1a202a 100%);
+      border: 1px solid #475468; color: #e2e8f0; border-radius: 4px;
       cursor: pointer; font-weight: 700; font-size: 12px; padding: 5px 8px;
       transition: border-color 0.1s, background 0.1s, box-shadow 0.1s;
     }
     .metal-btn:hover:not(:disabled) {
       border-color: #f59e0b;
-      background: linear-gradient(180deg, #384456 0%, #242c39 100%);
+      background: linear-gradient(180deg, #374356 0%, #242d3b 100%);
     }
-    .metal-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .metal-btn:disabled { opacity: 0.42; cursor: not-allowed; }
     .metal-btn.active {
       border-color: #38bdf8;
-      box-shadow: 0 0 10px rgba(56,189,248,0.38), inset 0 0 8px rgba(56,189,248,0.18);
+      box-shadow: 0 0 10px rgba(56,189,248,0.4), inset 0 0 8px rgba(56,189,248,0.18);
     }
     .metal-btn.ready {
       border-color: #22c55e;
@@ -61,8 +59,8 @@
     .primary-btn {
       background: linear-gradient(180deg, #fbbf24 0%, #d97706 100%);
       border: 1px solid #fde68a; color: #0f172a; font-weight: 900;
-      letter-spacing: 0.06em; padding: 10px 22px; border-radius: 5px;
-      font-size: 14px; cursor: pointer; box-shadow: 0 4px 16px rgba(245,158,11,0.35);
+      letter-spacing: 0.06em; padding: 10px 24px; border-radius: 5px;
+      font-size: 14px; cursor: pointer; box-shadow: 0 4px 18px rgba(245,158,11,0.42);
     }
     .primary-btn:hover { filter: brightness(1.1); }
 
@@ -74,74 +72,85 @@
     .top-bar-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
     .bar-pill {
       pointer-events: auto; display: flex; align-items: center; gap: 8px;
-      background: rgba(16, 21, 30, 0.92); border: 1px solid #3f4d61;
-      padding: 5px 10px; border-radius: 5px; box-shadow: 0 4px 14px rgba(0,0,0,0.45);
+      background: rgba(15, 20, 28, 0.93); border: 1px solid #415066;
+      padding: 5px 10px; border-radius: 5px; box-shadow: 0 4px 14px rgba(0,0,0,0.5);
     }
     .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
     #activePerksBar { pointer-events: auto; display: flex; flex-wrap: wrap; gap: 5px; }
     .perk-badge {
-      background: rgba(18, 25, 36, 0.92); border: 1px solid rgba(245,158,11,0.65);
+      background: rgba(18, 25, 36, 0.94); border: 1px solid rgba(245,158,11,0.7);
       color: #fde68a; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 700;
     }
 
-    /* ALERT BANNER */
     #alertBanner {
       position: absolute; top: 58px; left: 50%; transform: translateX(-50%); z-index: 22;
       pointer-events: none; transition: opacity 0.25s; opacity: 0;
     }
     #alertBannerInner {
-      background: rgba(18, 23, 32, 0.96); border: 2px solid #f59e0b; color: #fcd34d;
+      background: rgba(16, 21, 30, 0.96); border: 2px solid #f59e0b; color: #fcd34d;
       padding: 7px 18px; border-radius: 5px; font-weight: 900; letter-spacing: 0.1em;
-      font-size: 12px; text-transform: uppercase; box-shadow: 0 8px 28px rgba(0,0,0,0.6);
+      font-size: 12px; text-transform: uppercase; box-shadow: 0 8px 28px rgba(0,0,0,0.65);
       white-space: nowrap;
     }
 
-    /* BOTTOM SELECTION BAR */
     #selectionBar {
-      position: absolute; bottom: 8px; left: 8px; right: 8px; max-width: 660px; z-index: 10;
-      background: rgba(16, 21, 30, 0.93); border: 1px solid #3f4d61; border-radius: 5px;
+      position: absolute; bottom: 8px; left: 8px; right: 8px; max-width: 670px; z-index: 10;
+      background: rgba(15, 20, 28, 0.94); border: 1px solid #415066; border-radius: 5px;
       padding: 7px 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      box-shadow: 0 6px 20px rgba(0,0,0,0.5);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.55);
     }
     #selectionInfo { flex: 1; min-width: 0; }
     .truncate { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-    /* PAUSED BADGE */
     #pausedBadge {
       position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 22;
-      pointer-events: none; background: rgba(12, 18, 28, 0.94); border: 2px solid #38bdf8;
+      pointer-events: none; background: rgba(12, 18, 28, 0.95); border: 2px solid #38bdf8;
       color: #7dd3fc; padding: 14px 26px; border-radius: 8px; text-align: center;
-      box-shadow: 0 10px 34px rgba(0,0,0,0.7);
+      box-shadow: 0 10px 34px rgba(0,0,0,0.75);
     }
 
-    /* MODALS */
+    /* MODALS & COVER ART */
     .modal-backdrop {
-      position: absolute; inset: 0; z-index: 30; background: rgba(8, 11, 16, 0.88);
+      position: absolute; inset: 0; z-index: 30; background: rgba(7, 10, 14, 0.86);
       backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center;
-      padding: 16px; overflow-y: auto;
+      padding: 14px; overflow-y: auto;
     }
     .modal-card {
-      width: 100%; max-width: 650px; background: #151b24; border: 2px solid rgba(245,158,11,0.85);
-      border-radius: 8px; overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,0.75);
+      width: 100%; max-width: 680px; background: #141a23; border: 2px solid rgba(245,158,11,0.88);
+      border-radius: 8px; overflow: hidden; box-shadow: 0 22px 65px rgba(0,0,0,0.8);
+      max-height: 96vh; overflow-y: auto;
+    }
+    .cover-hero {
+      position: relative; height: 195px; overflow: hidden; border-bottom: 2px solid #b45309;
+      background: #1c1410;
+    }
+    .cover-hero img {
+      width: 100%; height: 100%; object-fit: cover; object-position: center 35%; display: block;
+      filter: contrast(1.06) saturate(1.08);
+    }
+    .cover-hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(10,13,18,0.12) 0%, rgba(12,16,22,0.55) 55%, rgba(20,26,35,0.98) 100%);
+      display: flex; flex-direction: column; justify-content: flex-end; padding: 14px 20px;
     }
     .modal-header {
       background: linear-gradient(90deg, #202836 0%, #342214 50%, #202836 100%);
       padding: 14px 20px; border-bottom: 1px solid #3b4759;
     }
-    .modal-body { padding: 18px 20px; display: flex; flex-direction: column; gap: 14px; }
+    .modal-body { padding: 16px 20px; display: flex; flex-direction: column; gap: 13px; }
     .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
-    @media (max-width: 600px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+    @media (max-width: 600px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } .cover-hero { height: 150px; } }
 
     .pick-card {
-      background: linear-gradient(180deg, #1d2430 0%, #131820 100%);
-      border: 2px solid #354154; border-radius: 6px; padding: 11px; cursor: pointer;
+      background: linear-gradient(180deg, #1d2431 0%, #121720 100%);
+      border: 2px solid #354154; border-radius: 6px; padding: 10px 11px; cursor: pointer;
       transition: border-color 0.14s, box-shadow 0.14s;
     }
     .pick-card:hover { border-color: #94a3b8; }
-    .pick-card.sel-iron { border-color: #38bdf8; box-shadow: 0 0 16px rgba(56,189,248,0.28); }
-    .pick-card.sel-clan { border-color: #f97316; box-shadow: 0 0 16px rgba(249,115,22,0.3); }
-    .pick-card.sel-map { border-color: #f59e0b; box-shadow: 0 0 14px rgba(245,158,11,0.26); }
+    .pick-card.sel-iron { border-color: #38bdf8; box-shadow: 0 0 16px rgba(56,189,248,0.3); }
+    .pick-card.sel-clan { border-color: #f97316; box-shadow: 0 0 16px rgba(249,115,22,0.32); }
+    .pick-card.sel-map { border-color: #f59e0b; box-shadow: 0 0 14px rgba(245,158,11,0.28); }
 
     .tech-card {
       background: linear-gradient(180deg, #212938 0%, #141a24 100%);
@@ -149,10 +158,10 @@
       display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
       transition: transform 0.12s, border-color 0.12s, box-shadow 0.12s;
     }
-    .tech-card:hover { transform: translateY(-3px); border-color: #f59e0b; box-shadow: 0 8px 24px rgba(245,158,11,0.28); }
+    .tech-card:hover { transform: translateY(-3px); border-color: #f59e0b; box-shadow: 0 8px 24px rgba(245,158,11,0.3); }
 
-    /* SIDEBAR SECTIONS */
-    .side-box { padding: 9px 10px; border-bottom: 1px solid #323c4b; position: relative; z-index: 10; }
+    /* SIDEBAR */
+    .side-box { padding: 8px 10px; border-bottom: 1px solid #323c4b; position: relative; z-index: 10; }
     .power-track { width: 100%; height: 10px; background: #0a0d12; border: 1px solid #344052; border-radius: 2px; overflow: hidden; }
     #powerBarFill { height: 100%; background: #22c55e; transition: width 0.2s, background 0.2s; }
     .low-power-blink {
@@ -177,11 +186,12 @@
     .tab-btn.active { border-bottom-color: #f59e0b; color: #fcd34d; background: #1b222c; }
 
     #placementNotice {
-      margin: 8px 8px 0; padding: 6px 10px; background: rgba(6, 78, 59, 0.8);
+      margin: 7px 8px 0; padding: 6px 10px; background: rgba(6, 78, 59, 0.85);
       border: 1px solid #10b981; border-radius: 4px; color: #a7f3d0; font-weight: 800;
       font-size: 12px; display: flex; align-items: center; justify-content: space-between; position: relative; z-index: 10;
     }
 
+    /* RED ALERT ILLUSTRATED SIDEBAR CARDS */
     #buildGrid {
       flex: 1; overflow-y: auto; padding: 8px; display: grid; grid-template-columns: repeat(2, 1fr);
       gap: 7px; align-content: start; position: relative; z-index: 10;
@@ -191,19 +201,31 @@
     #buildGrid::-webkit-scrollbar-thumb { background: #3b4656; border-radius: 3px; }
 
     .build-card {
-      position: relative; padding: 8px; text-align: left; display: flex; flex-direction: column;
-      justify-content: space-between; min-height: 76px; overflow: hidden;
+      position: relative; padding: 6px; text-align: left; display: flex; flex-direction: column;
+      justify-content: space-between; min-height: 98px; overflow: hidden;
     }
-    .progress-bar { position: absolute; inset: 0; pointer-events: none; width: 0%; }
+    .progress-bar { position: absolute; inset: 0; pointer-events: none; width: 0%; z-index: 1; }
+    .card-thumb-wrap {
+      position: relative; z-index: 2; height: 46px; display: flex; align-items: center; justify-content: center;
+      background: radial-gradient(circle, rgba(56,74,98,0.42) 0%, rgba(11,15,22,0.82) 100%);
+      border: 1px solid rgba(71,85,105,0.45); border-radius: 3px; margin-bottom: 5px; overflow: hidden;
+    }
+    .card-thumb-wrap img {
+      max-width: 88%; max-height: 42px; object-fit: contain;
+      filter: drop-shadow(0 2px 3px rgba(0,0,0,0.8));
+    }
     .card-top, .card-mid, .card-bot { position: relative; z-index: 2; }
-    .card-top { display: flex; align-items: center; justify-content: space-between; gap: 4px; }
-    .card-mid { display: flex; align-items: center; justify-content: space-between; margin-top: 6px; font-size: 11px; }
-    .card-bot { margin-top: 4px; font-size: 10px; font-weight: 800; text-transform: uppercase; }
-    .count-badge { background: #38bdf8; color: #0f172a; font-weight: 900; font-size: 10px; padding: 0 5px; border-radius: 3px; }
+    .card-top { display: flex; align-items: center; justify-content: space-between; gap: 3px; }
+    .card-mid { display: flex; align-items: center; justify-content: space-between; margin-top: 2px; font-size: 11px; }
+    .card-bot { margin-top: 2px; font-size: 10px; font-weight: 800; text-transform: uppercase; }
+    .count-badge {
+      position: absolute; top: 2px; right: 3px; z-index: 3;
+      background: #38bdf8; color: #0f172a; font-weight: 900; font-size: 10px; padding: 0 5px; border-radius: 3px;
+    }
 
     #hoverTooltip {
       padding: 8px 10px; border-top: 1px solid #323c4b; background: #0e1218;
-      font-size: 11px; color: #cbd5e1; min-height: 58px; line-height: 1.35; position: relative; z-index: 10;
+      font-size: 11px; color: #cbd5e1; min-height: 56px; line-height: 1.35; position: relative; z-index: 10;
     }
     .stat-box { background: #10141b; border: 1px solid #2d3644; padding: 12px; border-radius: 6px; text-align: center; }
   </style>
@@ -219,27 +241,26 @@
       <div class="top-bar-row">
         <div class="bar-pill">
           <span id="factionDot" class="dot" style="background:#38bdf8"></span>
-          <span style="font-weight:900;color:#fbbf24;letter-spacing:0.06em;">IRON VOLT <span style="font-size:10px;color:#94a3b8">v0.3</span></span>
+          <span style="font-weight:900;color:#fbbf24;letter-spacing:0.06em;">IRON VOLT <span style="font-size:10px;color:#94a3b8">v0.4</span></span>
           <span style="color:#475569">|</span>
           <span id="waveTimerLabel" class="mono" style="color:#fda4af;font-weight:700;">Oleada 1 en 0:42</span>
         </div>
 
         <div class="bar-pill" style="gap:4px;padding:4px 6px;">
           <button id="btnPause" class="metal-btn" title="Pausa Táctica (Espacio)">⏸ Pausa</button>
-          <button id="btnSpeed" class="metal-btn" title="Velocidad de juego">1x</button>
-          <button id="btnFog" class="metal-btn" title="Alternar Niebla de Guerra">🌫 Niebla</button>
-          <button id="btnMusic" class="metal-btn active" title="Música Industrial Retro">🎵 Música</button>
+          <button id="btnSpeed" class="metal-btn" title="Velocidad">1x</button>
+          <button id="btnFog" class="metal-btn" title="Niebla de Guerra">🌫 Niebla</button>
+          <button id="btnMusic" class="metal-btn active" title="Música Industrial">🎵 Música</button>
           <button id="btnAudio" class="metal-btn" title="Efectos de sonido">🔊</button>
           <button id="btnCenterHQ" class="metal-btn" title="Centrar en Base (H)">🏠</button>
           <button id="btnFullscreen" class="metal-btn" title="Pantalla Completa">⛶</button>
-          <button id="btnMenu" class="metal-btn" title="Volver al Menú (cambiar mapa/facción)">☰ Menú</button>
+          <button id="btnMenu" class="metal-btn" title="Menú">☰ Menú</button>
         </div>
       </div>
 
       <div id="activePerksBar"></div>
     </div>
 
-    <!-- ANNOUNCER BANNER -->
     <div id="alertBanner"><div id="alertBannerInner">ALERTA TÁCTICA</div></div>
 
     <!-- BOTTOM SELECTION BAR -->
@@ -254,7 +275,6 @@
       </div>
     </div>
 
-    <!-- PAUSED BADGE -->
     <div id="pausedBadge" class="hidden">
       <div style="font-size:18px;font-weight:900;letter-spacing:0.12em;">PAUSA TÁCTICA</div>
       <div style="font-size:12px;color:#cbd5e1;margin-top:4px;">Planifica defensas y da órdenes • Pulsa ESPACIO para continuar</div>
@@ -274,55 +294,55 @@
       </div>
     </div>
 
-    <!-- START / MENU / END MODAL -->
+    <!-- START / MENU / END MODAL WITH KEY ART -->
     <div id="modalOverlay" class="modal-backdrop">
       <div class="modal-card">
-        <div class="modal-header">
-          <div style="font-size:11px;font-weight:900;letter-spacing:0.12em;color:#fbbf24;text-transform:uppercase;">Demo Pública v0.3 • Estrategia Retro-Sci-Fi</div>
-          <h1 id="modalTitle" style="margin:3px 0 0;font-size:24px;font-weight:900;color:#fff;letter-spacing:0.04em;">IRON VOLT: YERMO ROJO</h1>
-          <p id="modalSubtitle" style="margin:4px 0 0;font-size:12px;color:#cbd5e1;">Espíritu Red Alert × Tribal Rage • 2 Facciones • 2 Mapas • Doctrinas Roguelike</p>
+        <div class="cover-hero">
+          <img id="coverHeroImg" src="assets/cover.jpg" alt="IRON VOLT Key Art" />
+          <div class="cover-hero-overlay">
+            <div style="font-size:11px;font-weight:900;letter-spacing:0.14em;color:#fbbf24;text-transform:uppercase;text-shadow:0 2px 6px #000;">Edición Arte Pixel 2.5D v0.4 • RTS Retro-Sci-Fi</div>
+            <h1 id="modalTitle" style="margin:2px 0 0;font-size:28px;font-weight:900;color:#fff;letter-spacing:0.05em;text-shadow:0 3px 12px rgba(0,0,0,0.9);">IRON VOLT: YERMO ROJO</h1>
+            <p id="modalSubtitle" style="margin:2px 0 0;font-size:12px;color:#e2e8f0;text-shadow:0 1px 6px #000;">Red Alert × Tribal Rage • 2 Facciones • 2 Mapas • Doctrinas Roguelike</p>
+          </div>
         </div>
 
         <div id="modalBody" class="modal-body">
-          <!-- FACTION PICKER -->
           <div>
-            <div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.08em;color:#94a3b8;margin-bottom:7px;">1. Elige tu Facción:</div>
+            <div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.08em;color:#94a3b8;margin-bottom:6px;">1. Elige tu Facción:</div>
             <div class="grid-2">
               <div id="pickIron" class="pick-card sel-iron">
                 <div style="display:flex;justify-content:space-between;align-items:center;">
                   <span style="font-weight:900;color:#7dd3fc;font-size:13px;">🔵 REPÚBLICA DE HIERRO</span>
                   <span style="font-size:10px;font-weight:800;background:#0c4a6e;color:#7dd3fc;padding:2px 6px;border-radius:3px;">RED ALERT</span>
                 </div>
-                <p style="margin:6px 0 0;font-size:12px;color:#cbd5e1;line-height:1.35;">Edificios +15% vida, Bobinas Tesla más baratas y <b>Tanque Mamut Doble Cañón</b> desde el inicio.</p>
+                <p style="margin:5px 0 0;font-size:11.5px;color:#cbd5e1;line-height:1.35;">Edificios +15% vida, Bobinas Tesla más baratas y <b>Tanque Mamut Doble Cañón</b> desde el inicio.</p>
               </div>
               <div id="pickClan" class="pick-card">
                 <div style="display:flex;justify-content:space-between;align-items:center;">
                   <span style="font-weight:900;color:#fb923c;font-size:13px;">🟠 CLANES DEL YERMO</span>
                   <span style="font-size:10px;font-weight:800;background:#7c2d12;color:#fdba74;padding:2px 6px;border-radius:3px;">TRIBAL RAGE</span>
                 </div>
-                <p style="margin:6px 0 0;font-size:12px;color:#cbd5e1;line-height:1.35;">Tropas +15% veloces, <b>Ciber-Jabalíes Bomba</b> y <b>Camión Piro-Napalm</b> listos desde el minuto 1.</p>
+                <p style="margin:5px 0 0;font-size:11.5px;color:#cbd5e1;line-height:1.35;">Tropas +15% veloces, <b>Ciber-Jabalíes Bomba</b> y <b>Camión Piro-Napalm</b> desde el minuto 1.</p>
               </div>
             </div>
           </div>
 
-          <!-- MAP PICKER -->
           <div>
-            <div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.08em;color:#94a3b8;margin-bottom:7px;">2. Elige el Mapa:</div>
+            <div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.08em;color:#94a3b8;margin-bottom:6px;">2. Elige el Mapa:</div>
             <div class="grid-2">
               <div id="pickMapCanyon" class="pick-card sel-map">
                 <div style="font-weight:900;color:#fcd34d;font-size:13px;">🌉 Cañón Tóxico</div>
-                <p style="margin:4px 0 0;font-size:11px;color:#cbd5e1;line-height:1.35;">3 puentes metálicos estrechos. Ideal para fortificar con torres y aguantar asedios.</p>
+                <p style="margin:4px 0 0;font-size:11px;color:#cbd5e1;line-height:1.35;">3 puentes metálicos estrechos. Ideal para fortificar con Bobinas Tesla y torres Napalm.</p>
               </div>
               <div id="pickMapHighway" class="pick-card">
                 <div style="font-weight:900;color:#fcd34d;font-size:13px;">🛣 Autopista Quebrada</div>
-                <p style="margin:4px 0 0;font-size:11px;color:#cbd5e1;line-height:1.35;">Ruinas abiertas con 3 corredores y un enorme cráter de mineral en el centro. Combate rápido y flanqueos.</p>
+                <p style="margin:4px 0 0;font-size:11px;color:#cbd5e1;line-height:1.35;">Ruinas abiertas con 3 corredores y un enorme cráter de mineral en el centro.</p>
               </div>
             </div>
           </div>
 
-          <!-- CONTROLS SUMMARY -->
-          <div style="background:#0f141c;border:1px solid #2b3545;padding:10px 12px;border-radius:5px;font-size:11.5px;color:#cbd5e1;line-height:1.5;">
-            <b style="color:#fbbf24;">Controles:</b> Arrastrar <b>Clic Izq.</b> seleccionar • <b>Clic Der.</b> mover/atacar (o cancelar en cola) • <b>Ctrl+1/2/3</b> grupos • <b>WASD / Minimapa</b> cámara • <b>Espacio</b> Pausa Táctica • Destruye el <b>HQ Rojo</b> al noreste para ganar.
+          <div style="background:#0f141c;border:1px solid #2b3545;padding:9px 12px;border-radius:5px;font-size:11.5px;color:#cbd5e1;line-height:1.45;">
+            <b style="color:#fbbf24;">Controles:</b> Arrastrar <b>Clic Izq.</b> seleccionar • <b>Clic Der.</b> mover/atacar (o cancelar en cola) • <b>Ctrl+1/2/3</b> grupos • <b>WASD / Minimapa</b> cámara • <b>Espacio</b> Pausa Táctica • Destruye el <b>HQ Rojo</b> al noreste.
           </div>
 
           <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
@@ -338,11 +358,10 @@
     </div>
   </div>
 
-  <!-- CLASSIC RED ALERT RIGHT SIDEBAR -->
+  <!-- CLASSIC RED ALERT ILLUSTRATED RIGHT SIDEBAR -->
   <aside class="hud-panel">
     <div class="scanlines"></div>
 
-    <!-- CREDITS & POWER -->
     <div class="side-box" style="background:#10141b;">
       <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:6px;">
         <div>
@@ -358,7 +377,6 @@
       <div id="lowPowerWarning" class="low-power-blink hidden">⚡ BAJA TENSIÓN — TORRES TESLA OFF</div>
     </div>
 
-    <!-- MINIMAP -->
     <div class="side-box" style="background:#0d1117;">
       <div style="display:flex;justify-content:space-between;font-size:11px;color:#94a3b8;font-weight:700;margin-bottom:5px;">
         <span>RADAR TÁCTICO</span>
@@ -369,37 +387,32 @@
       </div>
     </div>
 
-    <!-- ACTION TOOLS -->
     <div class="side-box" style="background:#141922;display:flex;gap:5px;padding:7px 8px;">
       <button id="btnRepair" class="metal-btn" style="flex:1;" title="Reparar edificio aliado">🔧 Reparar</button>
       <button id="btnSell" class="metal-btn" style="flex:1;color:#fcd34d;" title="Vender edificio (+50%)">💰 Vender</button>
       <button id="btnSuperweapon" disabled class="metal-btn" style="flex:1;color:#7dd3fc;" title="Requiere Centro Tech: Pulso Orbital">☢ Pulso</button>
     </div>
 
-    <!-- TABS -->
     <div class="tabs-row">
       <button data-tab="base" class="tab-btn active">🏭 Base</button>
       <button data-tab="defense" class="tab-btn">🛡 Defensa</button>
       <button data-tab="units" class="tab-btn">⚔ Tropas</button>
     </div>
 
-    <!-- PLACEMENT NOTICE -->
     <div id="placementNotice" class="hidden">
       <span id="placementText">Colocar edificio</span>
       <button id="btnCancelPlace" style="background:none;border:none;color:#fda4af;font-weight:900;cursor:pointer;font-size:14px;">✕</button>
     </div>
 
-    <!-- BUILD GRID -->
     <div id="buildGrid"></div>
 
-    <!-- HOVER TOOLTIP -->
-    <div id="hoverTooltip">Pasa el ratón por cualquier edificio o unidad. Clic derecho en cola cancela y reembolsa 100%.</div>
+    <div id="hoverTooltip">Pasa el ratón por cualquier estructura o unidad. Clic derecho en cola cancela y reembolsa 100%.</div>
   </aside>
 
 <script>
 (() => {
   // =========================================================================
-  // IRON VOLT v0.3 — Self-Contained Retro 2.5D Pixel-Art RTS + Industrial Synth
+  // IRON VOLT v0.4 — Full 2.5D Pixel-Art Sprite Engine + Key Art Edition
   // =========================================================================
   const TILE = 40;
   const COLS = 56;
@@ -409,6 +422,69 @@
 
   const T_DIRT = 0, T_ROAD = 1, T_CHASM = 2, T_ROCK = 3, T_BRIDGE = 4;
   const PLAYER = 0, ENEMY = 1;
+
+  // Optional embedded data URI map (populated automatically in single-file bundle)
+  const EMBEDDED_ASSETS = window.__IRON_VOLT_ASSETS__ || null;
+
+  function assetSrc(name, ext = 'png') {
+    const key = `${name}.${ext}`;
+    if (EMBEDDED_ASSETS && EMBEDDED_ASSETS[key]) return EMBEDDED_ASSETS[key];
+    return `assets/${key}`;
+  }
+
+  // Sprite Loader + Automatic Enemy Red-Tinted Variant Generator
+  const SPRITES = {};
+  const ENEMY_SPRITES = {};
+  let assetsReadyCount = 0;
+
+  function makeTintedSprite(img, tintColor, alpha = 0.28) {
+    if (typeof document.createElement !== 'function') return img;
+    const c = document.createElement('canvas');
+    c.width = img.naturalWidth || img.width;
+    c.height = img.naturalHeight || img.height;
+    if (!c.width || !c.height) return img;
+    const g = c.getContext('2d');
+    if (!g || !g.drawImage) return img;
+    g.drawImage(img, 0, 0);
+    g.globalCompositeOperation = 'source-atop';
+    g.fillStyle = tintColor;
+    g.globalAlpha = alpha;
+    g.fillRect(0, 0, c.width, c.height);
+    return c;
+  }
+
+  function loadAllSprites() {
+    if (typeof Image === 'undefined') return;
+    if (EMBEDDED_ASSETS && EMBEDDED_ASSETS['cover.jpg']) {
+      const hero = document.getElementById('coverHeroImg');
+      if (hero) hero.src = EMBEDDED_ASSETS['cover.jpg'];
+    }
+    const pngs = [
+      'hq', 'power', 'refinery', 'barracks', 'factory', 'tech',
+      'pillbox', 'flamer', 'tesla', 'wall', 'ore', 'rock', 'wreck',
+      'rifle', 'rocket', 'boar', 'harvester', 'buggy', 'pyrotruck',
+      'tank', 'artillery', 'teslatank'
+    ];
+    for (const name of pngs) {
+      const img = new Image();
+      img.onload = () => {
+        SPRITES[name] = img;
+        ENEMY_SPRITES[name] = makeTintedSprite(img, '#ef4444', 0.30);
+        assetsReadyCount++;
+        if ((name === 'rock' || name === 'wreck') && state) {
+          terrainCache = buildTerrainCache(state);
+          render();
+        }
+      };
+      img.src = assetSrc(name, 'png');
+    }
+    const terr = new Image();
+    terr.onload = () => {
+      SPRITES.terrain = terr;
+      if (state) { terrainCache = buildTerrainCache(state); render(); }
+    };
+    terr.src = assetSrc('terrain', 'jpg');
+  }
 
   const FACTIONS = {
     iron: {
@@ -428,58 +504,66 @@
     hq: {
       id: 'hq', name: 'Centro Mando', tab: 'base', buildable: false,
       w: 3, h: 3, cost: 2000, time: 15, hp: 1950, power: 30, sight: 9,
-      color: '#3b82f6', desc: 'Tu núcleo de mando. Permite construir alrededor. Si cae, pierdes.'
+      spriteScale: 1.18, yOff: -12,
+      desc: 'Tu núcleo de mando. Permite construir alrededor. Si cae, pierdes.'
     },
     power: {
       id: 'power', name: 'Reactor Tesla', tab: 'base', buildable: true,
       w: 2, h: 2, cost: 300, time: 4.5, hp: 560, power: 65, sight: 5,
-      color: '#eab308', desc: 'Genera +65 energía. Mantiene tus Bobinas Tesla y producción al 100%.'
+      spriteScale: 1.24, yOff: -10,
+      desc: 'Genera +65 energía. Mantiene tus Bobinas Tesla y producción al 100%.'
     },
     refinery: {
       id: 'refinery', name: 'Refinería', tab: 'base', buildable: true,
       w: 3, h: 2, cost: 650, time: 8.5, hp: 920, power: -15, sight: 6,
-      color: '#f59e0b', desc: 'Procesa cristal radiactivo (+1 Recolector gratis al construirse).'
+      spriteScale: 1.12, yOff: -18,
+      desc: 'Procesa cristal radiactivo (+1 Recolector gratis al construirse).'
     },
     barracks: {
       id: 'barracks', name: 'Cuartel', tab: 'base', buildable: true,
       w: 2, h: 2, cost: 400, time: 5.5, hp: 720, power: -10, sight: 6,
-      color: '#10b981', desc: 'Entrena Soldados, Lanzacohetes y Ciber-Jabalíes Bomba.'
+      spriteScale: 1.24, yOff: -8,
+      desc: 'Entrena Soldados, Lanzacohetes y Ciber-Jabalíes Bomba.'
     },
     factory: {
       id: 'factory', name: 'Fábrica Guerra', tab: 'base', buildable: true,
       w: 3, h: 2, cost: 800, time: 9.5, hp: 1150, power: -20, sight: 6,
-      req: 'refinery', color: '#6366f1',
+      req: 'refinery', spriteScale: 1.16, yOff: -12,
       desc: 'Produce Buggies, Camiones Piro, Tanques Mamut, Artillería y Recolectores.'
     },
     tech: {
       id: 'tech', name: 'Centro Tech', tab: 'base', buildable: true,
       w: 2, h: 2, cost: 750, time: 10, hp: 780, power: -25, sight: 10,
-      req: 'factory', color: '#06b6d4',
+      req: 'factory', spriteScale: 1.22, yOff: -14,
       desc: 'Desbloquea Bobina Tesla, Tanque Tesla, Artillería y el Pulso Orbital.'
     },
     wall: {
       id: 'wall', name: 'Muro Acero', tab: 'defense', buildable: true,
       w: 1, h: 1, cost: 45, time: 1.2, hp: 460, power: 0, sight: 2,
-      color: '#64748b', desc: 'Canaliza oleadas hacia tus zonas de fuego cruzado.'
+      spriteScale: 1.22, yOff: -4,
+      desc: 'Canaliza oleadas hacia tus zonas de fuego cruzado.'
     },
     pillbox: {
       id: 'pillbox', name: 'Búnker MG', tab: 'defense', buildable: true,
       w: 1, h: 1, cost: 240, time: 3.5, hp: 500, power: -5, sight: 7,
       range: 230, dmg: 15, fireRate: 0.27, proj: 'bullet', antiInf: 1.5,
-      color: '#94a3b8', desc: 'Ametralladora pesada rápida. Destroza infantería, jabalíes y buggies.'
+      spriteScale: 1.35, yOff: -5,
+      desc: 'Ametralladora pesada rápida. Destroza infantería, jabalíes y buggies.'
     },
     flamer: {
       id: 'flamer', name: 'Torre Napalm', tab: 'defense', buildable: true,
       w: 1, h: 1, cost: 360, time: 5, hp: 580, power: -10, sight: 6.5,
       req: 'barracks', range: 180, dmg: 28, fireRate: 0.52, proj: 'flame', splash: 48,
-      color: '#f97316', desc: 'Lanzallamas industrial de área. Incinera oleadas compactas.'
+      spriteScale: 1.48, yOff: -16,
+      desc: 'Lanzallamas industrial de área. Incinera oleadas compactas.'
     },
     tesla: {
       id: 'tesla', name: 'Bobina Tesla', tab: 'defense', buildable: true,
       w: 1, h: 1, cost: 640, time: 7.5, hp: 650, power: -30, sight: 8,
       req: 'tech', needsPower: true,
       range: 275, dmg: 120, fireRate: 1.4, proj: 'tesla', antiArmor: 1.35,
-      color: '#38bdf8', desc: 'Arco eléctrico masivo contra tanques. ¡Se apaga si hay Baja Tensión!'
+      spriteScale: 1.65, yOff: -24,
+      desc: 'Arco eléctrico masivo contra tanques. ¡Se apaga si hay Baja Tensión!'
     }
   };
 
@@ -487,55 +571,55 @@
     rifle: {
       id: 'rifle', name: 'Soldado', producer: 'barracks',
       cost: 75, time: 2.2, hp: 85, speed: 70, range: 145, dmg: 11, fireRate: 0.42,
-      radius: 8, sight: 6, armor: 'infantry', proj: 'bullet',
+      radius: 9, sight: 6, armor: 'infantry', proj: 'bullet', drawW: 28,
       desc: 'Infantería económica y versátil.'
     },
     rocket: {
       id: 'rocket', name: 'Lanzacohetes', producer: 'barracks',
       cost: 140, time: 3.2, hp: 95, speed: 60, range: 210, dmg: 34, fireRate: 1.3,
-      radius: 9, sight: 7, armor: 'infantry', proj: 'rocket', antiArmor: 1.4,
+      radius: 10, sight: 7, armor: 'infantry', proj: 'rocket', antiArmor: 1.4, drawW: 30,
       desc: 'Antitanque y demoledor de estructuras a distancia.'
     },
     boar: {
       id: 'boar', name: 'Ciber-Jabalí', producer: 'barracks',
       cost: 130, time: 2.8, hp: 110, speed: 128, range: 28, dmg: 195, fireRate: 1,
-      radius: 10, sight: 6.5, armor: 'infantry', proj: 'kamikaze', splash: 78,
+      radius: 11, sight: 6.5, armor: 'infantry', proj: 'kamikaze', splash: 78, drawW: 36,
       desc: '¡Guiño Tribal Rage! Jabalí blindado con C4 que detona contra tanques y torres.'
     },
     harvester: {
       id: 'harvester', name: 'Recolector', producer: 'factory',
       cost: 550, time: 6.5, hp: 560, speed: 68, range: 0, dmg: 0, fireRate: 1,
-      radius: 15, sight: 6, armor: 'heavy', isHarvester: true, capacity: 230,
+      radius: 16, sight: 6, armor: 'heavy', isHarvester: true, capacity: 230, drawW: 48,
       desc: 'Extrae cristal radiactivo automáticamente y lo lleva a la Refinería.'
     },
     buggy: {
       id: 'buggy', name: 'Buggy Chatarra', producer: 'factory',
       cost: 210, time: 4, hp: 190, speed: 126, range: 170, dmg: 14, fireRate: 0.3,
-      radius: 12, sight: 9, armor: 'light', proj: 'bullet',
+      radius: 13, sight: 9, armor: 'light', proj: 'bullet', drawW: 40,
       desc: 'Rápido vehículo del yermo. Gran explorador y acosador.'
     },
     pyrotruck: {
       id: 'pyrotruck', name: 'Camión Piro', producer: 'factory',
       cost: 340, time: 5.5, hp: 310, speed: 88, range: 145, dmg: 30, fireRate: 0.52,
-      radius: 14, sight: 7, armor: 'light', proj: 'flame', splash: 48,
+      radius: 15, sight: 7, armor: 'light', proj: 'flame', splash: 48, drawW: 46,
       desc: 'Camión chatarra con lanzallamas doble. Arrasa infantería y deja fuego.'
     },
     tank: {
       id: 'tank', name: 'Tanque Mamut', producer: 'factory',
       cost: 460, time: 7, hp: 490, speed: 64, range: 205, dmg: 54, fireRate: 1.4,
-      radius: 15, sight: 7.5, armor: 'heavy', proj: 'shell', splash: 20,
+      radius: 17, sight: 7.5, armor: 'heavy', proj: 'shell', splash: 20, drawW: 52,
       desc: 'Tanque pesado doble cañón. Punta de lanza blindada.'
     },
     artillery: {
       id: 'artillery', name: 'Artillería', producer: 'factory', req: 'tech',
       cost: 550, time: 8, hp: 240, speed: 52, range: 355, dmg: 90, fireRate: 2.8,
-      radius: 14, sight: 8, armor: 'light', proj: 'artillery', splash: 58,
+      radius: 16, sight: 8, armor: 'light', proj: 'artillery', splash: 58, drawW: 50,
       desc: 'Obús de alcance extremo. Demuele Bobinas Tesla fuera de su rango.'
     },
     teslatank: {
       id: 'teslatank', name: 'Tanque Tesla', producer: 'factory', req: 'tech',
       cost: 660, time: 9, hp: 440, speed: 72, range: 220, dmg: 96, fireRate: 1.5,
-      radius: 15, sight: 8, armor: 'heavy', proj: 'tesla', antiArmor: 1.35,
+      radius: 16, sight: 8, armor: 'heavy', proj: 'tesla', antiArmor: 1.35, drawW: 50,
       desc: 'Cañón eléctrico sobre orugas. Destroza tanques enemigos al instante.'
     }
   };
@@ -601,7 +685,7 @@
   ];
 
   // =========================================================================
-  // SOUND EFFECTS + INDUSTRIAL RETRO SYNTH-METAL MUSIC ENGINE
+  // AUDIO & INDUSTRIAL SYNTH-MARCH MUSIC
   // =========================================================================
   const SFX = {
     ctx: null, enabled: true, lastPlay: {},
@@ -681,58 +765,37 @@
     }
   };
 
-  // Procedural 124 BPM Industrial Synth-March (inspired by 90s RTS soundtracks)
   const MUSIC = {
-    enabled: true,
-    step: 0,
-    timer: null,
-    // D Phrygian industrial bass riff (Hz)
+    enabled: true, step: 0, timer: null,
     bassA: [73.42, 0, 73.42, 73.42, 87.31, 0, 73.42, 0, 98.00, 0, 87.31, 77.78, 73.42, 0, 65.41, 73.42],
     bassB: [73.42, 73.42, 110.0, 0, 98.00, 0, 87.31, 0, 77.78, 0, 73.42, 65.41, 73.42, 73.42, 87.31, 0],
     lead:  [0, 0, 0, 0, 293.66, 0, 311.13, 0, 293.66, 0, 261.63, 0, 293.66, 0, 0, 0],
-    start() {
-      if (this.timer) return;
-      this.timer = setInterval(() => this.tick(), 121); // ~124 BPM 16th notes
-    },
+    start() { if (!this.timer) this.timer = setInterval(() => this.tick(), 121); },
     tick() {
-      if (!this.enabled || !SFX.ctx || !state || !state.running || state.gameOver) return;
-      if (SFX.ctx.state !== 'running') return;
-      const ctx = SFX.ctx, now = ctx.currentTime;
-      const s16 = this.step % 16;
-      const bar = Math.floor(this.step / 16) % 4;
-      const volScale = (state.paused || state.upgradeOpen) ? 0.35 : 1.0;
-
-      // Industrial Kick on 0, 4, 8, 12 (+ syncopated 14 on bar 3)
+      if (!this.enabled || !SFX.ctx || !state || !state.running || state.gameOver || SFX.ctx.state !== 'running') return;
+      const ctx = SFX.ctx, now = ctx.currentTime, s16 = this.step % 16, bar = Math.floor(this.step / 16) % 4;
+      const vol = (state.paused || state.upgradeOpen) ? 0.35 : 1.0;
       if (s16 % 4 === 0 || (bar === 3 && s16 === 14)) {
         const o = ctx.createOscillator(), g = ctx.createGain();
         o.type = 'sine'; o.frequency.setValueAtTime(115, now); o.frequency.exponentialRampToValueAtTime(36, now + 0.09);
-        g.gain.setValueAtTime(0.11 * volScale, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
+        g.gain.setValueAtTime(0.11 * vol, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
         o.connect(g); g.connect(ctx.destination); o.start(now); o.stop(now + 0.12);
       }
-      // Metallic Snare on 4, 12
-      if (s16 === 4 || s16 === 12) {
-        SFX.noise(0.085, 1600, 0.045 * volScale);
-      }
-      // Crisp industrial hi-hat on offbeats
-      if (s16 % 2 === 1) {
-        SFX.noise(0.028, 5200, 0.016 * volScale);
-      }
-      // Gritty Sawtooth Bass
-      const riff = bar < 2 ? this.bassA : this.bassB;
-      const freq = riff[s16];
+      if (s16 === 4 || s16 === 12) SFX.noise(0.085, 1600, 0.045 * vol);
+      if (s16 % 2 === 1) SFX.noise(0.028, 5200, 0.016 * vol);
+      const freq = (bar < 2 ? this.bassA : this.bassB)[s16];
       if (freq > 0) {
         const o = ctx.createOscillator(), f = ctx.createBiquadFilter(), g = ctx.createGain();
         o.type = 'sawtooth'; o.frequency.setValueAtTime(freq, now);
         f.type = 'lowpass'; f.frequency.setValueAtTime(520, now); f.frequency.exponentialRampToValueAtTime(220, now + 0.11);
-        g.gain.setValueAtTime(0.055 * volScale, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.115);
+        g.gain.setValueAtTime(0.055 * vol, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.115);
         o.connect(f); f.connect(g); g.connect(ctx.destination); o.start(now); o.stop(now + 0.12);
       }
-      // Synth-Brass Lead on bars 2 & 3
       if (bar >= 2 && this.lead[s16] > 0) {
         const o = ctx.createOscillator(), f = ctx.createBiquadFilter(), g = ctx.createGain();
         o.type = 'square'; o.frequency.setValueAtTime(this.lead[s16], now);
         f.type = 'lowpass'; f.frequency.value = 1100;
-        g.gain.setValueAtTime(0.026 * volScale, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+        g.gain.setValueAtTime(0.026 * vol, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
         o.connect(f); f.connect(g); g.connect(ctx.destination); o.start(now); o.stop(now + 0.23);
       }
       this.step++;
@@ -740,26 +803,17 @@
   };
 
   // =========================================================================
-  // STATE & MAP GENERATION (2 MAPS)
+  // STATE & TEXTURED TERRAIN CACHE
   // =========================================================================
   const canvas = document.getElementById('gameCanvas');
   const ctx = canvas.getContext('2d');
   const miniCanvas = document.getElementById('minimapCanvas');
   const miniCtx = miniCanvas.getContext('2d');
 
-  let terrainCache = null;
-  let state = null;
-  let difficulty = 'normal';
-  let selectedFactionId = 'iron';
-  let selectedMapId = 'canyon';
-  let activeTab = 'base';
-  let builtTabKey = null;
-  let keys = {};
+  let terrainCache = null, state = null, difficulty = 'normal', selectedFactionId = 'iron', selectedMapId = 'canyon';
+  let activeTab = 'base', builtTabKey = null, keys = {};
   let mouse = { x: 0, y: 0, wx: 0, wy: 0, down: false, dragStartX: 0, dragStartY: 0, dragging: false };
-  let alertTimeout = null;
-  let lastTime = performance.now();
-  let minimapDragging = false;
-  let nextId = 1;
+  let alertTimeout = null, lastTime = performance.now(), minimapDragging = false, nextId = 1;
 
   function buildTerrainCache(s) {
     if (typeof document.createElement !== 'function') return null;
@@ -768,40 +822,46 @@
     const octx = off.getContext('2d');
     if (!octx || !octx.fillRect) return null;
 
+    // 1. Tile real seamless pixel-art desert terrain across entire map!
+    if (SPRITES.terrain) {
+      const tw = 256, th = 256;
+      for (let ty = 0; ty < WORLD_H; ty += th) {
+        for (let tx = 0; tx < WORLD_W; tx += tw) {
+          octx.drawImage(SPRITES.terrain, tx, ty, tw, th);
+        }
+      }
+      // Subtle atmospheric darken so bright sprites & lasers pop like Red Alert 2
+      octx.fillStyle = s.mapId === 'highway' ? 'rgba(20, 18, 22, 0.26)' : 'rgba(24, 16, 12, 0.22)';
+      octx.fillRect(0, 0, WORLD_W, WORLD_H);
+    } else {
+      octx.fillStyle = '#4a382b';
+      octx.fillRect(0, 0, WORLD_W, WORLD_H);
+    }
+
     let seed = s.mapId === 'highway' ? 4242 : 1337;
     const rand = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
-    const isHighway = s.mapId === 'highway';
 
+    // 2. Overlay Roads, Toxic Chasm, Riveted Bridges
     for (let r = 0; r < ROWS; r++) {
       for (let c = 0; c < COLS; c++) {
         const x = c * TILE, y = r * TILE, t = s.grid[r][c];
-        if (t === T_DIRT) {
-          octx.fillStyle = ((r + c) & 1) ? (isHighway ? '#3f3831' : '#46392c') : (isHighway ? '#3a332c' : '#413428');
+        if (t === T_ROAD) {
+          octx.fillStyle = ((r + c) & 1) ? 'rgba(42, 46, 54, 0.88)' : 'rgba(37, 41, 49, 0.88)';
           octx.fillRect(x, y, TILE, TILE);
-          for (let k = 0; k < 7; k++) {
-            octx.fillStyle = rand() < 0.5 ? '#2f2720' : '#554739';
-            octx.fillRect(x + Math.floor(rand() * 10) * 4, y + Math.floor(rand() * 10) * 4, 4, 4);
-          }
-          if (rand() < 0.14) {
-            octx.fillStyle = '#5c4b2d'; octx.fillRect(x + 12, y + 16, 6, 4);
-            octx.fillStyle = '#362a18'; octx.fillRect(x + 14, y + 20, 4, 2);
-          }
-        } else if (t === T_ROAD) {
-          octx.fillStyle = ((r + c) & 1) ? '#2f343d' : '#2b3038';
-          octx.fillRect(x, y, TILE, TILE);
-          for (let k = 0; k < 4; k++) {
-            octx.fillStyle = rand() < 0.5 ? '#22262e' : '#3c424d';
-            octx.fillRect(x + Math.floor(rand() * 9) * 4, y + Math.floor(rand() * 9) * 4, 4, 4);
-          }
-          if ((r + c) % 2 === 0) { octx.fillStyle = 'rgba(234,179,8,0.32)'; octx.fillRect(x + 16, y + 18, 8, 4); }
+          octx.fillStyle = 'rgba(20, 22, 26, 0.45)';
+          octx.fillRect(x, y, TILE, 2); octx.fillRect(x, y + TILE - 2, TILE, 2);
+          if ((r + c) % 2 === 0) { octx.fillStyle = 'rgba(234,179,8,0.42)'; octx.fillRect(x + 15, y + 18, 10, 4); }
         } else if (t === T_CHASM) {
-          octx.fillStyle = '#091316'; octx.fillRect(x, y, TILE, TILE);
-          octx.fillStyle = '#0f2629'; octx.fillRect(x + 4, y + 4, TILE - 8, TILE - 8);
+          octx.fillStyle = '#071314'; octx.fillRect(x, y, TILE, TILE);
+          octx.fillStyle = '#0c2924'; octx.fillRect(x + 3, y + 3, TILE - 6, TILE - 6);
           if (r > 0 && s.grid[r - 1][c] !== T_CHASM) {
-            octx.fillStyle = '#2b221a'; octx.fillRect(x, y, TILE, 10);
-            octx.fillStyle = '#1b1510'; octx.fillRect(x, y + 10, TILE, 5);
+            octx.fillStyle = '#4c3222'; octx.fillRect(x, y, TILE, 9);
+            octx.fillStyle = '#291a12'; octx.fillRect(x, y + 9, TILE, 6);
           }
-          if (rand() < 0.35) { octx.fillStyle = 'rgba(34,197,94,0.24)'; octx.fillRect(x + 8 + Math.floor(rand()*16), y + 14 + Math.floor(rand()*14), 8, 4); }
+          if (rand() < 0.45) {
+            octx.fillStyle = 'rgba(74, 222, 128, 0.28)';
+            octx.fillRect(x + 6 + Math.floor(rand()*18), y + 14 + Math.floor(rand()*16), 10, 4);
+          }
         } else if (t === T_BRIDGE) {
           octx.fillStyle = '#475569'; octx.fillRect(x, y, TILE, TILE);
           octx.fillStyle = '#334155'; octx.fillRect(x, y + 6, TILE, TILE - 12);
@@ -810,12 +870,34 @@
             octx.fillStyle = '#eab308'; octx.fillRect(x + sx, y + 1, 6, 3); octx.fillRect(x + sx, y + TILE - 4, 6, 3);
           }
           octx.fillStyle = '#1e293b'; octx.fillRect(x + 19, y + 6, 2, TILE - 12);
-        } else if (t === T_ROCK) {
-          octx.fillStyle = isHighway ? '#3a332c' : '#413428'; octx.fillRect(x, y, TILE, TILE);
-          octx.fillStyle = 'rgba(0,0,0,0.38)'; octx.fillRect(x + 6, y + 10, TILE - 6, TILE - 8);
-          octx.fillStyle = isHighway ? '#475569' : '#44403c'; octx.fillRect(x + 4, y + 14, TILE - 8, TILE - 16);
-          octx.fillStyle = isHighway ? '#64748b' : '#78716c'; octx.fillRect(x + 6, y + 4, TILE - 12, 16);
-          octx.fillStyle = isHighway ? '#94a3b8' : '#a8a29e'; octx.fillRect(x + 8, y + 6, 12, 6);
+        }
+      }
+    }
+
+    // 3. Decorative atmospheric ruined tank wrecks in the wasteland (non-blocking flavor!)
+    if (SPRITES.wreck) {
+      const wrecks = s.mapId === 'highway'
+        ? [[18, 22], [32, 12], [22, 26], [38, 19]]
+        : [[19, 19], [31, 14], [14, 11], [39, 24]];
+      for (const [wc, wr] of wrecks) {
+        octx.globalAlpha = 0.88;
+        octx.drawImage(SPRITES.wreck, wc * TILE - 22, wr * TILE - 12, 86, 52);
+        octx.globalAlpha = 1;
+      }
+    }
+
+    // 4. Pixel-art Desert Rock Mesas (drawn with Y-order overlap)
+    for (let r = 0; r < ROWS; r++) {
+      for (let c = 0; c < COLS; c++) {
+        if (s.grid[r][c] === T_ROCK) {
+          const x = c * TILE, y = r * TILE;
+          if (SPRITES.rock) {
+            octx.fillStyle = 'rgba(0,0,0,0.35)';
+            octx.beginPath(); octx.ellipse(x + 22, y + 32, 22, 11, 0, 0, Math.PI * 2); octx.fill();
+            octx.drawImage(SPRITES.rock, x - 9, y - 16, 58, 52);
+          } else {
+            octx.fillStyle = '#78716c'; octx.fillRect(x + 4, y + 4, TILE - 8, TILE - 8);
+          }
         }
       }
     }
@@ -834,24 +916,20 @@
     const paintRoad = (x0, y0, x1, y1) => {
       const steps = Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0)) * 2;
       for (let i = 0; i <= steps; i++) {
-        const c = Math.round(x0 + (x1 - x0) * (i / steps));
-        const r = Math.round(y0 + (y1 - y0) * (i / steps));
+        const c = Math.round(x0 + (x1 - x0) * (i / steps)), r = Math.round(y0 + (y1 - y0) * (i / steps));
         for (let dr = 0; dr <= 1; dr++) for (let dc = 0; dc <= 1; dc++) {
           const rr = r + dr, cc = c + dc;
           if (rr >= 0 && rr < ROWS && cc >= 0 && cc < COLS && grid[rr][cc] === T_DIRT) grid[rr][cc] = T_ROAD;
         }
       }
     };
-
     const addOrePatch = (cx, cy, radius, amount) => {
       const ri = Math.ceil(radius);
-      for (let r = cy - ri; r <= cy + ri; r++) {
-        for (let c = cx - ri; c <= cx + ri; c++) {
-          if (r >= 1 && r < ROWS - 1 && c >= 1 && c < COLS - 1) {
-            const d = Math.hypot(c - cx, r - cy);
-            if (d <= radius + (Math.random() * 0.4 - 0.15) && grid[r][c] === T_DIRT) {
-              ore[r][c] = Math.round(amount * (1 - d / (radius + 2.2)));
-            }
+      for (let r = cy - ri; r <= cy + ri; r++) for (let c = cx - ri; c <= cx + ri; c++) {
+        if (r >= 1 && r < ROWS - 1 && c >= 1 && c < COLS - 1) {
+          const d = Math.hypot(c - cx, r - cy);
+          if (d <= radius + (Math.random() * 0.4 - 0.15) && grid[r][c] === T_DIRT) {
+            ore[r][c] = Math.round(amount * (1 - d / (radius + 2.2)));
           }
         }
       }
@@ -859,12 +937,8 @@
 
     let waveRoutes = [];
     if (selectedMapId === 'canyon') {
-      // MAPA 1: CAÑÓN TÓXICO (3 PUENTES TÁCTICOS)
-      for (let r = 0; r < ROWS; r++) {
-        for (let c = 0; c < COLS; c++) {
-          const diagC = 14 + (r / ROWS) * 28 + Math.sin(r * 0.32) * 2.0;
-          if (Math.abs(c - diagC) < 1.85) grid[r][c] = T_CHASM;
-        }
+      for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) {
+        if (Math.abs(c - (14 + (r / ROWS) * 28 + Math.sin(r * 0.32) * 2.0)) < 1.85) grid[r][c] = T_CHASM;
       }
       for (const br of [{ rStart: 5, rEnd: 7 }, { rStart: 16, rEnd: 19 }, { rStart: 28, rEnd: 30 }]) {
         for (let r = br.rStart; r <= br.rEnd; r++) for (let c = 0; c < COLS; c++) if (grid[r][c] === T_CHASM) grid[r][c] = T_BRIDGE;
@@ -872,7 +946,6 @@
       paintRoad(9, 28, 28, 17); paintRoad(28, 17, 46, 7);
       paintRoad(9, 28, 37, 29); paintRoad(37, 29, 46, 7);
       paintRoad(9, 28, 19, 6);  paintRoad(19, 6, 46, 7);
-
       for (const [c, r] of [[15,22],[16,22],[15,23],[7,15],[8,15],[7,16],[35,11],[36,11],[36,12],[44,21],[45,21],[45,22],[25,26],[26,26]]) {
         if (grid[r]?.[c] === T_DIRT) grid[r][c] = T_ROCK;
       }
@@ -885,28 +958,13 @@
         { name: 'Puente Sur', x: 37 * TILE, y: 29 * TILE }
       ];
     } else {
-      // MAPA 2: AUTOPISTA QUEBRADA (RUINAS ABIERTAS + CRÁTER CENTRAL DE MINERAL)
-      // Wide central highway + North/South flanking corridors divided by collapsed overpass ruins (rocks)
       paintRoad(8, 27, 28, 18); paintRoad(28, 18, 47, 7);
       paintRoad(8, 27, 10, 6);  paintRoad(10, 6, 47, 7);
       paintRoad(8, 27, 45, 29); paintRoad(45, 29, 47, 7);
-
-      // Collapsed concrete overpass pillars creating tactical lanes & ambush pockets
-      const walls = [
-        [20,8],[21,8],[22,8],[20,9],[21,9],
-        [23,13],[24,13],[23,14],
-        [33,21],[34,21],[34,22],
-        [34,26],[35,26],[36,26],[35,27],[36,27],
-        [15,18],[16,18],[15,19],
-        [40,15],[41,15],[41,16],
-        [27,5],[28,5],[27,30],[28,30]
-      ];
-      for (const [c, r] of walls) if (grid[r]?.[c] !== undefined) grid[r][c] = T_ROCK;
-
-      // Small toxic craters flanking the center
+      for (const [c, r] of [[20,8],[21,8],[22,8],[20,9],[21,9],[23,13],[24,13],[23,14],[33,21],[34,21],[34,22],[34,26],[35,26],[36,26],[35,27],[36,27],[15,18],[16,18],[15,19],[40,15],[41,15],[41,16],[27,5],[28,5],[27,30],[28,30]]) {
+        if (grid[r]?.[c] !== undefined) grid[r][c] = T_ROCK;
+      }
       for (const [c, r] of [[25,18],[26,18],[30,17],[31,17]]) grid[r][c] = T_CHASM;
-
-      // Rich starting patches + MASSIVE central contested crystal field!
       addOrePatch(5, 20, 2.8, 950); addOrePatch(15, 32, 2.8, 950);
       addOrePatch(28, 17, 3.8, 1850);
       addOrePatch(11, 7, 2.5, 1200); addOrePatch(44, 28, 2.5, 1200);
@@ -925,15 +983,12 @@
       time: 0, faction: fac,
       grid, ore, occupied, explored, visible,
       decals: [], hazards: [], buildings: [], units: [], projectiles: [], particles: [], beams: [], markers: [],
-      credits: [1550, 1800],
-      powerGen: [0, 0], powerUse: [0, 0], lowPower: [false, false],
+      credits: [1550, 1800], powerGen: [0, 0], powerUse: [0, 0], lowPower: [false, false],
       queues: { base: null, defense: null, units: null },
       placing: null, mode: 'normal',
       superweaponCD: 0, superweaponMaxCD: 70,
-      selectedUnits: new Set(),
-      controlGroups: { 1: new Set(), 2: new Set(), 3: new Set() },
-      selectedBuildingId: null,
-      camX: 0, camY: WORLD_H - 700, shake: 0,
+      selectedUnits: new Set(), controlGroups: { 1: new Set(), 2: new Set(), 3: new Set() },
+      selectedBuildingId: null, camX: 0, camY: WORLD_H - 700, shake: 0,
       waveNum: 0, nextWaveTime: difficulty === 'hard' ? 34 : 42,
       activeWaveIds: new Set(), waveRewardPending: false, waveFallbackRewardTime: 0,
       pickedPerks: [],
@@ -942,11 +997,9 @@
         powerMult: 1.0, buildSpeedMult: 1.0, harvestMult: 1.0, bulletRateMult: 1.0,
         apRounds: false, mammothDouble: false, clusterArtillery: false, orbitalFast: false, autoRepair: 0
       },
-      lastAttackAlert: -10,
-      stats: { unitsLost: 0, enemiesKilled: 0, buildingsBuilt: 0 }
+      lastAttackAlert: -10, stats: { unitsLost: 0, enemiesKilled: 0, buildingsBuilt: 0 }
     };
 
-    // Player Base (SW)
     placeBuildingDirect(s, PLAYER, 'hq', 6, 26);
     placeBuildingDirect(s, PLAYER, 'power', 4, 29);
     const pRef = placeBuildingDirect(s, PLAYER, 'refinery', 9, 24);
@@ -963,7 +1016,6 @@
       spawnUnit(s, PLAYER, 'boar', 13.5 * TILE, 27.5 * TILE);
     }
 
-    // Enemy Fortress (NE)
     placeBuildingDirect(s, ENEMY, 'hq', 47, 5);
     placeBuildingDirect(s, ENEMY, 'power', 50, 5);
     placeBuildingDirect(s, ENEMY, 'power', 50, 8);
@@ -972,7 +1024,6 @@
     placeBuildingDirect(s, ENEMY, 'barracks', 43, 5);
     placeBuildingDirect(s, ENEMY, 'factory', 42, 8);
     placeBuildingDirect(s, ENEMY, 'tech', 48, 2);
-
     placeBuildingDirect(s, ENEMY, 'pillbox', 40, 7);
     placeBuildingDirect(s, ENEMY, 'pillbox', 42, 11);
     placeBuildingDirect(s, ENEMY, 'flamer', 44, 12);
@@ -1008,8 +1059,7 @@
 
   function placeBuildingDirect(s, faction, typeId, col, row) {
     const def = BUILDINGS[typeId];
-    const hpMult = faction === PLAYER ? (s.faction.buildingHpMult + s.perks.buildingHpBonus) : 1.0;
-    const maxHp = Math.round(def.hp * hpMult);
+    const maxHp = Math.round(def.hp * (faction === PLAYER ? (s.faction.buildingHpMult + s.perks.buildingHpBonus) : 1.0));
     const b = {
       id: nextId++, type: typeId, faction, col, row, w: def.w, h: def.h,
       x: (col + def.w / 2) * TILE, y: (row + def.h / 2) * TILE,
@@ -1078,7 +1128,7 @@
   }
 
   // =========================================================================
-  // A* PATHFINDING
+  // A* PATHFINDING & FOG
   // =========================================================================
   function findPath(s, startX, startY, endX, endY, isEnemy = false) {
     const sc = Math.max(0, Math.min(COLS - 1, Math.floor(startX / TILE)));
@@ -1092,10 +1142,7 @@
       if (t === T_CHASM || t === T_ROCK) return false;
       const occ = s.occupied[r][c];
       if (occ === 0) return true;
-      if (isEnemy) {
-        const b = s.buildings.find(x => x.id === occ);
-        if (b && b.faction === PLAYER && b.type === 'wall') return true;
-      }
+      if (isEnemy) { const b = s.buildings.find(x => x.id === occ); if (b && b.faction === PLAYER && b.type === 'wall') return true; }
       return false;
     };
 
@@ -1128,11 +1175,8 @@
       open[bp] = open[open.length - 1]; open.pop(); inOpen[cur] = 0;
       if (cur === endIdx) { bestIdx = cur; break; }
       closed[cur] = 1;
-
-      const cc = cur % COLS, cr = (cur / COLS) | 0;
-      const hc = Math.hypot(ec - cc, er - cr);
+      const cc = cur % COLS, cr = (cur / COLS) | 0, hc = Math.hypot(ec - cc, er - cr);
       if (hc < bestH) { bestH = hc; bestIdx = cur; }
-
       for (let d = 0; d < 8; d++) {
         const nc = cc + dirs[d][0], nr = cr + dirs[d][1];
         if (!isWalkable(nc, nr)) continue;
@@ -1175,10 +1219,7 @@
   // ROGUELIKE UPGRADE MODAL
   // =========================================================================
   function openUpgradeModal() {
-    const s = state;
-    s.upgradeOpen = true; s.waveRewardPending = false;
-    SFX.play('upgrade');
-
+    const s = state; s.upgradeOpen = true; s.waveRewardPending = false; SFX.play('upgrade');
     const eligible = TECH_CARDS.filter(c => {
       if (c.id === 'sticky_napalm' && s.perks.stickyNapalm) return false;
       if (c.id === 'boar_breed' && s.perks.boarMastery) return false;
@@ -1189,13 +1230,11 @@
       return true;
     });
     const pool = [...eligible].sort(() => Math.random() - 0.5).slice(0, 3);
-    const grid = document.getElementById('upgradeCardsGrid');
-    grid.innerHTML = '';
+    const grid = document.getElementById('upgradeCardsGrid'); grid.innerHTML = '';
     document.getElementById('upgradeModalTitle').textContent = `OLEADA ${s.waveNum} SUPERADA — ELIGE 1 DOCTRINA`;
 
     for (const card of pool) {
-      const div = document.createElement('div');
-      div.className = 'tech-card';
+      const div = document.createElement('div'); div.className = 'tech-card';
       div.innerHTML = `
         <div>
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
@@ -1222,18 +1261,16 @@
   }
 
   function renderPerksBar() {
-    const bar = document.getElementById('activePerksBar');
-    bar.innerHTML = '';
+    const bar = document.getElementById('activePerksBar'); bar.innerHTML = '';
     for (const p of state.pickedPerks) {
-      const sp = document.createElement('span');
-      sp.className = 'perk-badge'; sp.title = `${p.title}: ${p.desc}`;
-      sp.textContent = `${p.icon} ${p.title}`;
+      const sp = document.createElement('span'); sp.className = 'perk-badge';
+      sp.title = `${p.title}: ${p.desc}`; sp.textContent = `${p.icon} ${p.title}`;
       bar.appendChild(sp);
     }
   }
 
   // =========================================================================
-  // GAME SIMULATION LOOP
+  // GAME UPDATE LOOP
   // =========================================================================
   function updateGame(dt) {
     const s = state;
@@ -1279,7 +1316,6 @@
       }
     }
 
-    // Hazards
     for (let i = s.hazards.length - 1; i >= 0; i--) {
       const h = s.hazards[i]; h.life -= sdt;
       if (Math.random() < 0.35) spawnParticles(h.x + (Math.random()-0.5)*h.r, h.y + (Math.random()-0.5)*h.r, Math.random()<0.5 ? '#f97316' : '#facc15', 1, 25);
@@ -1287,21 +1323,18 @@
       if (h.life <= 0) s.hazards.splice(i, 1);
     }
 
-    // Buildings
     for (const b of s.buildings) {
       const def = BUILDINGS[b.type];
       b.muzzleFlash = Math.max(0, b.muzzleFlash - sdt);
       if (b.hp < b.maxHp * 0.55 && Math.random() < 0.14) {
-        s.particles.push({ x: b.x + (Math.random()-0.5)*b.w*24, y: b.y + (Math.random()-0.5)*b.h*18, vx: (Math.random()-0.5)*10, vy: -20 - Math.random()*14, life: 0.65, maxLife: 0.65, size: 5, color: Math.random()<0.25 ? '#f97316' : '#334155' });
+        s.particles.push({ x: b.x + (Math.random()-0.5)*b.w*24, y: b.y - 8 + (Math.random()-0.5)*b.h*16, vx: (Math.random()-0.5)*10, vy: -22 - Math.random()*14, life: 0.7, maxLife: 0.7, size: 5.5, color: Math.random()<0.25 ? '#f97316' : '#334155' });
       }
       if (b.repairing) {
         if (b.hp >= b.maxHp) { b.hp = b.maxHp; b.repairing = false; }
         else {
           const heal = 48 * sdt, cost = heal * 0.15;
-          if (s.credits[b.faction] >= cost) {
-            s.credits[b.faction] -= cost; b.hp = Math.min(b.maxHp, b.hp + heal);
-            if (Math.random() < 0.25) spawnParticles(b.x, b.y, '#38bdf8', 1, 28);
-          } else b.repairing = false;
+          if (s.credits[b.faction] >= cost) { s.credits[b.faction] -= cost; b.hp = Math.min(b.maxHp, b.hp + heal); if (Math.random() < 0.25) spawnParticles(b.x, b.y, '#38bdf8', 1, 28); }
+          else b.repairing = false;
         }
       }
       if (def.range) {
@@ -1310,23 +1343,17 @@
         if (b.fireCD <= 0) {
           const t = findNearestEnemyUnit(s, b.x, b.y, b.faction, def.range);
           if (t) {
-            b.angle = Math.atan2(t.y - b.y, t.x - b.x);
-            b.muzzleFlash = 0.09;
+            b.angle = Math.atan2(t.y - b.y, t.x - b.x); b.muzzleFlash = 0.09;
             fireWeapon(s, b, t, 'unit', def);
-            const rMult = (b.faction === PLAYER && def.proj === 'bullet') ? s.perks.bulletRateMult : 1.0;
-            b.fireCD = def.fireRate / rMult;
+            b.fireCD = def.fireRate / ((b.faction === PLAYER && def.proj === 'bullet') ? s.perks.bulletRateMult : 1.0);
           }
         }
       }
     }
 
-    // Units
     for (const u of s.units) {
       const def = UNITS[u.type];
-      u.fireCD = Math.max(0, u.fireCD - sdt);
-      u.repathCD = Math.max(0, u.repathCD - sdt);
-      u.muzzleFlash = Math.max(0, u.muzzleFlash - sdt);
-
+      u.fireCD = Math.max(0, u.fireCD - sdt); u.repathCD = Math.max(0, u.repathCD - sdt); u.muzzleFlash = Math.max(0, u.muzzleFlash - sdt);
       if (u.faction === PLAYER && s.perks.autoRepair > 0 && u.hp < u.maxHp) u.hp = Math.min(u.maxHp, u.hp + s.perks.autoRepair * sdt);
       if (def.isHarvester) { updateHarvester(s, u, def, sdt); continue; }
 
@@ -1350,21 +1377,19 @@
       if (target) {
         const pad = u.targetType === 'building' ? (BUILDINGS[target.type].w * TILE * 0.45) : UNITS[target.type].radius;
         if (Math.hypot(target.x - u.x, target.y - u.y) - pad <= effRange) {
-          inRange = true;
-          u.turretAngle = Math.atan2(target.y - u.y, target.x - u.x);
+          inRange = true; u.turretAngle = Math.atan2(target.y - u.y, target.x - u.x);
+          // Rotate sprite smoothly toward target when firing
+          u.angle = u.turretAngle;
           if (def.proj === 'kamikaze') {
             const rad = (u.faction === PLAYER && s.perks.boarMastery) ? def.splash * 1.4 : def.splash;
             SFX.play('explosion'); s.shake = Math.max(s.shake, 7);
             applySplashDamage(s, u.x, u.y, rad, def.dmg, { antiArmor: 1.35 }, u.faction);
-            spawnParticles(u.x, u.y, '#f97316', 22, 130); spawnParticles(u.x, u.y, '#facc15', 14, 90);
-            s.decals.push({ x: u.x, y: u.y, r: 22, type: 'crater' });
-            u.hp = 0; continue;
+            spawnParticles(u.x, u.y, '#f97316', 24, 135); spawnParticles(u.x, u.y, '#facc15', 14, 90);
+            s.decals.push({ x: u.x, y: u.y, r: 22, type: 'crater' }); u.hp = 0; continue;
           }
           if (u.fireCD <= 0) {
-            u.muzzleFlash = 0.09;
-            fireWeapon(s, u, target, u.targetType, def);
-            const rMult = (u.faction === PLAYER && def.proj === 'bullet') ? s.perks.bulletRateMult : 1.0;
-            u.fireCD = def.fireRate / rMult;
+            u.muzzleFlash = 0.09; fireWeapon(s, u, target, u.targetType, def);
+            u.fireCD = def.fireRate / ((u.faction === PLAYER && def.proj === 'bullet') ? s.perks.bulletRateMult : 1.0);
           }
         } else if (u.repathCD <= 0 && (u.path.length === 0 || u.faction === ENEMY || !u.attackMoveDest)) {
           u.path = findPath(s, u.x, u.y, target.x, target.y, u.faction === ENEMY); u.repathCD = 0.85;
@@ -1387,9 +1412,8 @@
           u.angle = Math.atan2(dy, dx); if (!target) u.turretAngle = u.angle;
           u.walkPhase += sdt * 11;
           moveUnitSafe(s, u, (dx / dist) * spd * sdt, (dy / dist) * spd * sdt);
-          // Tread / foot dust
           if (def.armor !== 'infantry' && Math.random() < 0.16) {
-            s.particles.push({ x: u.x - Math.cos(u.angle)*10, y: u.y - Math.sin(u.angle)*10, vx: (Math.random()-0.5)*10, vy: (Math.random()-0.5)*10, life: 0.3, maxLife: 0.3, size: 3.5, color: 'rgba(120,103,84,0.65)' });
+            s.particles.push({ x: u.x - Math.cos(u.angle)*14, y: u.y - Math.sin(u.angle)*14, vx: (Math.random()-0.5)*10, vy: (Math.random()-0.5)*10, life: 0.32, maxLife: 0.32, size: 4, color: 'rgba(138,108,82,0.65)' });
           }
         }
       } else if (!inRange && u.attackMoveDest && !target && u.repathCD <= 0) {
@@ -1397,11 +1421,10 @@
       }
     }
 
-    // Separation
     for (let i = 0; i < s.units.length; i++) {
       const a = s.units[i], ra = UNITS[a.type].radius;
       for (let j = i + 1; j < s.units.length; j++) {
-        const b = s.units[j], minD = ra + UNITS[b.type].radius + 3;
+        const b = s.units[j], minD = ra + UNITS[b.type].radius + 4;
         const dx = b.x - a.x, dy = b.y - a.y, d2 = dx * dx + dy * dy;
         if (d2 > 0.01 && d2 < minD * minD) {
           const d = Math.sqrt(d2), push = (minD - d) * 0.35;
@@ -1411,7 +1434,6 @@
       }
     }
 
-    // Projectiles
     for (let i = s.projectiles.length - 1; i >= 0; i--) {
       const p = s.projectiles[i], dx = p.tx - p.x, dy = p.ty - p.y, dist = Math.hypot(dx, dy), step = p.speed * sdt;
       if ((p.type === 'rocket' || p.type === 'artillery') && Math.random() < 0.65) {
@@ -1430,7 +1452,6 @@
 
     cleanupDead(s);
     updateEnemyAI(s, sdt);
-
     if (s.waveRewardPending && (s.activeWaveIds.size === 0 || s.time >= s.waveFallbackRewardTime)) openUpgradeModal();
     if (Math.floor(s.time * 5) !== Math.floor((s.time - sdt) * 5)) updateFog(s);
   }
@@ -1462,15 +1483,11 @@
       }
       return best;
     };
-
     if (u.harvestState === 'seekOre') {
       if (u.cargo >= def.capacity) { u.harvestState = 'returnRef'; u.path = []; return; }
       if (u.path.length === 0 && u.repathCD <= 0) {
         const p = findOre();
-        if (p) {
-          if (Math.hypot(p.x - u.x, p.y - u.y) < 38) u.harvestState = 'mining';
-          else { u.path = findPath(s, u.x, u.y, p.x, p.y, false); u.repathCD = 1.0; }
-        }
+        if (p) { if (Math.hypot(p.x - u.x, p.y - u.y) < 38) u.harvestState = 'mining'; else { u.path = findPath(s, u.x, u.y, p.x, p.y, false); u.repathCD = 1.0; } }
       }
     } else if (u.harvestState === 'mining') {
       const c = Math.floor(u.x / TILE), r = Math.floor(u.y / TILE); let mined = false;
@@ -1487,14 +1504,9 @@
       const ref = findRef(); if (!ref) return;
       if (Math.hypot(ref.x - u.x, ref.y - u.y) < 88) {
         const pay = Math.round(u.cargo); s.credits[u.faction] += pay; u.cargo = 0; u.harvestState = 'seekOre'; u.path = [];
-        if (u.faction === PLAYER && pay > 0) {
-          SFX.play('cash'); s.markers.push({ x: ref.x, y: ref.y - 24, text: `+$${pay}`, color: '#facc15', life: 1.4, maxLife: 1.4 });
-        }
-      } else if (u.path.length === 0 && u.repathCD <= 0) {
-        u.path = findPath(s, u.x, u.y, ref.x, ref.y + 42, false); u.repathCD = 1.0;
-      }
+        if (u.faction === PLAYER && pay > 0) { SFX.play('cash'); s.markers.push({ x: ref.x, y: ref.y - 26, text: `+$${pay}`, color: '#facc15', life: 1.4, maxLife: 1.4 }); }
+      } else if (u.path.length === 0 && u.repathCD <= 0) { u.path = findPath(s, u.x, u.y, ref.x, ref.y + 42, false); u.repathCD = 1.0; }
     }
-
     if (u.path.length > 0 && u.harvestState !== 'mining') {
       const wp = u.path[0], dx = wp.x - u.x, dy = wp.y - u.y, dist = Math.hypot(dx, dy);
       if (dist < 14) u.path.shift();
@@ -1505,31 +1517,24 @@
   // =========================================================================
   // COMBAT
   // =========================================================================
-  function findNearestEnemyUnit(s, x, y, myFaction, maxRange, exclude = null) {
-    let best = null, bestD = maxRange;
-    for (const u of s.units) {
-      if (u.faction === myFaction || u.hp <= 0 || (exclude && exclude.has(u.id))) continue;
-      const d = Math.hypot(u.x - x, u.y - y);
-      if (d < bestD) { bestD = d; best = u; }
-    }
+  function findNearestEnemyUnit(s, x, y, f, maxR, ex = null) {
+    let best = null, bd = maxR;
+    for (const u of s.units) { if (u.faction === f || u.hp <= 0 || (ex && ex.has(u.id))) continue; const d = Math.hypot(u.x - x, u.y - y); if (d < bd) { bd = d; best = u; } }
     return best;
   }
-  function findNearestEnemyBuilding(s, x, y, myFaction, maxRange) {
-    let best = null, bestD = maxRange;
-    for (const b of s.buildings) {
-      if (b.faction === myFaction || b.hp <= 0) continue;
-      const d = Math.hypot(b.x - x, b.y - y) - BUILDINGS[b.type].w * TILE * 0.4;
-      if (d < bestD) { bestD = d; best = b; }
-    }
+  function findNearestEnemyBuilding(s, x, y, f, maxR) {
+    let best = null, bd = maxR;
+    for (const b of s.buildings) { if (b.faction === f || b.hp <= 0) continue; const d = Math.hypot(b.x - x, b.y - y) - BUILDINGS[b.type].w * TILE * 0.4; if (d < bd) { bd = d; best = b; } }
     return best;
   }
 
   function fireWeapon(s, shooter, target, targetType, def) {
     if (def.proj === 'tesla') {
       SFX.play('tesla');
-      s.beams.push({ x1: shooter.x, y1: shooter.y - 10, x2: target.x, y2: target.y, color: '#38bdf8', life: 0.24, maxLife: 0.24 });
-      dealDamage(s, target, targetType, def.dmg, def, shooter.faction);
-      spawnParticles(target.x, target.y, '#7dd3fc', 8, 75);
+      const sy = shooter.col !== undefined ? shooter.y - 34 : shooter.y - 4;
+      s.beams.push({ x1: shooter.x, y1: sy, x2: target.x, y2: target.y, color: '#38bdf8', life: 0.25, maxLife: 0.25 });
+      dealDamage(s, target, targetType, def.dmg, def);
+      spawnParticles(target.x, target.y, '#7dd3fc', 9, 80);
       const bounces = shooter.faction === PLAYER ? s.perks.teslaChain : 0;
       if (bounces > 0) {
         const hit = new Set([target.id]); let px = target.x, py = target.y;
@@ -1537,8 +1542,8 @@
           const nt = findNearestEnemyUnit(s, px, py, shooter.faction, 165, hit);
           if (!nt) break;
           hit.add(nt.id);
-          s.beams.push({ x1: px, y1: py, x2: nt.x, y2: nt.y, color: '#7dd3fc', life: 0.24, maxLife: 0.24 });
-          dealDamage(s, nt, 'unit', def.dmg * 0.65, def, shooter.faction);
+          s.beams.push({ x1: px, y1: py, x2: nt.x, y2: nt.y, color: '#7dd3fc', life: 0.25, maxLife: 0.25 });
+          dealDamage(s, nt, 'unit', def.dmg * 0.65, def);
           spawnParticles(nt.x, nt.y, '#bae6fd', 6, 65);
           px = nt.x; py = nt.y;
         }
@@ -1547,13 +1552,12 @@
     }
     if (def.proj === 'flame') {
       SFX.play('flame');
-      s.beams.push({ x1: shooter.x, y1: shooter.y, x2: target.x, y2: target.y, color: '#f97316', isFlame: true, life: 0.22, maxLife: 0.22 });
+      const sy = shooter.col !== undefined ? shooter.y - 24 : shooter.y;
+      s.beams.push({ x1: shooter.x, y1: sy, x2: target.x, y2: target.y, color: '#f97316', isFlame: true, life: 0.22, maxLife: 0.22 });
       applySplashDamage(s, target.x, target.y, def.splash || 48, def.dmg, def, shooter.faction);
-      spawnParticles(target.x, target.y, '#fb923c', 10, 65);
+      spawnParticles(target.x, target.y, '#fb923c', 11, 70);
       if ((shooter.faction === PLAYER && s.perks.stickyNapalm) || shooter.type === 'pyrotruck') {
-        if (s.hazards.length < 30) {
-          s.hazards.push({ x: target.x, y: target.y, r: s.perks.stickyNapalm ? 42 : 28, life: s.perks.stickyNapalm ? 4.2 : 2.2, dps: s.perks.stickyNapalm ? 26 : 14, faction: shooter.faction });
-        }
+        if (s.hazards.length < 30) s.hazards.push({ x: target.x, y: target.y, r: s.perks.stickyNapalm ? 42 : 28, life: s.perks.stickyNapalm ? 4.2 : 2.2, dps: s.perks.stickyNapalm ? 26 : 14, faction: shooter.faction });
       }
       return;
     }
@@ -1584,16 +1588,14 @@
         s.decals.push({ x: p.tx, y: p.ty, r: 16, type: 'crater' });
         if (p.faction === PLAYER && s.perks.clusterArtillery) {
           for (let k = 0; k < 3; k++) {
-            const a = (Math.PI * 2 * k) / 3 + Math.random();
-            const cx = p.tx + Math.cos(a) * 46, cy = p.ty + Math.sin(a) * 46;
-            applySplashDamage(s, cx, cy, 42, p.dmg * 0.5, p, p.faction);
-            spawnParticles(cx, cy, '#fb923c', 9, 70);
+            const a = (Math.PI * 2 * k) / 3 + Math.random(), cx = p.tx + Math.cos(a) * 46, cy = p.ty + Math.sin(a) * 46;
+            applySplashDamage(s, cx, cy, 42, p.dmg * 0.5, p, p.faction); spawnParticles(cx, cy, '#fb923c', 9, 70);
           }
         }
       }
     } else {
       const tgt = p.targetType === 'unit' ? s.units.find(u => u.id === p.targetId) : s.buildings.find(b => b.id === p.targetId);
-      if (tgt && tgt.hp > 0) dealDamage(s, tgt, p.targetType, p.dmg, p, p.faction);
+      if (tgt && tgt.hp > 0) dealDamage(s, tgt, p.targetType, p.dmg, p);
       spawnParticles(p.tx, p.ty, p.type === 'rocket' ? '#fb923c' : '#fde047', 4, 48);
     }
   }
@@ -1601,11 +1603,11 @@
   function applySplashDamage(s, x, y, radius, dmg, weapon, attackerFaction) {
     for (const u of s.units) if (u.faction !== attackerFaction && u.hp > 0) {
       const d = Math.hypot(u.x - x, u.y - y);
-      if (d <= radius) dealDamage(s, u, 'unit', dmg * (1 - d / (radius * 1.45)), weapon, attackerFaction);
+      if (d <= radius) dealDamage(s, u, 'unit', dmg * (1 - d / (radius * 1.45)), weapon);
     }
     for (const b of s.buildings) if (b.faction !== attackerFaction && b.hp > 0) {
       const d = Math.hypot(b.x - x, b.y - y) - BUILDINGS[b.type].w * TILE * 0.35;
-      if (d <= radius) dealDamage(s, b, 'building', dmg * 0.85, weapon, attackerFaction);
+      if (d <= radius) dealDamage(s, b, 'building', dmg * 0.85, weapon);
     }
   }
 
@@ -1662,15 +1664,9 @@
     }
   }
 
-  // =========================================================================
-  // ENEMY AI WAVE DIRECTOR
-  // =========================================================================
   function updateEnemyAI(s, dt) {
     if (hasBuilding(s, ENEMY, 'refinery')) s.credits[ENEMY] += (difficulty === 'hard' ? 18 : 11) * dt;
-    if (s.time >= s.nextWaveTime) {
-      s.waveNum++; s.nextWaveTime = s.time + (difficulty === 'hard' ? 62 : 76);
-      launchEnemyWave(s, s.waveNum);
-    }
+    if (s.time >= s.nextWaveTime) { s.waveNum++; s.nextWaveTime = s.time + (difficulty === 'hard' ? 62 : 76); launchEnemyWave(s, s.waveNum); }
     const pHQ = s.buildings.find(b => b.faction === PLAYER && b.type === 'hq') || s.buildings.find(b => b.faction === PLAYER);
     if (pHQ) {
       for (const u of s.units) {
@@ -1706,7 +1702,6 @@
 
     const route = s.waveRoutes[(wave - 1) % s.waveRoutes.length];
     s.activeWaveIds.clear();
-
     for (const item of comp) {
       const sx = Math.min(WORLD_W - 30, Math.max(30, item.from.x + (Math.random() - 0.5) * 70));
       const sy = Math.min(WORLD_H - 30, item.from.y + (item.from.h / 2) * TILE + 26 + Math.random() * 20);
@@ -1714,16 +1709,12 @@
       u.aiRole = 'attack'; s.activeWaveIds.add(u.id);
       u.path = findPath(s, u.x, u.y, route.x, route.y, true).concat(findPath(s, route.x, route.y, pHQ.x, pHQ.y, true));
     }
-
-    s.waveRewardPending = true;
-    s.waveFallbackRewardTime = s.time + 48;
-    showAlert(`🚨 OLEADA ${wave} — ${route.name.toUpperCase()}`, 'amber');
-    SFX.play('alert');
+    s.waveRewardPending = true; s.waveFallbackRewardTime = s.time + 48;
+    showAlert(`🚨 OLEADA ${wave} — ${route.name.toUpperCase()}`, 'amber'); SFX.play('alert');
   }
 
   function triggerSuperweapon(wx, wy) {
-    const s = state;
-    s.superweaponCD = 0; s.mode = 'normal'; SFX.play('superweapon'); s.shake = 12;
+    const s = state; s.superweaponCD = 0; s.mode = 'normal'; SFX.play('superweapon'); s.shake = 12;
     showAlert('☢ DESCARGA ORBITAL IMPACTADA', 'sky');
     s.beams.push({ x1: wx, y1: wy - 480, x2: wx, y2: wy, color: '#38bdf8', isOrbital: true, life: 0.7, maxLife: 0.7 });
     spawnParticles(wx, wy, '#38bdf8', 42, 190); spawnParticles(wx, wy, '#f97316', 35, 145);
@@ -1733,7 +1724,7 @@
   }
 
   // =========================================================================
-  // 2.5D PIXEL-ART RENDERER
+  // REAL PIXEL-ART SPRITE RENDERING ENGINE
   // =========================================================================
   function render() {
     const s = state; if (!s) return;
@@ -1746,24 +1737,26 @@
     ctx.translate(-Math.round(s.camX + shX), -Math.round(s.camY + shY));
 
     if (terrainCache) ctx.drawImage(terrainCache, 0, 0);
-    else { ctx.fillStyle = '#413428'; ctx.fillRect(0, 0, WORLD_W, WORLD_H); }
+    else { ctx.fillStyle = '#4a382b'; ctx.fillRect(0, 0, WORLD_W, WORLD_H); }
 
     const c0 = Math.max(0, Math.floor(s.camX / TILE)), c1 = Math.min(COLS - 1, Math.ceil((s.camX + vw) / TILE));
     const r0 = Math.max(0, Math.floor(s.camY / TILE)), r1 = Math.min(ROWS - 1, Math.ceil((s.camY + vh) / TILE));
 
-    // Glowing Radioactive Crystals
+    // Glowing Radioactive Ore Crystals (Real Sprite!)
     for (let r = r0; r <= r1; r++) for (let c = c0; c <= c1; c++) {
       const amt = s.ore[r][c]; if (amt <= 0) continue;
-      const x = c * TILE, y = r * TILE, sc = Math.min(1, 0.45 + amt / 1200);
+      const x = c * TILE, y = r * TILE, sc = Math.min(1.05, 0.52 + amt / 1250);
       ctx.fillStyle = `rgba(250,204,21,${0.14 + Math.sin(s.time * 4 + c + r) * 0.06})`;
-      ctx.beginPath(); ctx.arc(x + 20, y + 20, 17 * sc, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = '#a16207'; ctx.fillRect(x + 9, y + 17, 9 * sc, 10 * sc);
-      ctx.fillStyle = '#facc15'; ctx.fillRect(x + 19, y + 9, 8 * sc, 15 * sc);
-      ctx.fillStyle = '#a3e635'; ctx.fillRect(x + 14, y + 21, 9 * sc, 8 * sc);
-      ctx.fillStyle = '#fef9c3'; ctx.fillRect(x + 21, y + 11, 3 * sc, 4 * sc);
+      ctx.beginPath(); ctx.arc(x + 20, y + 20, 18 * sc, 0, Math.PI * 2); ctx.fill();
+      if (SPRITES.ore) {
+        const sz = 44 * sc;
+        ctx.drawImage(SPRITES.ore, x + 20 - sz / 2, y + 20 - sz / 2 - 3, sz, sz);
+      } else {
+        ctx.fillStyle = '#facc15'; ctx.fillRect(x + 12, y + 12, 16 * sc, 16 * sc);
+      }
     }
 
-    // Decals & Burning Napalm
+    // Craters & Burning Napalm Pools
     for (const d of s.decals) {
       if (d.x + d.r < s.camX || d.x - d.r > s.camX + vw || d.y + d.r < s.camY || d.y - d.r > s.camY + vh) continue;
       ctx.fillStyle = 'rgba(12,10,8,0.48)'; ctx.beginPath(); ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2); ctx.fill();
@@ -1780,10 +1773,15 @@
       const def = BUILDINGS[s.placing.id];
       const gc = Math.floor(mouse.wx / TILE - def.w / 2 + 0.5), gr = Math.floor(mouse.wy / TILE - def.h / 2 + 0.5);
       const valid = canPlaceBuilding(s, PLAYER, s.placing.id, gc, gr);
-      ctx.fillStyle = valid ? 'rgba(34,197,94,0.35)' : 'rgba(239,68,68,0.4)';
+      ctx.fillStyle = valid ? 'rgba(34,197,94,0.34)' : 'rgba(239,68,68,0.4)';
       ctx.strokeStyle = valid ? '#22c55e' : '#ef4444'; ctx.lineWidth = 2;
       ctx.fillRect(gc * TILE, gr * TILE, def.w * TILE, def.h * TILE);
       ctx.strokeRect(gc * TILE, gr * TILE, def.w * TILE, def.h * TILE);
+      if (SPRITES[s.placing.id]) {
+        ctx.globalAlpha = 0.65;
+        drawBuildingSprite(ctx, { type: s.placing.id, faction: PLAYER, col: gc, row: gr, w: def.w, h: def.h, x: (gc + def.w/2)*TILE, y: (gr + def.h/2)*TILE, hp: 1, maxHp: 1 }, s, true);
+        ctx.globalAlpha = 1;
+      }
       if (def.range) {
         ctx.beginPath(); ctx.arc((gc + def.w / 2) * TILE, (gr + def.h / 2) * TILE, def.range, 0, Math.PI * 2);
         ctx.strokeStyle = 'rgba(56,189,248,0.5)'; ctx.setLineDash([6, 4]); ctx.stroke(); ctx.setLineDash([]);
@@ -1795,16 +1793,20 @@
       ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2; ctx.setLineDash([8, 5]); ctx.stroke(); ctx.setLineDash([]);
     }
 
-    // Depth-sorted Buildings
-    for (const b of [...s.buildings].sort((a, b) => a.y - b.y)) {
+    // Depth-sorted Entities (Buildings + Units interleaved by Y for real 2.5D depth!)
+    const drawList = [];
+    for (const b of s.buildings) {
       if (s.fogEnabled && b.faction === ENEMY && !s.explored[b.row]?.[b.col]) continue;
-      drawBuilding25D(ctx, b, s);
+      drawList.push({ kind: 'b', y: (b.row + b.h) * TILE, obj: b });
     }
-
-    // Units
     for (const u of s.units) {
       if (s.fogEnabled && u.faction === ENEMY && !s.visible[Math.floor(u.y / TILE)]?.[Math.floor(u.x / TILE)]) continue;
-      drawUnitPixel(ctx, u, s, s.selectedUnits.has(u.id));
+      drawList.push({ kind: 'u', y: u.y + 8, obj: u });
+    }
+    drawList.sort((a, b) => a.y - b.y);
+    for (const item of drawList) {
+      if (item.kind === 'b') drawBuildingSprite(ctx, item.obj, s, false);
+      else drawUnitSprite(ctx, item.obj, s, s.selectedUnits.has(item.obj.id));
     }
 
     // Beams
@@ -1819,9 +1821,9 @@
         ctx.beginPath(); ctx.arc(bm.x2, bm.y2, 160 * (1 - a * 0.35), 0, Math.PI * 2);
         ctx.strokeStyle = `rgba(56,189,248,${a * 0.85})`; ctx.lineWidth = 5; ctx.stroke();
       } else if (bm.isFlame) {
-        ctx.strokeStyle = `rgba(249,115,22,${a * 0.9})`; ctx.lineWidth = 13 * a; ctx.lineCap = 'round';
+        ctx.strokeStyle = `rgba(249,115,22,${a * 0.9})`; ctx.lineWidth = 14 * a; ctx.lineCap = 'round';
         ctx.beginPath(); ctx.moveTo(bm.x1, bm.y1); ctx.lineTo(bm.x2, bm.y2); ctx.stroke();
-        ctx.strokeStyle = `rgba(254,240,138,${a})`; ctx.lineWidth = 5 * a;
+        ctx.strokeStyle = `rgba(254,240,138,${a})`; ctx.lineWidth = 5.5 * a;
         ctx.beginPath(); ctx.moveTo(bm.x1, bm.y1); ctx.lineTo(bm.x2, bm.y2); ctx.stroke();
       } else {
         ctx.strokeStyle = `rgba(56,189,248,${a})`; ctx.lineWidth = 4.5;
@@ -1831,14 +1833,14 @@
           ctx.lineTo(bm.x1 + (bm.x2 - bm.x1) * t + (Math.random()-0.5)*18, bm.y1 + (bm.y2 - bm.y1) * t + (Math.random()-0.5)*18);
         }
         ctx.lineTo(bm.x2, bm.y2); ctx.stroke();
-        ctx.strokeStyle = `rgba(255,255,255,${a})`; ctx.lineWidth = 1.5; ctx.stroke();
+        ctx.strokeStyle = `rgba(255,255,255,${a})`; ctx.lineWidth = 1.6; ctx.stroke();
       }
       ctx.restore();
     }
 
     for (const p of s.projectiles) {
       ctx.fillStyle = p.type === 'artillery' ? '#fb923c' : p.type === 'rocket' ? '#f87171' : '#fde047';
-      ctx.beginPath(); ctx.arc(p.x, p.y, p.type === 'artillery' ? 4.5 : p.type === 'shell' ? 3.2 : 2.3, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.type === 'artillery' ? 4.8 : p.type === 'shell' ? 3.5 : 2.5, 0, Math.PI * 2); ctx.fill();
     }
     for (const pt of s.particles) {
       ctx.globalAlpha = Math.max(0, pt.life / pt.maxLife);
@@ -1847,8 +1849,7 @@
     }
     ctx.globalAlpha = 1;
     for (const m of s.markers) {
-      const a = Math.max(0, m.life / m.maxLife);
-      ctx.globalAlpha = a;
+      const a = Math.max(0, m.life / m.maxLife); ctx.globalAlpha = a;
       if (m.text) { ctx.font = 'bold 13px monospace'; ctx.fillStyle = m.color; ctx.textAlign = 'center'; ctx.fillText(m.text, m.x, m.y - (1 - a) * 26); }
       else { ctx.strokeStyle = m.color; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(m.x, m.y, 16 * (1 - a) + 4, 0, Math.PI * 2); ctx.stroke(); }
     }
@@ -1856,8 +1857,8 @@
 
     if (s.fogEnabled) {
       for (let r = r0; r <= r1; r++) for (let c = c0; c <= c1; c++) {
-        if (!s.explored[r][c]) { ctx.fillStyle = 'rgba(9,12,16,0.93)'; ctx.fillRect(c * TILE, r * TILE, TILE, TILE); }
-        else if (!s.visible[r][c]) { ctx.fillStyle = 'rgba(9,12,16,0.42)'; ctx.fillRect(c * TILE, r * TILE, TILE, TILE); }
+        if (!s.explored[r][c]) { ctx.fillStyle = 'rgba(8,11,15,0.93)'; ctx.fillRect(c * TILE, r * TILE, TILE, TILE); }
+        else if (!s.visible[r][c]) { ctx.fillStyle = 'rgba(8,11,15,0.40)'; ctx.fillRect(c * TILE, r * TILE, TILE, TILE); }
       }
     }
     ctx.restore();
@@ -1871,219 +1872,98 @@
     renderMinimap(s, vw, vh);
   }
 
-  function drawBuilding25D(ctx, b, s) {
+  function drawBuildingSprite(ctx, b, s, isGhost) {
+    const def = BUILDINGS[b.type];
     const x = b.col * TILE, y = b.row * TILE, w = b.w * TILE, h = b.h * TILE;
-    const tc = b.faction === PLAYER ? s.faction.color : '#dc2626';
-    const tl = b.faction === PLAYER ? s.faction.light : '#f87171';
-    const wallH = b.type === 'wall' ? 9 : 14;
+    const teamColor = b.faction === PLAYER ? s.faction.accent : '#ef4444';
 
-    // Ground drop shadow
-    ctx.fillStyle = 'rgba(0,0,0,0.48)'; ctx.fillRect(x + 6, y + 7, w - 2, h - 2);
-    // Concrete pad with corner rivets
-    ctx.fillStyle = '#252c36'; ctx.fillRect(x + 2, y + 2, w - 4, h - 4);
-    // 2.5D front facade
-    ctx.fillStyle = '#1b212a'; ctx.fillRect(x + 4, y + h - wallH - 2, w - 8, wallH);
-    ctx.fillStyle = tc; ctx.fillRect(x + 6, y + h - wallH + 2, w - 12, 3);
-    // Hazard door detail on front wall
-    if (b.w >= 2) {
-      ctx.fillStyle = '#0f172a'; ctx.fillRect(b.x - 8, y + h - wallH + 5, 16, wallH - 7);
+    if (!isGhost) {
+      // Soft ground shadow + subtle faction base indicator frame
+      ctx.fillStyle = 'rgba(0,0,0,0.42)';
+      ctx.beginPath(); ctx.ellipse(b.x + 4, b.y + h * 0.24, w * 0.52, h * 0.34, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = s.selectedBuildingId === b.id ? '#38bdf8' : (b.faction === PLAYER ? 'rgba(56,189,248,0.38)' : 'rgba(239,68,68,0.55)');
+      ctx.lineWidth = s.selectedBuildingId === b.id ? 2.5 : 1.5;
+      ctx.strokeRect(x + 2, y + 2, w - 4, h - 4);
     }
 
-    // Elevated roof
-    const ry = y - 5, rh = h - wallH + 3;
-    ctx.fillStyle = b.type === 'wall' ? '#64748b' : '#3c4657';
-    ctx.fillRect(x + 4, ry + 4, w - 8, rh - 4);
-    ctx.strokeStyle = s.selectedBuildingId === b.id ? '#38bdf8' : '#0f141c';
-    ctx.lineWidth = s.selectedBuildingId === b.id ? 2.5 : 1.5;
-    ctx.strokeRect(x + 4, ry + 4, w - 8, rh - 4);
-    ctx.fillStyle = 'rgba(255,255,255,0.13)'; ctx.fillRect(x + 5, ry + 5, w - 10, 3);
-
-    if (b.type === 'hq') {
-      ctx.fillStyle = tc; ctx.fillRect(x + 12, ry + 12, w - 24, rh - 22);
-      ctx.fillStyle = '#1e293b'; ctx.fillRect(x + 24, ry + 22, w - 48, rh - 40);
-      // Blinking command LEDs
-      ctx.fillStyle = (Math.floor(s.time * 3) & 1) ? '#22c55e' : '#facc15';
-      ctx.fillRect(x + 15, ry + 15, 4, 4); ctx.fillRect(x + w - 19, ry + 15, 4, 4);
-      // Rotating radar dish
-      ctx.save(); ctx.translate(b.x, ry + rh / 2); ctx.rotate(s.time * 1.5);
-      ctx.strokeStyle = '#facc15'; ctx.lineWidth = 3;
-      ctx.beginPath(); ctx.arc(0, 0, 18, -0.78, 0.78); ctx.stroke();
-      ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(15, 0); ctx.stroke();
-      ctx.restore();
-    } else if (b.type === 'power') {
-      for (const ox of [-16, 16]) {
-        ctx.fillStyle = '#1e293b'; ctx.beginPath(); ctx.arc(b.x + ox, ry + rh / 2, 14, 0, Math.PI * 2); ctx.fill();
-        ctx.strokeStyle = tc; ctx.lineWidth = 3; ctx.stroke();
-        ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.arc(b.x + ox, ry + rh / 2, 6 + Math.sin(s.time * 7) * 1.5, 0, Math.PI * 2); ctx.fill();
-      }
-      ctx.fillStyle = '#94a3b8'; ctx.fillRect(b.x - 10, ry + rh / 2 - 2, 20, 4);
-    } else if (b.type === 'refinery') {
-      ctx.fillStyle = tc; ctx.fillRect(x + 10, ry + 10, 34, 24);
-      ctx.fillStyle = '#eab308'; ctx.fillRect(x + 52, ry + 10, 52, 18);
-      ctx.fillStyle = '#0f172a'; ctx.fillRect(x + 56, ry + 32, 44, 16);
-      ctx.fillStyle = `rgba(249,115,22,${0.55 + Math.sin(s.time * 9) * 0.25})`;
-      ctx.fillRect(x + 16, ry + 38, 22, 10);
-    } else if (b.type === 'barracks') {
-      ctx.fillStyle = '#2d3748'; ctx.fillRect(x + 10, ry + 10, w - 20, rh - 18);
-      ctx.fillStyle = tc; ctx.fillRect(x + 10, ry + 10, w - 20, 14);
-      // Corrugated roof ribs
-      ctx.fillStyle = 'rgba(0,0,0,0.22)';
-      for (let rx = x + 16; rx < x + w - 14; rx += 8) ctx.fillRect(rx, ry + 26, 2, rh - 36);
-      ctx.fillStyle = '#f8fafc'; ctx.font = 'bold 13px monospace'; ctx.textAlign = 'center';
-      ctx.fillText('★', b.x, ry + 43);
-    } else if (b.type === 'factory') {
-      ctx.fillStyle = tc; ctx.fillRect(x + 10, ry + 10, w - 20, 14);
-      ctx.fillStyle = '#0f172a'; ctx.fillRect(x + 26, ry + 28, w - 52, 28);
-      ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 2; ctx.strokeRect(x + 26, ry + 28, w - 52, 28);
-      // Steel gantry bars
-      ctx.fillStyle = '#64748b'; ctx.fillRect(x + 30, ry + 36, w - 60, 3); ctx.fillRect(x + 30, ry + 46, w - 60, 3);
-    } else if (b.type === 'tech') {
-      ctx.strokeStyle = '#06b6d4'; ctx.lineWidth = 2.5;
-      ctx.beginPath(); ctx.arc(b.x, ry + rh / 2, 19, 0, Math.PI * 2); ctx.stroke();
-      ctx.strokeStyle = 'rgba(56,189,248,0.45)'; ctx.lineWidth = 1.5;
-      ctx.beginPath(); ctx.arc(b.x, ry + rh / 2, 13 + Math.sin(s.time * 6) * 2, 0, Math.PI * 2); ctx.stroke();
-      ctx.fillStyle = tl; ctx.beginPath(); ctx.arc(b.x, ry + rh / 2, 7, 0, Math.PI * 2); ctx.fill();
-    } else if (b.type === 'wall') {
-      ctx.fillStyle = '#94a3b8'; ctx.fillRect(x + 8, ry + 8, w - 16, 4);
-      ctx.fillStyle = tc; ctx.fillRect(x + 12, ry + 13, w - 24, 6);
+    const sp = (b.faction === ENEMY && ENEMY_SPRITES[b.type]) ? ENEMY_SPRITES[b.type] : SPRITES[b.type];
+    if (sp) {
+      const sw = sp.naturalWidth || sp.width, sh = sp.naturalHeight || sp.height;
+      const targetMax = Math.max(w, h) * (def.spriteScale || 1.15);
+      const scale = targetMax / Math.max(sw, sh);
+      const dw = sw * scale, dh = sh * scale;
+      ctx.drawImage(sp, b.x - dw / 2, b.y - dh / 2 + (def.yOff || -8), dw, dh);
     } else {
-      const ty = ry + rh / 2;
-      // Sandbagged octagon base for pillbox/flamer
-      ctx.fillStyle = b.type === 'pillbox' ? '#78716c' : '#1e293b';
-      ctx.beginPath(); ctx.arc(b.x, ty, 14, 0, Math.PI * 2); ctx.fill();
-      ctx.strokeStyle = tc; ctx.lineWidth = 3; ctx.stroke();
-      if (b.type === 'tesla') {
-        const powered = !s.lowPower[b.faction];
-        ctx.fillStyle = '#64748b'; ctx.fillRect(b.x - 4, ty - 16, 8, 16);
-        // Copper Tesla rings
-        ctx.fillStyle = '#d97706';
-        ctx.fillRect(b.x - 7, ty - 12, 14, 2); ctx.fillRect(b.x - 6, ty - 7, 12, 2);
-        ctx.fillStyle = powered ? '#38bdf8' : '#475569';
-        ctx.beginPath(); ctx.arc(b.x, ty - 17, 7, 0, Math.PI * 2); ctx.fill();
-        if (powered) {
-          ctx.strokeStyle = 'rgba(125,211,252,0.85)'; ctx.lineWidth = 1.5;
-          ctx.beginPath(); ctx.arc(b.x, ty - 17, 10 + Math.sin(s.time * 14) * 2, 0, Math.PI * 2); ctx.stroke();
-        }
-      } else {
-        ctx.save(); ctx.translate(b.x, ty); ctx.rotate(b.angle);
-        ctx.fillStyle = '#334155'; ctx.fillRect(-6, -6, 12, 12);
-        ctx.fillStyle = b.type === 'flamer' ? '#f97316' : '#e2e8f0';
-        ctx.fillRect(2, -3.5, 16, 2.5); ctx.fillRect(2, 1, 16, 2.5);
-        if (b.muzzleFlash > 0) {
-          ctx.fillStyle = '#fef08a'; ctx.beginPath(); ctx.arc(20, 0, 5, 0, Math.PI * 2); ctx.fill();
-        }
-        ctx.restore();
-      }
+      ctx.fillStyle = teamColor; ctx.fillRect(x + 4, y + 4, w - 8, h - 8);
     }
 
-    if (b.repairing) { ctx.fillStyle = '#38bdf8'; ctx.font = 'bold 14px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('🔧', b.x, ry + 12); }
-    if (b.hp < b.maxHp || s.selectedBuildingId === b.id) drawHealthBar(ctx, x + 4, ry - 4, w - 8, 4, b.hp / b.maxHp);
+    if (isGhost) return;
+
+    // Live animated FX overlays on top of sprites!
+    if (b.type === 'tesla') {
+      const powered = !s.lowPower[b.faction];
+      if (powered) {
+        const pulse = 8 + Math.sin(s.time * 14) * 3;
+        ctx.fillStyle = 'rgba(56,189,248,0.35)';
+        ctx.beginPath(); ctx.arc(b.x, b.y - 36, pulse, 0, Math.PI * 2); ctx.fill();
+      } else {
+        ctx.fillStyle = 'rgba(239,68,68,0.85)';
+        ctx.font = 'bold 11px monospace'; ctx.textAlign = 'center';
+        ctx.fillText('⚡OFF', b.x, b.y - 30);
+      }
+    }
+    if (b.muzzleFlash > 0 && (b.type === 'pillbox' || b.type === 'flamer')) {
+      const fx = b.x + Math.cos(b.angle) * 18, fy = b.y - 8 + Math.sin(b.angle) * 18;
+      ctx.fillStyle = b.type === 'flamer' ? '#fb923c' : '#fef08a';
+      ctx.beginPath(); ctx.arc(fx, fy, 7, 0, Math.PI * 2); ctx.fill();
+    }
+    // Team pennant corner dot so ownership is 100% clear
+    if (b.type !== 'wall') {
+      ctx.fillStyle = teamColor;
+      ctx.fillRect(x + 4, y + 4, 8, 8);
+      ctx.strokeStyle = '#090c10'; ctx.lineWidth = 1.5; ctx.strokeRect(x + 4, y + 4, 8, 8);
+    }
+    if (b.repairing) { ctx.fillStyle = '#38bdf8'; ctx.font = 'bold 15px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('🔧', b.x, y - 6); }
+    if (b.hp < b.maxHp || s.selectedBuildingId === b.id) drawHealthBar(ctx, x + 4, y - 12, w - 8, 5, b.hp / b.maxHp);
   }
 
-  function drawUnitPixel(ctx, u, s, selected) {
+  function drawUnitSprite(ctx, u, s, selected) {
     const def = UNITS[u.type];
-    const tc = u.faction === PLAYER ? s.faction.color : '#ef4444';
-    const td = u.faction === PLAYER ? s.faction.dark : '#7f1d1d';
-    const tl = u.faction === PLAYER ? s.faction.light : '#fca5a5';
+    const teamColor = u.faction === PLAYER ? s.faction.accent : '#ef4444';
 
-    // Shadow
-    ctx.fillStyle = 'rgba(0,0,0,0.38)';
-    ctx.beginPath(); ctx.ellipse(u.x + 2, u.y + 4, def.radius, def.radius * 0.68, 0, 0, Math.PI * 2); ctx.fill();
+    // Ground shadow
+    ctx.fillStyle = 'rgba(0,0,0,0.42)';
+    ctx.beginPath(); ctx.ellipse(u.x + 2, u.y + 5, def.radius * 1.15, def.radius * 0.72, 0, 0, Math.PI * 2); ctx.fill();
 
-    if (selected) {
-      ctx.strokeStyle = '#4ade80'; ctx.lineWidth = 2;
-      ctx.beginPath(); ctx.arc(u.x, u.y, def.radius + 5, 0, Math.PI * 2); ctx.stroke();
-    }
+    // Crisp tactical team ring underneath (green when selected, subtle faction color otherwise)
+    ctx.strokeStyle = selected ? '#4ade80' : (u.faction === PLAYER ? 'rgba(56,189,248,0.48)' : 'rgba(239,68,68,0.68)');
+    ctx.lineWidth = selected ? 2.4 : 1.4;
+    ctx.beginPath(); ctx.arc(u.x, u.y + 1, def.radius + (selected ? 5 : 2), 0, Math.PI * 2); ctx.stroke();
 
-    ctx.save(); ctx.translate(u.x, u.y);
-
-    if (u.type === 'boar') {
-      const bob = Math.sin(u.walkPhase * 1.6) * 1.4;
-      ctx.rotate(u.angle);
-      ctx.fillStyle = '#78350f'; ctx.fillRect(-9, -6 + bob * 0.3, 18, 12);
-      ctx.fillStyle = '#92400e'; ctx.fillRect(4, -5, 7, 10);
-      // Metal armor strap + blinking red C4
-      ctx.fillStyle = '#475569'; ctx.fillRect(-5, -6, 7, 12);
-      ctx.fillStyle = (Math.floor(s.time * 12) & 1) ? '#ef4444' : '#fde047';
-      ctx.fillRect(-4, -3, 5, 6);
-      // White tusks
-      ctx.fillStyle = '#f8fafc'; ctx.fillRect(10, -6, 4, 2); ctx.fillRect(10, 4, 4, 2);
-    } else if (def.armor === 'infantry') {
-      const bob = Math.sin(u.walkPhase) * 1.2;
-      ctx.fillStyle = td; ctx.fillRect(-5, -4 + bob * 0.4, 10, 8);
-      ctx.fillStyle = tc; ctx.fillRect(-4, -5, 8, 9);
-      ctx.fillStyle = '#e2e8f0'; ctx.fillRect(-2, -3, 4, 4); // Helmet
-      ctx.rotate(u.turretAngle);
-      ctx.fillStyle = u.type === 'rocket' ? '#f97316' : '#cbd5e1';
-      ctx.fillRect(2, -1.5, u.type === 'rocket' ? 11 : 8, 3);
-      if (u.muzzleFlash > 0) { ctx.fillStyle = '#fef08a'; ctx.fillRect(11, -2.5, 5, 5); }
-    } else if (u.type === 'harvester') {
-      ctx.rotate(u.angle);
-      ctx.fillStyle = '#1e293b'; ctx.fillRect(-14, -11, 28, 4); ctx.fillRect(-14, 7, 28, 4);
-      ctx.fillStyle = '#92400e'; ctx.fillRect(-13, -8, 25, 16);
-      ctx.fillStyle = tc; ctx.fillRect(3, -7, 9, 14);
-      // Front dozer scoop
-      ctx.fillStyle = '#cbd5e1'; ctx.fillRect(12, -9, 3, 18);
-      // Glowing ore hopper
-      ctx.fillStyle = '#facc15'; ctx.fillRect(-11, -6, 12 * (u.cargo / def.capacity), 12);
-      ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 1.5; ctx.strokeRect(-13, -8, 25, 16);
-    } else if (u.type === 'buggy') {
-      ctx.rotate(u.angle);
-      ctx.fillStyle = '#0f172a';
-      ctx.fillRect(-10, -9, 6, 3); ctx.fillRect(4, -9, 6, 3);
-      ctx.fillRect(-10, 6, 6, 3); ctx.fillRect(4, 6, 6, 3);
-      ctx.fillStyle = td; ctx.fillRect(-11, -6, 22, 12);
-      ctx.fillStyle = tc; ctx.fillRect(-7, -5, 14, 10);
-      ctx.fillStyle = '#f59e0b'; ctx.fillRect(7, -4, 3, 8); // Spiked bumper
-      ctx.rotate(u.turretAngle - u.angle);
-      ctx.fillStyle = '#f8fafc'; ctx.fillRect(-2, -1.5, 14, 3);
-      if (u.muzzleFlash > 0) { ctx.fillStyle = '#fef08a'; ctx.fillRect(12, -3, 5, 6); }
-    } else if (u.type === 'pyrotruck') {
-      ctx.rotate(u.angle);
-      ctx.fillStyle = '#0f172a'; ctx.fillRect(-14, -10, 28, 3); ctx.fillRect(-14, 7, 28, 3);
-      ctx.fillStyle = '#475569'; ctx.fillRect(-14, -8, 28, 16);
-      // Red/orange pressurized napalm tank on back
-      ctx.fillStyle = '#ea580c'; ctx.fillRect(-12, -6, 14, 12);
-      ctx.fillStyle = '#facc15'; ctx.fillRect(-10, -2, 10, 4);
-      ctx.fillStyle = tc; ctx.fillRect(4, -7, 9, 14);
-      ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 1.5; ctx.strokeRect(-14, -8, 28, 16);
-      ctx.rotate(u.turretAngle - u.angle);
-      ctx.fillStyle = '#fde047'; ctx.fillRect(3, -4.5, 12, 3); ctx.fillRect(3, 1.5, 12, 3);
+    const sp = (u.faction === ENEMY && ENEMY_SPRITES[u.type]) ? ENEMY_SPRITES[u.type] : SPRITES[u.type];
+    ctx.save();
+    ctx.translate(u.x, u.y);
+    ctx.rotate(u.angle);
+    if (sp) {
+      const sw = sp.naturalWidth || sp.width, sh = sp.naturalHeight || sp.height;
+      const dw = def.drawW || 42;
+      const dh = dw * (sh / sw);
+      ctx.drawImage(sp, -dw / 2, -dh / 2, dw, dh);
     } else {
-      // Mammoth Tank / Artillery / Tesla Tank
-      ctx.rotate(u.angle);
-      ctx.fillStyle = '#0f172a'; ctx.fillRect(-15, -12, 30, 5); ctx.fillRect(-15, 7, 30, 5);
-      // Track rivets
-      ctx.fillStyle = '#475569';
-      for (let tx = -12; tx <= 10; tx += 6) { ctx.fillRect(tx, -11, 2, 3); ctx.fillRect(tx, 8, 2, 3); }
-      ctx.fillStyle = td; ctx.fillRect(-13, -8, 26, 16);
-      ctx.fillStyle = tc; ctx.fillRect(-11, -6, 22, 12);
-      ctx.fillStyle = 'rgba(255,255,255,0.14)'; ctx.fillRect(-10, -5, 20, 3);
-      ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 1.5; ctx.strokeRect(-13, -8, 26, 16);
-
-      ctx.rotate(u.turretAngle - u.angle);
-      if (u.type === 'teslatank') {
-        ctx.fillStyle = tl; ctx.beginPath(); ctx.arc(0, 0, 7.5, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = '#38bdf8'; ctx.beginPath(); ctx.arc(0, 0, 4.2, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = '#bae6fd'; ctx.fillRect(4, -2, 12, 4);
-      } else if (u.type === 'artillery') {
-        ctx.fillStyle = '#334155'; ctx.fillRect(-9, -6, 15, 12);
-        ctx.fillStyle = '#f59e0b'; ctx.fillRect(2, -3, 18, 6);
-        if (u.muzzleFlash > 0) { ctx.fillStyle = '#fb923c'; ctx.beginPath(); ctx.arc(22, 0, 7, 0, Math.PI * 2); ctx.fill(); }
-      } else {
-        // Iconic Mammoth Twin Barrel
-        ctx.fillStyle = tl; ctx.fillRect(-8, -6.5, 15, 13);
-        ctx.fillStyle = '#e2e8f0';
-        ctx.fillRect(4, -4.5, 15, 3); ctx.fillRect(4, 1.5, 15, 3);
-        if (u.muzzleFlash > 0) {
-          ctx.fillStyle = '#fef08a';
-          ctx.fillRect(19, -5.5, 6, 4); ctx.fillRect(19, 1.5, 6, 4);
-        }
-      }
+      ctx.fillStyle = teamColor; ctx.fillRect(-10, -8, 20, 16);
+    }
+    // Muzzle flash in front of barrel!
+    if (u.muzzleFlash > 0) {
+      ctx.fillStyle = '#fef08a';
+      ctx.beginPath(); ctx.arc((def.drawW || 36) * 0.52, 0, u.type === 'artillery' ? 8 : 5, 0, Math.PI * 2); ctx.fill();
+    }
+    // Blinking red C4 indicator on Cyber-Boar
+    if (u.type === 'boar' && (Math.floor(s.time * 12) & 1)) {
+      ctx.fillStyle = '#ef4444'; ctx.beginPath(); ctx.arc(-2, 0, 3.5, 0, Math.PI * 2); ctx.fill();
     }
     ctx.restore();
 
-    if (selected || u.hp < u.maxHp) drawHealthBar(ctx, u.x - 12, u.y - def.radius - 8, 24, 3, u.hp / u.maxHp);
+    if (selected || u.hp < u.maxHp) drawHealthBar(ctx, u.x - 14, u.y - def.radius - 10, 28, 4, u.hp / u.maxHp);
   }
 
   function drawHealthBar(ctx, x, y, w, h, ratio) {
@@ -2095,13 +1975,13 @@
 
   function renderMinimap(s, vw, vh) {
     const mw = miniCanvas.width, mh = miniCanvas.height, sx = mw / COLS, sy = mh / ROWS;
-    miniCtx.fillStyle = '#251f18'; miniCtx.fillRect(0, 0, mw, mh);
+    miniCtx.fillStyle = '#332419'; miniCtx.fillRect(0, 0, mw, mh);
     for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) {
       if (s.fogEnabled && !s.explored[r][c]) { miniCtx.fillStyle = '#080b0f'; miniCtx.fillRect(c * sx, r * sy, Math.ceil(sx), Math.ceil(sy)); continue; }
       const t = s.grid[r][c];
-      if (t === T_CHASM) miniCtx.fillStyle = '#0c262b';
+      if (t === T_CHASM) miniCtx.fillStyle = '#0c2924';
       else if (t === T_BRIDGE) miniCtx.fillStyle = '#94a3b8';
-      else if (t === T_ROCK) miniCtx.fillStyle = '#64748b';
+      else if (t === T_ROCK) miniCtx.fillStyle = '#7c533c';
       else if (s.ore[r][c] > 0) miniCtx.fillStyle = '#eab308';
       else continue;
       miniCtx.fillRect(c * sx, r * sy, Math.ceil(sx), Math.ceil(sy));
@@ -2121,15 +2001,14 @@
   }
 
   // =========================================================================
-  // SIDEBAR & HUD (DOM-STABLE)
+  // RED ALERT ILLUSTRATED SIDEBAR BUILD GRID
   // =========================================================================
   function showAlert(msg, color = 'amber') {
     const b = document.getElementById('alertBanner'), inner = document.getElementById('alertBannerInner');
     const pal = { amber: ['#f59e0b','#fcd34d'], rose: ['#f43f5e','#fda4af'], emerald: ['#10b981','#6ee7b7'], sky: ['#38bdf8','#7dd3fc'] }[color] || ['#f59e0b','#fcd34d'];
     inner.style.borderColor = pal[0]; inner.style.color = pal[1];
     inner.textContent = msg; b.style.opacity = '1';
-    clearTimeout(alertTimeout);
-    alertTimeout = setTimeout(() => { b.style.opacity = '0'; }, 3200);
+    clearTimeout(alertTimeout); alertTimeout = setTimeout(() => { b.style.opacity = '0'; }, 3200);
   }
 
   function renderBuildGrid(forceRebuild = false) {
@@ -2146,11 +2025,9 @@
           btn.dataset.kind = 'building'; btn.dataset.id = b.id; btn.dataset.tab = activeTab;
           btn.className = 'metal-btn build-card';
           btn.innerHTML = `
-            <div class="progress-bar" style="background:rgba(251,191,36,0.2);"></div>
-            <div class="card-top">
-              <span style="font-weight:800;font-size:12px;color:#f1f5f9;">${b.name}</span>
-              <span style="width:10px;height:10px;border-radius:2px;background:${b.color};flex-shrink:0;"></span>
-            </div>
+            <div class="progress-bar" style="background:rgba(251,191,36,0.22);"></div>
+            <div class="card-thumb-wrap"><img src="${assetSrc(b.id, 'png')}" alt="${b.name}" /></div>
+            <div class="card-top"><span class="truncate" style="font-weight:800;font-size:11.5px;color:#f1f5f9;">${b.name}</span></div>
             <div class="card-mid mono">
               <span class="cost-lbl">$${b.cost}</span>
               <span style="color:${b.power >= 0 ? '#34d399' : '#7dd3fc'};">${b.power >= 0 ? '+' + b.power : b.power}⚡</span>
@@ -2175,8 +2052,7 @@
             e.preventDefault();
             const q = state.queues[activeTab];
             if (q && q.id === b.id) {
-              state.credits[PLAYER] += q.paid || getBuildingCost(state, b.id);
-              state.queues[activeTab] = null;
+              state.credits[PLAYER] += q.paid || getBuildingCost(state, b.id); state.queues[activeTab] = null;
               if (state.placing?.id === b.id) { state.placing = null; updatePlacementUI(); }
               SFX.play('cash'); syncBuildGrid();
             }
@@ -2190,10 +2066,11 @@
           btn.className = 'metal-btn build-card';
           btn.innerHTML = `
             <div class="progress-bar" style="background:rgba(56,189,248,0.22);"></div>
-            <div class="card-top">
-              <span style="font-weight:800;font-size:12px;color:#f1f5f9;">${u.name}</span>
+            <div class="card-thumb-wrap">
+              <img src="${assetSrc(u.id, 'png')}" alt="${u.name}" />
               <span class="count-badge hidden">x1</span>
             </div>
+            <div class="card-top"><span class="truncate" style="font-weight:800;font-size:11.5px;color:#f1f5f9;">${u.name}</span></div>
             <div class="card-mid mono">
               <span class="cost-lbl">$${u.cost}</span>
               <span style="color:#94a3b8;">HP ${u.hp}</span>
@@ -2226,8 +2103,7 @@
   }
 
   function syncBuildGrid() {
-    const grid = document.getElementById('buildGrid'), s = state;
-    if (!s) return;
+    const grid = document.getElementById('buildGrid'), s = state; if (!s) return;
     for (const btn of grid.children) {
       const kind = btn.dataset.kind, id = btn.dataset.id;
       const bar = btn.querySelector('.progress-bar'), costLbl = btn.querySelector('.cost-lbl'), statusLbl = btn.querySelector('.status-lbl');
@@ -2270,8 +2146,7 @@
     const s = state; if (!s) return;
     document.getElementById('btnRepair').classList.toggle('active', s.mode === 'repair');
     document.getElementById('btnSell').classList.toggle('active', s.mode === 'sell');
-    const sw = document.getElementById('btnSuperweapon');
-    const hasTech = hasBuilding(s, PLAYER, 'tech');
+    const sw = document.getElementById('btnSuperweapon'), hasTech = hasBuilding(s, PLAYER, 'tech');
     const ready = hasTech && s.superweaponCD >= s.superweaponMaxCD && !s.lowPower[PLAYER];
     sw.disabled = !ready; sw.classList.toggle('ready', ready); sw.classList.toggle('active', s.mode === 'superweapon');
     sw.textContent = !hasTech ? '☢ Pulso' : ready ? '☢ ¡LISTO!' : `☢ ${Math.ceil(s.superweaponMaxCD - s.superweaponCD)}s`;
@@ -2313,7 +2188,7 @@
   function showStartMenu() {
     if (state) state.paused = true;
     document.getElementById('modalTitle').textContent = 'IRON VOLT: YERMO ROJO';
-    document.getElementById('modalSubtitle').textContent = 'Espíritu Red Alert × Tribal Rage • 2 Facciones • 2 Mapas • Doctrinas Roguelike';
+    document.getElementById('modalSubtitle').textContent = 'Red Alert × Tribal Rage • 2 Facciones • 2 Mapas • Doctrinas Roguelike';
     document.getElementById('modalOverlay').classList.remove('hidden');
   }
 
@@ -2341,7 +2216,7 @@
   }
 
   // =========================================================================
-  // INPUT & CAMERA
+  // INPUT & CONTROLS
   // =========================================================================
   function clampCamera() {
     if (!state) return;
@@ -2374,8 +2249,7 @@
         if (b) {
           if (state.mode === 'repair' && b.hp < b.maxHp) { b.repairing = !b.repairing; SFX.play('place'); }
           else if (state.mode === 'sell' && b.type !== 'hq') {
-            const ref = Math.round(getBuildingCost(state, b.type) * 0.5);
-            state.credits[PLAYER] += ref;
+            const ref = Math.round(getBuildingCost(state, b.type) * 0.5); state.credits[PLAYER] += ref;
             state.markers.push({ x: b.x, y: b.y, text: `+$${ref}`, color: '#facc15', life: 1.3, maxLife: 1.3 });
             b.hp = 0; cleanupDead(state); SFX.play('cash');
           }
@@ -2439,7 +2313,7 @@
       if (eu) { u.targetId = eu.id; u.targetType = 'unit'; u.attackMoveDest = null; u.path = findPath(s, u.x, u.y, eu.x, eu.y, false); }
       else if (eb) { u.targetId = eb.id; u.targetType = 'building'; u.attackMoveDest = null; u.path = findPath(s, u.x, u.y, eb.x, eb.y, false); }
       else {
-        const ox = ((idx % cols) - (cols - 1) / 2) * 28, oy = (Math.floor(idx / cols) - (Math.ceil(sel.length / cols) - 1) / 2) * 28;
+        const ox = ((idx % cols) - (cols - 1) / 2) * 32, oy = (Math.floor(idx / cols) - (Math.ceil(sel.length / cols) - 1) / 2) * 32;
         const dx = Math.max(24, Math.min(WORLD_W - 24, wx + ox)), dy = Math.max(24, Math.min(WORLD_H - 24, wy + oy));
         u.targetId = null; u.targetType = null; u.attackMoveDest = { x: dx, y: dy }; u.path = findPath(s, u.x, u.y, dx, dy, false);
       }
@@ -2508,8 +2382,7 @@
       pHwy.onclick = () => { selectedMapId = 'highway'; pHwy.classList.add('sel-map'); pCan.classList.remove('sel-map'); };
     }
     if (dNorm) {
-      dNorm.classList.toggle('active', difficulty === 'normal');
-      dHard.classList.toggle('active', difficulty === 'hard');
+      dNorm.classList.toggle('active', difficulty === 'normal'); dHard.classList.toggle('active', difficulty === 'hard');
       dNorm.onclick = () => { difficulty = 'normal'; dNorm.classList.add('active'); dHard.classList.remove('active'); };
       dHard.onclick = () => { difficulty = 'hard'; dHard.classList.add('active'); dNorm.classList.remove('active'); };
     }
@@ -2518,10 +2391,8 @@
   }
 
   function startNewGame() {
-    SFX.init();
-    MUSIC.start();
-    state = createInitialState();
-    state.running = true;
+    SFX.init(); MUSIC.start();
+    state = createInitialState(); state.running = true;
     document.getElementById('factionDot').style.background = state.faction.accent;
     document.getElementById('modalOverlay').classList.add('hidden');
     document.getElementById('upgradeModal').classList.add('hidden');
@@ -2542,21 +2413,14 @@
     document.getElementById('btnSpeed').classList.toggle('active', state.speedMult > 1);
   };
   document.getElementById('btnFog').onclick = () => {
-    if (!state) return;
-    state.fogEnabled = !state.fogEnabled;
+    if (!state) return; state.fogEnabled = !state.fogEnabled;
     document.getElementById('btnFog').textContent = state.fogEnabled ? '🌫 Niebla' : '☀ Visible';
   };
   document.getElementById('btnMusic').onclick = () => {
-    SFX.init();
-    MUSIC.enabled = !MUSIC.enabled;
-    const b = document.getElementById('btnMusic');
-    b.textContent = MUSIC.enabled ? '🎵 Música' : '🔇 Música';
-    b.classList.toggle('active', MUSIC.enabled);
+    SFX.init(); MUSIC.enabled = !MUSIC.enabled;
+    const b = document.getElementById('btnMusic'); b.textContent = MUSIC.enabled ? '🎵 Música' : '🔇 Música'; b.classList.toggle('active', MUSIC.enabled);
   };
-  document.getElementById('btnAudio').onclick = () => {
-    SFX.enabled = !SFX.enabled;
-    document.getElementById('btnAudio').textContent = SFX.enabled ? '🔊' : '🔇';
-  };
+  document.getElementById('btnAudio').onclick = () => { SFX.enabled = !SFX.enabled; document.getElementById('btnAudio').textContent = SFX.enabled ? '🔊' : '🔇'; };
   document.getElementById('btnCenterHQ').onclick = () => { if (state) centerOnHQ(); };
   document.getElementById('btnFullscreen').onclick = () => {
     if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {});
@@ -2565,7 +2429,6 @@
   document.getElementById('btnMenu').onclick = () => { if (state?.running) showStartMenu(); };
   document.getElementById('btnSelectArmy').onclick = () => { if (state) selectAllCombatUnits(); };
   document.getElementById('btnStopUnits').onclick = () => { if (state) stopSelectedUnits(); };
-
   document.getElementById('btnRepair').onclick = () => { if (!state) return; state.placing = null; state.mode = state.mode === 'repair' ? 'normal' : 'repair'; updatePlacementUI(); updateModeButtons(); };
   document.getElementById('btnSell').onclick = () => { if (!state) return; state.placing = null; state.mode = state.mode === 'sell' ? 'normal' : 'sell'; updatePlacementUI(); updateModeButtons(); };
   document.getElementById('btnSuperweapon').onclick = () => { if (!state) return; state.placing = null; state.mode = state.mode === 'superweapon' ? 'normal' : 'superweapon'; updatePlacementUI(); updateModeButtons(); };
@@ -2604,6 +2467,7 @@
   }
 
   window.addEventListener('resize', resizeCanvas);
+  loadAllSprites();
   state = createInitialState();
   resizeCanvas(); centerOnHQ(); renderBuildGrid(true); updateHUD(); render();
   requestAnimationFrame(loop);
