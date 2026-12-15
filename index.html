@@ -293,9 +293,9 @@
         <div class="cover-hero">
           <img id="coverHeroImg" src="assets/cover.jpg" alt="IRON VOLT Key Art" />
           <div class="cover-hero-overlay">
-            <div style="font-size:11px;font-weight:900;letter-spacing:0.14em;color:#fbbf24;text-transform:uppercase;text-shadow:0 2px 6px #000;">Edición Guerra Fría Total v0.5 • Tierra, Aire y Mar</div>
+            <div style="font-size:11px;font-weight:900;letter-spacing:0.14em;color:#fbbf24;text-transform:uppercase;text-shadow:0 2px 6px #000;">Edición Realismo Táctico v0.6 • Tierra, Aire y Mar</div>
             <h1 id="modalTitle" style="margin:2px 0 0;font-size:26px;font-weight:900;color:#fff;letter-spacing:0.05em;text-shadow:0 3px 12px rgba(0,0,0,0.9);">IRON VOLT: GUERRA FRÍA</h1>
-            <p id="modalSubtitle" style="margin:2px 0 0;font-size:12px;color:#e2e8f0;text-shadow:0 1px 6px #000;">Pacto Rojo vs Alianza Occidental • Sprites Isométricos 3/4 • Explosiones & Cráteres Reales • 2 a 4 Jugadores</p>
+            <p id="modalSubtitle" style="margin:2px 0 0;font-size:12px;color:#e2e8f0;text-shadow:0 1px 6px #000;">Figuras 3D Realistas en 8 Direcciones • Océano Real • Explosiones Cinematográficas y Restos Ardientes</p>
           </div>
         </div>
 
@@ -441,11 +441,17 @@
     return `assets/${k}`;
   }
 
-  // Sprite Registry + Automatic Team-Tint Generator for Rival Factions (0..3)
+  // Sprite Registry + Subtle Team-Tint Generator for Rival Factions (0..3)
   const SPRITES = {};
   const TINTED_SPRITES = {}; // key: `${name}_${colorHex}`
+  const DIR_BASES = [
+    'apocalypse', 'abrams', 'katyusha', 'prism_tank', 'harvester_iso',
+    'gunboat', 'destroyer', 'submarine',
+    'mig_jet', 'kirov_blimp', 'apache_heli', 'stealth_jet'
+  ];
+  const DIR_KEYS = ['n', 'ne', 'e', 'se', 's'];
 
-  function makeTint(img, colorHex, alpha = 0.28) {
+  function makeTint(img, colorHex, alpha = 0.14) {
     if (typeof document.createElement !== 'function') return img;
     const c = document.createElement('canvas');
     c.width = img.naturalWidth || img.width;
@@ -465,8 +471,32 @@
     if (!base) return null;
     if (teamIdx === PLAYER) return base;
     const key = `${name}_${playerColor}`;
-    if (!TINTED_SPRITES[key]) TINTED_SPRITES[key] = makeTint(base, playerColor, 0.24);
+    if (!TINTED_SPRITES[key]) TINTED_SPRITES[key] = makeTint(base, playerColor, 0.14);
     return TINTED_SPRITES[key];
+  }
+
+  // Resolve full 360-degree 8-way heading (E, SE, S, SW, W, NW, N, NE) from 5 pre-rendered views + horizontal mirror
+  function resolveDirectionalSprite(baseName, angle) {
+    const oct = ((Math.round(angle / (Math.PI / 4)) % 8) + 8) % 8;
+    // 0:E, 1:SE, 2:S, 3:SW, 4:W, 5:NW, 6:N, 7:NE
+    switch (oct) {
+      case 0: return { key: `${baseName}_e`, flip: false };
+      case 1: return { key: `${baseName}_se`, flip: false };
+      case 2: return { key: `${baseName}_s`, flip: false };
+      case 3: return { key: `${baseName}_se`, flip: true };
+      case 4: return { key: `${baseName}_e`, flip: true };
+      case 5: return { key: `${baseName}_ne`, flip: true };
+      case 6: return { key: `${baseName}_n`, flip: false };
+      default: return { key: `${baseName}_ne`, flip: false };
+    }
+  }
+
+  function turnAngle(cur, target, maxStep) {
+    let diff = target - cur;
+    while (diff > Math.PI) diff -= Math.PI * 2;
+    while (diff < -Math.PI) diff += Math.PI * 2;
+    if (Math.abs(diff) <= maxStep) return target;
+    return cur + Math.sign(diff) * maxStep;
   }
 
   function loadAllSprites() {
@@ -479,22 +509,28 @@
     const pngs = [
       'hq', 'power', 'refinery', 'barracks', 'factory', 'tech', 'airfield', 'shipyard',
       'wall', 'pillbox', 'flak_aa', 'sam_site', 'tesla', 'prism_tower',
-      'ore', 'rock', 'wreck', 'crater_real',
-      'apocalypse', 'abrams', 'katyusha', 'prism_tank', 'harvester_iso', 'conscript', 'ranger', 'rocket',
-      'mig_jet', 'kirov_blimp', 'apache_heli', 'stealth_jet', 'gunboat', 'destroyer', 'submarine',
-      'fx_exp0', 'fx_exp1', 'fx_exp2', 'fx_flak'
+      'ore', 'rock', 'wreck_burn', 'crater_real',
+      'conscript', 'ranger', 'rocket',
+      'fx_real_0', 'fx_real_1', 'fx_real_2', 'fx_real_3', 'fx_real_4', 'fx_real_5',
+      'fx_water_0', 'fx_water_1', 'fx_flak_real'
     ];
+    for (const base of DIR_BASES) {
+      for (const d of DIR_KEYS) pngs.push(`${base}_${d}`);
+    }
     for (const name of pngs) {
       const img = new Image();
       img.onload = () => {
         SPRITES[name] = img;
-        if ((name === 'rock' || name === 'wreck') && state) { terrainCache = buildTerrainCache(state); render(); }
+        if ((name === 'rock' || name === 'wreck_burn') && state) { terrainCache = buildTerrainCache(state); render(); }
       };
       img.src = assetSrc(name, 'png');
     }
     const terr = new Image();
     terr.onload = () => { SPRITES.terrain = terr; if (state) { terrainCache = buildTerrainCache(state); render(); } };
     terr.src = assetSrc('terrain', 'jpg');
+    const water = new Image();
+    water.onload = () => { SPRITES.water_real = water; if (state) { terrainCache = buildTerrainCache(state); render(); } };
+    water.src = assetSrc('water_real', 'jpg');
   }
 
   // =========================================================================
@@ -530,31 +566,31 @@
     tech: { id: 'tech', name: 'Centro Tech', tab: 'base', sprite: 'tech', w: 2, h: 2, cost: 780, time: 9.0, hp: 820, power: -25, sight: 10.5, req: 'factory', spriteScale: 1.22, yOff: -14, desc: 'Desbloquea Tesla/Prisma, Artillería, Kirov/Furtivo y Superarma.' },
     wall: { id: 'wall', name: 'Muro Acero', tab: 'defense', sprite: 'wall', w: 1, h: 1, cost: 45, time: 1.0, hp: 480, power: 0, sight: 2, spriteScale: 1.22, yOff: -4, desc: 'Frena blindados enemigos y canaliza oleadas.' },
     pillbox: { id: 'pillbox', name: 'Búnker MG', tab: 'defense', sprite: 'pillbox', w: 1, h: 1, cost: 240, time: 3.2, hp: 520, power: -5, sight: 7, range: 235, dmg: 16, fireRate: 0.27, proj: 'bullet', targets: 'ground', antiInf: 1.5, spriteScale: 1.35, yOff: -5, desc: 'Defensa terrestre rápida contra infantería y blindados ligeros.' },
-    flak_aa: { id: 'flak_aa', name: 'Cañón Flak AA', tab: 'defense', sprite: 'flak_aa', w: 1, h: 1, cost: 340, time: 4.0, hp: 580, power: -10, sight: 9.5, req: 'barracks', range: 350, dmg: 44, fireRate: 0.58, proj: 'flak', targets: 'air', splash: 55, spriteScale: 1.44, yOff: -12, desc: 'Artillería antiaérea explosiva del Pacto Rojo. Destroza cazas y Apaches.' },
-    sam_site: { id: 'sam_site', name: 'Batería SAM AA', tab: 'defense', sprite: 'sam_site', w: 1, h: 1, cost: 360, time: 4.0, hp: 540, power: -12, sight: 10, req: 'barracks', range: 390, dmg: 64, fireRate: 0.95, proj: 'sam', targets: 'air', spriteScale: 1.44, yOff: -12, desc: 'Misiles tierra-aire occidentales teledirigidos de largo alcance.' },
-    tesla: { id: 'tesla', name: 'Bobina Tesla', tab: 'defense', sprite: 'tesla', w: 1, h: 1, cost: 640, time: 7.0, hp: 680, power: -30, sight: 8.5, req: 'tech', needsPower: true, range: 280, dmg: 128, fireRate: 1.4, proj: 'tesla', targets: 'ground', antiArmor: 1.35, spriteScale: 1.62, yOff: -24, desc: 'Arco eléctrico masivo del Este. ¡Se apaga si hay Baja Tensión!' },
-    prism_tower: { id: 'prism_tower', name: 'Torre Prisma', tab: 'defense', sprite: 'prism_tower', w: 1, h: 1, cost: 680, time: 7.0, hp: 620, power: -30, sight: 9.0, req: 'tech', needsPower: true, range: 315, dmg: 118, fireRate: 1.45, proj: 'prism', targets: 'ground', antiArmor: 1.25, spriteScale: 1.62, yOff: -24, desc: 'Láser térmico occidental que refracta automáticamente a otro enemigo cercano.' }
+    flak_aa: { id: 'flak_aa', name: 'Cañón Flak AA', tab: 'defense', sprite: 'flak_aa', w: 1, h: 1, cost: 340, time: 4.0, hp: 580, power: -10, sight: 9.5, req: 'barracks', range: 350, dmg: 44, fireRate: 0.58, proj: 'flak', targets: 'air', splash: 55, spriteScale: 1.44, yOff: -10, desc: 'Artillería antiaérea explosiva del Pacto Rojo. Destroza cazas y Apaches.' },
+    sam_site: { id: 'sam_site', name: 'Batería SAM AA', tab: 'defense', sprite: 'sam_site', w: 1, h: 1, cost: 360, time: 4.0, hp: 540, power: -12, sight: 10, req: 'barracks', range: 390, dmg: 64, fireRate: 0.95, proj: 'sam', targets: 'air', spriteScale: 1.44, yOff: -10, desc: 'Misiles tierra-aire occidentales teledirigidos de largo alcance.' },
+    tesla: { id: 'tesla', name: 'Bobina Tesla', tab: 'defense', sprite: 'tesla', w: 1, h: 1, cost: 640, time: 7.0, hp: 680, power: -30, sight: 8.5, req: 'tech', needsPower: true, range: 280, dmg: 128, fireRate: 1.4, proj: 'tesla', targets: 'ground', antiArmor: 1.35, spriteScale: 1.55, yOff: -22, desc: 'Arco eléctrico masivo del Este. ¡Se apaga si hay Baja Tensión!' },
+    prism_tower: { id: 'prism_tower', name: 'Torre Prisma', tab: 'defense', sprite: 'prism_tower', w: 1, h: 1, cost: 680, time: 7.0, hp: 620, power: -30, sight: 9.0, req: 'tech', needsPower: true, range: 315, dmg: 118, fireRate: 1.45, proj: 'prism', targets: 'ground', antiArmor: 1.25, spriteScale: 1.55, yOff: -22, desc: 'Láser térmico occidental que refracta automáticamente a otro enemigo cercano.' }
   };
 
   const UNITS = {
-    conscript: { id: 'conscript', name: 'Conscripto', sprite: 'conscript', producer: 'barracks', layer: 'ground', targets: 'ground', cost: 75, time: 2.0, hp: 90, speed: 70, range: 150, dmg: 12, fireRate: 0.42, radius: 11, sight: 6.5, armor: 'infantry', proj: 'bullet', drawW: 40, desc: 'Escuadrón de infantería del Pacto Rojo.' },
-    ranger: { id: 'ranger', name: 'Ranger OTAN', sprite: 'ranger', producer: 'barracks', layer: 'ground', targets: 'ground', cost: 85, time: 2.1, hp: 95, speed: 76, range: 162, dmg: 14, fireRate: 0.4, radius: 11, sight: 7, armor: 'infantry', proj: 'bullet', drawW: 40, desc: 'Infantería occidental rápida y precisa.' },
-    rpg_trooper: { id: 'rpg_trooper', name: 'Antitanque RPG', sprite: 'conscript', producer: 'barracks', layer: 'ground', targets: 'both', cost: 145, time: 2.8, hp: 105, speed: 62, range: 220, dmg: 36, fireRate: 1.3, radius: 11, sight: 7.5, armor: 'infantry', proj: 'rocket', antiArmor: 1.4, drawW: 42, desc: 'Cohetes antitanque y antiaéreos (dispara a aviones!).' },
-    javelin_trooper: { id: 'javelin_trooper', name: 'Misil Javelin', sprite: 'ranger', producer: 'barracks', layer: 'ground', targets: 'both', cost: 155, time: 2.8, hp: 100, speed: 66, range: 235, dmg: 40, fireRate: 1.3, radius: 11, sight: 8, armor: 'infantry', proj: 'rocket', antiArmor: 1.4, drawW: 42, desc: 'Escuadrón guiado antitanque y antiaéreo occidental.' },
-    harvester: { id: 'harvester', name: 'Recolector', sprite: 'harvester_iso', producer: 'factory', layer: 'ground', targets: 'none', cost: 550, time: 6.0, hp: 580, speed: 68, range: 0, dmg: 0, fireRate: 1, radius: 17, sight: 6.5, armor: 'heavy', isHarvester: true, capacity: 240, drawW: 60, desc: 'Extrae cristal radiactivo automáticamente.' },
-    apocalypse: { id: 'apocalypse', name: 'Tanque Apocalipsis', sprite: 'apocalypse', producer: 'factory', layer: 'ground', targets: 'ground', cost: 540, time: 6.8, hp: 620, speed: 58, range: 215, dmg: 68, fireRate: 1.48, radius: 18, sight: 7.5, armor: 'heavy', proj: 'shell', splash: 26, drawW: 64, desc: 'Coloso soviético doble cañón. Imparable en línea frontal.' },
-    abrams: { id: 'abrams', name: 'Tanque Abrams', sprite: 'abrams', producer: 'factory', layer: 'ground', targets: 'ground', cost: 450, time: 5.8, hp: 460, speed: 84, range: 225, dmg: 52, fireRate: 1.22, radius: 17, sight: 8, armor: 'heavy', proj: 'shell', splash: 22, drawW: 60, desc: 'Tanque occidental ágil y preciso para ataques rápidos.' },
-    katyusha: { id: 'katyusha', name: 'Artillería Katyusha', sprite: 'katyusha', producer: 'factory', req: 'tech', layer: 'ground', targets: 'ground', cost: 560, time: 7.2, hp: 260, speed: 58, range: 365, dmg: 96, fireRate: 2.7, radius: 16, sight: 8, armor: 'light', proj: 'artillery', splash: 62, drawW: 60, desc: 'Lanzacohetes de largo alcance. Deja cráteres en torres enemigas.' },
-    prism_tank: { id: 'prism_tank', name: 'Tanque Prisma', sprite: 'prism_tank', producer: 'factory', req: 'tech', layer: 'ground', targets: 'ground', cost: 620, time: 7.4, hp: 310, speed: 74, range: 300, dmg: 92, fireRate: 1.75, radius: 17, sight: 8.5, armor: 'light', proj: 'prism', drawW: 60, desc: 'Cañón láser móvil de largo alcance que refracta a objetivos cercanos.' },
-    // AIRCRAFT
-    mig_jet: { id: 'mig_jet', name: 'Caza MiG-29', sprite: 'mig_jet', producer: 'airfield', layer: 'air', targets: 'both', cost: 580, time: 6.2, hp: 250, speed: 175, range: 235, dmg: 56, fireRate: 1.25, radius: 17, sight: 11, armor: 'air', proj: 'air_missile', splash: 36, drawW: 66, desc: 'Caza supersónico del Pacto Rojo. Vuela sobre mar y muros.' },
-    kirov_blimp: { id: 'kirov_blimp', name: 'Dirigible Kirov', sprite: 'kirov_blimp', producer: 'airfield', req: 'tech', layer: 'air', targets: 'ground', cost: 920, time: 9.8, hp: 1150, speed: 54, range: 110, dmg: 175, fireRate: 2.2, radius: 24, sight: 9.5, armor: 'air', proj: 'bomb', splash: 78, drawW: 86, desc: '¡Kirov reportando! Fortaleza aérea acorazada que arrasa bases enteras.' },
-    apache_heli: { id: 'apache_heli', name: 'Helicóptero Apache', sprite: 'apache_heli', producer: 'airfield', layer: 'air', targets: 'both', cost: 540, time: 5.8, hp: 295, speed: 138, range: 225, dmg: 36, fireRate: 0.62, radius: 17, sight: 10.5, armor: 'air', proj: 'rocket', splash: 26, drawW: 66, desc: 'Helicóptero occidental artillado. Caza tanques y helicópteros.' },
-    stealth_jet: { id: 'stealth_jet', name: 'Caza Furtivo', sprite: 'stealth_jet', producer: 'airfield', req: 'tech', layer: 'air', targets: 'both', cost: 740, time: 7.4, hp: 275, speed: 195, range: 265, dmg: 88, fireRate: 1.5, radius: 18, sight: 12, armor: 'air', proj: 'air_missile', splash: 48, drawW: 68, desc: 'Ataque aéreo quirúrgico de altísima velocidad.' },
-    // NAVAL WARSHIPS
-    gunboat: { id: 'gunboat', name: 'Lancha Misilera', sprite: 'gunboat', producer: 'shipyard', layer: 'naval', targets: 'both', cost: 380, time: 4.8, hp: 360, speed: 92, range: 250, dmg: 34, fireRate: 0.9, radius: 19, sight: 9.5, armor: 'heavy', proj: 'rocket', splash: 24, drawW: 68, desc: 'Buque rápido costero. Ataca barcos, costas y aeronaves.' },
-    destroyer: { id: 'destroyer', name: 'Destructor Aegis', sprite: 'destroyer', producer: 'shipyard', req: 'tech', layer: 'naval', targets: 'both', cost: 740, time: 7.8, hp: 820, speed: 68, range: 355, dmg: 78, fireRate: 1.55, radius: 24, sight: 11, armor: 'heavy', proj: 'artillery', splash: 54, drawW: 84, desc: 'Buque de guerra occidental con artillería naval pesada y misiles AA.' },
-    submarine: { id: 'submarine', name: 'Submarino Tifón', sprite: 'submarine', producer: 'shipyard', req: 'tech', layer: 'naval', targets: 'ground', cost: 680, time: 7.2, hp: 640, speed: 74, range: 300, dmg: 115, fireRate: 2.0, radius: 22, sight: 10, armor: 'heavy', proj: 'torpedo', splash: 42, stealth: true, drawW: 78, desc: 'Submarino soviético semitransparente con torpedos y misiles costeros.' }
+    conscript: { id: 'conscript', name: 'Conscripto', sprite: 'conscript', producer: 'barracks', layer: 'ground', targets: 'ground', cost: 75, time: 2.0, hp: 90, speed: 70, range: 150, dmg: 12, fireRate: 0.42, radius: 11, sight: 6.5, armor: 'infantry', proj: 'bullet', drawW: 44, desc: 'Escuadrón realista de infantería del Pacto Rojo.' },
+    ranger: { id: 'ranger', name: 'Ranger OTAN', sprite: 'ranger', producer: 'barracks', layer: 'ground', targets: 'ground', cost: 85, time: 2.1, hp: 95, speed: 76, range: 162, dmg: 14, fireRate: 0.4, radius: 11, sight: 7, armor: 'infantry', proj: 'bullet', drawW: 44, desc: 'Escuadrón táctico occidental rápido y preciso.' },
+    rpg_trooper: { id: 'rpg_trooper', name: 'Antitanque RPG', sprite: 'rocket', producer: 'barracks', layer: 'ground', targets: 'both', cost: 145, time: 2.8, hp: 105, speed: 62, range: 220, dmg: 36, fireRate: 1.3, radius: 11, sight: 7.5, armor: 'infantry', proj: 'rocket', antiArmor: 1.4, drawW: 44, desc: 'Equipo lanzacohetes antitanque y antiaéreo (dispara a aviones!).' },
+    javelin_trooper: { id: 'javelin_trooper', name: 'Misil Javelin', sprite: 'rocket', producer: 'barracks', layer: 'ground', targets: 'both', cost: 155, time: 2.8, hp: 100, speed: 66, range: 235, dmg: 40, fireRate: 1.3, radius: 11, sight: 8, armor: 'infantry', proj: 'rocket', antiArmor: 1.4, drawW: 44, desc: 'Equipo guiado antitanque y antiaéreo occidental.' },
+    harvester: { id: 'harvester', name: 'Recolector', sprite: 'harvester_iso', directional: true, producer: 'factory', layer: 'ground', targets: 'none', cost: 550, time: 6.0, hp: 580, speed: 68, range: 0, dmg: 0, fireRate: 1, radius: 17, sight: 6.5, armor: 'heavy', isHarvester: true, capacity: 240, drawW: 62, desc: 'Extrae cristal radiactivo automáticamente.' },
+    apocalypse: { id: 'apocalypse', name: 'Tanque Apocalipsis', sprite: 'apocalypse', directional: true, producer: 'factory', layer: 'ground', targets: 'ground', cost: 540, time: 6.8, hp: 620, speed: 58, range: 215, dmg: 68, fireRate: 1.48, radius: 18, sight: 7.5, armor: 'heavy', proj: 'shell', splash: 26, drawW: 68, desc: 'Coloso soviético doble cañón. Imparable en línea frontal.' },
+    abrams: { id: 'abrams', name: 'Tanque Abrams', sprite: 'abrams', directional: true, producer: 'factory', layer: 'ground', targets: 'ground', cost: 450, time: 5.8, hp: 460, speed: 84, range: 225, dmg: 52, fireRate: 1.22, radius: 17, sight: 8, armor: 'heavy', proj: 'shell', splash: 22, drawW: 66, desc: 'Tanque occidental ágil y preciso para ataques rápidos.' },
+    katyusha: { id: 'katyusha', name: 'Artillería Katyusha', sprite: 'katyusha', directional: true, producer: 'factory', req: 'tech', layer: 'ground', targets: 'ground', cost: 560, time: 7.2, hp: 260, speed: 58, range: 365, dmg: 96, fireRate: 2.7, radius: 16, sight: 8, armor: 'light', proj: 'artillery', splash: 62, drawW: 62, desc: 'Lanzacohetes de largo alcance. Deja cráteres en torres enemigas.' },
+    prism_tank: { id: 'prism_tank', name: 'Tanque Prisma', sprite: 'prism_tank', directional: true, producer: 'factory', req: 'tech', layer: 'ground', targets: 'ground', cost: 620, time: 7.4, hp: 310, speed: 74, range: 300, dmg: 92, fireRate: 1.75, radius: 17, sight: 8.5, armor: 'light', proj: 'prism', drawW: 64, desc: 'Cañón láser móvil de largo alcance que refracta a objetivos cercanos.' },
+    // AIRCRAFT (8-way directional)
+    mig_jet: { id: 'mig_jet', name: 'Caza MiG-29', sprite: 'mig_jet', directional: true, producer: 'airfield', layer: 'air', targets: 'both', cost: 580, time: 6.2, hp: 250, speed: 175, range: 235, dmg: 56, fireRate: 1.25, radius: 17, sight: 11, armor: 'air', proj: 'air_missile', splash: 36, drawW: 72, desc: 'Caza supersónico del Pacto Rojo. Vuela sobre mar y muros.' },
+    kirov_blimp: { id: 'kirov_blimp', name: 'Dirigible Kirov', sprite: 'kirov_blimp', directional: true, producer: 'airfield', req: 'tech', layer: 'air', targets: 'ground', cost: 920, time: 9.8, hp: 1150, speed: 54, range: 110, dmg: 175, fireRate: 2.2, radius: 24, sight: 9.5, armor: 'air', proj: 'bomb', splash: 78, drawW: 92, desc: '¡Kirov reportando! Fortaleza aérea acorazada que arrasa bases enteras.' },
+    apache_heli: { id: 'apache_heli', name: 'Helicóptero Apache', sprite: 'apache_heli', directional: true, producer: 'airfield', layer: 'air', targets: 'both', cost: 540, time: 5.8, hp: 295, speed: 138, range: 225, dmg: 36, fireRate: 0.62, radius: 17, sight: 10.5, armor: 'air', proj: 'rocket', splash: 26, drawW: 70, desc: 'Helicóptero occidental artillado. Caza tanques y helicópteros.' },
+    stealth_jet: { id: 'stealth_jet', name: 'Caza Furtivo', sprite: 'stealth_jet', directional: true, producer: 'airfield', req: 'tech', layer: 'air', targets: 'both', cost: 740, time: 7.4, hp: 275, speed: 195, range: 265, dmg: 88, fireRate: 1.5, radius: 18, sight: 12, armor: 'air', proj: 'air_missile', splash: 48, drawW: 74, desc: 'Ataque aéreo quirúrgico de altísima velocidad.' },
+    // NAVAL WARSHIPS (8-way directional)
+    gunboat: { id: 'gunboat', name: 'Lancha Misilera', sprite: 'gunboat', directional: true, producer: 'shipyard', layer: 'naval', targets: 'both', cost: 380, time: 4.8, hp: 360, speed: 92, range: 250, dmg: 34, fireRate: 0.9, radius: 19, sight: 9.5, armor: 'heavy', proj: 'rocket', splash: 24, drawW: 74, desc: 'Buque rápido costero. Ataca barcos, costas y aeronaves.' },
+    destroyer: { id: 'destroyer', name: 'Destructor Aegis', sprite: 'destroyer', directional: true, producer: 'shipyard', req: 'tech', layer: 'naval', targets: 'both', cost: 740, time: 7.8, hp: 820, speed: 68, range: 355, dmg: 78, fireRate: 1.55, radius: 24, sight: 11, armor: 'heavy', proj: 'artillery', splash: 54, drawW: 94, desc: 'Buque de guerra occidental con artillería naval pesada y misiles AA.' },
+    submarine: { id: 'submarine', name: 'Submarino Tifón', sprite: 'submarine', directional: true, producer: 'shipyard', req: 'tech', layer: 'naval', targets: 'ground', cost: 680, time: 7.2, hp: 640, speed: 74, range: 300, dmg: 115, fireRate: 2.0, radius: 22, sight: 10, armor: 'heavy', proj: 'torpedo', splash: 42, stealth: true, drawW: 88, desc: 'Submarino soviético semitransparente con torpedos y misiles costeros.' }
   };
 
   // =========================================================================
@@ -751,35 +787,103 @@
     const octx = off.getContext('2d');
     if (!octx || !octx.fillRect) return null;
 
+    // 1. Realistic war-torn European battlefield terrain
     if (SPRITES.terrain) {
-      for (let ty = 0; ty < WORLD_H; ty += 256)
-        for (let tx = 0; tx < WORLD_W; tx += 256)
-          octx.drawImage(SPRITES.terrain, tx, ty, 256, 256);
-      octx.fillStyle = s.mapId === 'bay' ? 'rgba(18, 22, 24, 0.18)' : 'rgba(22, 15, 11, 0.22)';
+      const tileSz = 320;
+      for (let ty = 0; ty < WORLD_H; ty += tileSz)
+        for (let tx = 0; tx < WORLD_W; tx += tileSz)
+          octx.drawImage(SPRITES.terrain, tx, ty, tileSz, tileSz);
+      octx.fillStyle = s.mapId === 'bay' ? 'rgba(14, 18, 20, 0.14)' : 'rgba(18, 14, 10, 0.18)';
       octx.fillRect(0, 0, WORLD_W, WORLD_H);
     } else {
-      octx.fillStyle = '#4a382b'; octx.fillRect(0, 0, WORLD_W, WORLD_H);
+      octx.fillStyle = '#473c30'; octx.fillRect(0, 0, WORLD_W, WORLD_H);
     }
 
     let seed = 2026;
     const rand = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+    const isWaterOrBridge = (r, c) => { const t = s.grid[r]?.[c]; return t === T_WATER || t === T_BRIDGE; };
 
+    // 2. Photorealistic Atlantic ocean texture (world-space seamless UVs) + depth shading
+    const coastEdges = [];
+    for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) {
+      const x = c * TILE, y = r * TILE, t = s.grid[r][c];
+      if (t === T_WATER || (t === T_BRIDGE && s.mapId === 'bay')) {
+        if (SPRITES.water_real && SPRITES.water_real.width) {
+          const wt = SPRITES.water_real;
+          const tw = wt.naturalWidth || wt.width, th = wt.naturalHeight || wt.height;
+          const scale = 320;
+          const u = ((x % scale) / scale) * tw;
+          const v = ((y % scale) / scale) * th;
+          const sw = (TILE / scale) * tw;
+          const sh = (TILE / scale) * th;
+          octx.drawImage(wt, u, v, sw, sh, x, y, TILE, TILE);
+        } else {
+          octx.fillStyle = '#123142';
+          octx.fillRect(x, y, TILE, TILE);
+        }
+        // Depth tint: shallow coastal turquoise-teal near land vs deep dark Atlantic center
+        let near1 = false, near2 = false;
+        for (let dr = -1; dr <= 1 && !near1; dr++) for (let dc = -1; dc <= 1 && !near1; dc++) {
+          if (s.grid[r + dr]?.[c + dc] !== undefined && !isWaterOrBridge(r + dr, c + dc)) near1 = true;
+        }
+        if (!near1) {
+          for (let dr = -2; dr <= 2 && !near2; dr++) for (let dc = -2; dc <= 2 && !near2; dc++) {
+            if (s.grid[r + dr]?.[c + dc] !== undefined && !isWaterOrBridge(r + dr, c + dc)) near2 = true;
+          }
+        }
+        if (near1) {
+          octx.fillStyle = 'rgba(42, 138, 154, 0.22)';
+          octx.fillRect(x, y, TILE, TILE);
+        } else if (!near2) {
+          octx.fillStyle = 'rgba(5, 16, 28, 0.26)';
+          octx.fillRect(x, y, TILE, TILE);
+        }
+      }
+    }
+
+    // 3. Organic contoured sandy/rocky shoreline & wet beach transition (breaks up square tiles!)
+    for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) {
+      if (s.grid[r][c] !== T_WATER) continue;
+      const x = c * TILE, y = r * TILE;
+      const dirs = [
+        { dr: -1, dc: 0, ex: x + TILE * 0.5, ey: y, nx: 0, ny: 1 },
+        { dr: 1, dc: 0, ex: x + TILE * 0.5, ey: y + TILE, nx: 0, ny: -1 },
+        { dr: 0, dc: -1, ex: x, ey: y + TILE * 0.5, nx: 1, ny: 0 },
+        { dr: 0, dc: 1, ex: x + TILE, ey: y + TILE * 0.5, nx: -1, ny: 0 }
+      ];
+      for (const d of dirs) {
+        const nt = s.grid[r + d.dr]?.[c + d.dc];
+        if (nt !== undefined && !isWaterOrBridge(r + d.dr, c + d.dc)) {
+          coastEdges.push({ x: d.ex, y: d.ey, nx: d.nx, ny: d.ny, phase: rand() * Math.PI * 2 });
+          // Soft wet dark shore embankment + pebble beach lobes overlapping boundary
+          for (let k = -1; k <= 1; k++) {
+            const px = d.ex + (d.ny !== 0 ? k * 14 : 0) - d.nx * (4 + rand() * 3);
+            const py = d.ey + (d.nx !== 0 ? k * 14 : 0) - d.ny * (4 + rand() * 3);
+            const rad = 12 + rand() * 6;
+            // Subtle shadow into shallow water
+            octx.fillStyle = 'rgba(8, 22, 30, 0.36)';
+            octx.beginPath(); octx.arc(px + d.nx * 8, py + d.ny * 8, rad * 1.05, 0, Math.PI * 2); octx.fill();
+            // Wet sand / dark gravel bank
+            octx.fillStyle = rand() < 0.5 ? 'rgba(98, 86, 68, 0.88)' : 'rgba(84, 74, 58, 0.88)';
+            octx.beginPath(); octx.arc(px, py, rad, 0, Math.PI * 2); octx.fill();
+            // Dry beach edge highlight
+            octx.fillStyle = 'rgba(132, 118, 94, 0.55)';
+            octx.beginPath(); octx.arc(px - d.nx * 5, py - d.ny * 5, rad * 0.72, 0, Math.PI * 2); octx.fill();
+          }
+        }
+      }
+    }
+    s.coastEdges = coastEdges;
+
+    // 4. Roads, Chasms & Heavy Steel Military Bridges (with water shadow!)
     for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) {
       const x = c * TILE, y = r * TILE, t = s.grid[r][c];
       if (t === T_ROAD) {
-        octx.fillStyle = ((r + c) & 1) ? 'rgba(42,46,54,0.88)' : 'rgba(37,41,49,0.88)';
+        octx.fillStyle = ((r + c) & 1) ? 'rgba(38,42,48,0.82)' : 'rgba(34,38,44,0.82)';
         octx.fillRect(x, y, TILE, TILE);
-        if ((r + c) % 2 === 0) { octx.fillStyle = 'rgba(234,179,8,0.42)'; octx.fillRect(x + 15, y + 18, 10, 4); }
-      } else if (t === T_WATER) {
-        // Rich ocean blue + sandy coastline edge next to land!
-        const nearLand = (s.grid[r-1]?.[c] !== T_WATER && s.grid[r-1]?.[c] !== undefined) ||
-                         (s.grid[r+1]?.[c] !== T_WATER && s.grid[r+1]?.[c] !== undefined) ||
-                         (s.grid[r]?.[c-1] !== T_WATER && s.grid[r]?.[c-1] !== undefined) ||
-                         (s.grid[r]?.[c+1] !== T_WATER && s.grid[r]?.[c+1] !== undefined);
-        octx.fillStyle = nearLand ? '#155e75' : '#0c4a6e';
-        octx.fillRect(x, y, TILE, TILE);
-        octx.fillStyle = nearLand ? 'rgba(186,230,253,0.18)' : 'rgba(56,189,248,0.09)';
-        if (rand() < 0.55) octx.fillRect(x + 5, y + 14 + Math.floor(rand()*12), 18, 3);
+        octx.fillStyle = 'rgba(20,22,26,0.35)';
+        octx.fillRect(x, y, TILE, 2); octx.fillRect(x, y + TILE - 2, TILE, 2);
+        if ((r + c) % 2 === 0) { octx.fillStyle = 'rgba(217,175,46,0.36)'; octx.fillRect(x + 15, y + 18, 10, 3); }
       } else if (t === T_CHASM) {
         octx.fillStyle = '#071314'; octx.fillRect(x, y, TILE, TILE);
         octx.fillStyle = '#0c2924'; octx.fillRect(x + 3, y + 3, TILE - 6, TILE - 6);
@@ -789,18 +893,29 @@
         }
         if (rand() < 0.45) { octx.fillStyle = 'rgba(74,222,128,0.28)'; octx.fillRect(x + 6 + Math.floor(rand()*18), y + 14 + Math.floor(rand()*16), 10, 4); }
       } else if (t === T_BRIDGE) {
-        octx.fillStyle = '#475569'; octx.fillRect(x, y, TILE, TILE);
-        octx.fillStyle = '#334155'; octx.fillRect(x, y + 6, TILE, TILE - 12);
-        octx.fillStyle = '#64748b'; octx.fillRect(x, y, TILE, 5); octx.fillRect(x, y + TILE - 5, TILE, 5);
-        for (let sx = 0; sx < TILE; sx += 12) { octx.fillStyle = '#eab308'; octx.fillRect(x + sx, y + 1, 6, 3); octx.fillRect(x + sx, y + TILE - 4, 6, 3); }
-        octx.fillStyle = '#1e293b'; octx.fillRect(x + 19, y + 6, 2, TILE - 12);
+        // Drop shadow into the ocean/chasm below
+        octx.fillStyle = 'rgba(0,0,0,0.42)';
+        octx.fillRect(x, y + TILE, TILE, 10);
+        // Heavy riveted steel military bridge deck
+        octx.fillStyle = '#3b4552'; octx.fillRect(x, y, TILE, TILE);
+        octx.fillStyle = '#2b3440'; octx.fillRect(x, y + 6, TILE, TILE - 12);
+        octx.fillStyle = '#5c6978'; octx.fillRect(x, y, TILE, 5); octx.fillRect(x, y + TILE - 5, TILE, 5);
+        for (let sx = 0; sx < TILE; sx += 12) { octx.fillStyle = '#d99b18'; octx.fillRect(x + sx, y + 1, 6, 3); octx.fillRect(x + sx, y + TILE - 4, 6, 3); }
+        octx.fillStyle = '#1a202c'; octx.fillRect(x + 19, y + 6, 2, TILE - 12);
       }
     }
 
-    if (SPRITES.wreck) {
+    // 5. Realistic battlefield destroyed tank wrecks & granite rocks
+    if (SPRITES.wreck_burn) {
       const wrecks = s.mapId === 'bay' ? [[12, 24], [46, 12], [29, 18]] : [[19, 19], [33, 14], [14, 11], [41, 25]];
       for (const [wc, wr] of wrecks) {
-        if (s.grid[wr]?.[wc] !== T_WATER) { octx.globalAlpha = 0.85; octx.drawImage(SPRITES.wreck, wc * TILE - 20, wr * TILE - 12, 84, 50); octx.globalAlpha = 1; }
+        if (s.grid[wr]?.[wc] !== T_WATER) {
+          octx.fillStyle = 'rgba(0,0,0,0.34)';
+          octx.beginPath(); octx.ellipse(wc * TILE + 20, wr * TILE + 22, 34, 18, 0, 0, Math.PI * 2); octx.fill();
+          octx.globalAlpha = 0.92;
+          octx.drawImage(SPRITES.wreck_burn, wc * TILE - 16, wr * TILE - 12, 74, 54);
+          octx.globalAlpha = 1;
+        }
       }
     }
 
@@ -808,7 +923,7 @@
       if (s.grid[r][c] === T_ROCK) {
         const x = c * TILE, y = r * TILE;
         if (SPRITES.rock) {
-          octx.fillStyle = 'rgba(0,0,0,0.34)'; octx.beginPath(); octx.ellipse(x + 22, y + 32, 22, 11, 0, 0, Math.PI * 2); octx.fill();
+          octx.fillStyle = 'rgba(0,0,0,0.40)'; octx.beginPath(); octx.ellipse(x + 22, y + 32, 23, 12, 0, 0, Math.PI * 2); octx.fill();
           octx.drawImage(SPRITES.rock, x - 9, y - 16, 58, 52);
         } else { octx.fillStyle = '#78716c'; octx.fillRect(x + 4, y + 4, TILE - 8, TILE - 8); }
       }
@@ -918,7 +1033,7 @@
       running: false, paused: false, upgradeOpen: false,
       speedMult: 1, fogEnabled: true, gameOver: false, winner: null, time: 0,
       grid, ore, occupied, explored, visible,
-      craters: [], explosions: [], buildings: [], units: [], projectiles: [], particles: [], beams: [], markers: [],
+      craters: [], explosions: [], wrecks: [], debris: [], shockwaves: [], coastEdges: [], buildings: [], units: [], projectiles: [], particles: [], beams: [], markers: [],
       queues: { base: null, defense: null, units: null },
       placing: null, mode: 'normal',
       superweaponCD: 0, superweaponMaxCD: 70,
@@ -1310,9 +1425,11 @@
         const pad = u.targetType === 'building' ? (BUILDINGS[target.type].w * TILE * 0.45) : UNITS[target.type].radius;
         if (Math.hypot(target.x - u.x, target.y - u.y) - pad <= effRange) {
           inRange = true;
+          const aimAng = Math.atan2(target.y - u.y, target.x - u.x);
+          u.angle = turnAngle(u.angle, aimAng, (def.layer === 'naval' ? 4.5 : 8.5) * sdt);
           if (Math.abs(target.x - u.x) > 4) u.facingLeft = target.x < u.x;
           if (u.fireCD <= 0) {
-            u.muzzleFlash = 0.1; u.stealthReveal = 4.0;
+            u.muzzleFlash = 0.12; u.stealthReveal = 4.0;
             fireWeapon(s, u, target, u.targetType, def);
             u.fireCD = def.fireRate / ((u.faction === PLAYER && def.layer === 'naval') ? (1 + s.perks.navalAaBonus) : 1);
           }
@@ -1335,18 +1452,50 @@
         else {
           const roadB = (def.layer === 'ground' && s.grid[Math.floor(u.y / TILE)]?.[Math.floor(u.x / TILE)] === T_ROAD) ? 1.15 : 1.0;
           const spd = def.speed * roadB;
+          const moveAng = Math.atan2(dy, dx);
+          u.angle = turnAngle(u.angle, moveAng, (def.layer === 'naval' ? 4.2 : 9.5) * sdt);
           if (Math.abs(dx) > 2) u.facingLeft = dx < 0;
-          u.angle = Math.atan2(dy, dx);
           moveUnitSafe(s, u, (dx / dist) * spd * sdt, (dy / dist) * spd * sdt, def.layer);
-          // Naval white wake foam or ground dust!
-          if (def.layer === 'naval' && Math.random() < 0.35) {
-            s.particles.push({ x: u.x - (dx/dist)*18, y: u.y + 8, vx: (Math.random()-0.5)*8, vy: (Math.random()-0.5)*8, life: 0.55, maxLife: 0.55, size: 9, smoke: true, color: 'rgba(224,242,254,0.48)' });
-          } else if (def.layer === 'ground' && def.armor !== 'infantry' && Math.random() < 0.14) {
-            s.particles.push({ x: u.x - (dx/dist)*14, y: u.y + 8, vx: (Math.random()-0.5)*8, vy: -4, life: 0.4, maxLife: 0.4, size: 8, smoke: true, color: 'rgba(138,108,82,0.42)' });
+          // Realistic naval V-wake bow foam & propeller trail or dusty tank treads!
+          if (def.layer === 'naval' && Math.random() < 0.55) {
+            const bx = dx / dist, by = dy / dist;
+            const px = -by, py = bx;
+            const sternX = u.x - bx * (def.radius * 0.95), sternY = u.y - by * (def.radius * 0.95);
+            s.particles.push({ x: sternX, y: sternY, vx: -bx * 8 + (Math.random()-0.5)*5, vy: -by * 8 + (Math.random()-0.5)*5, life: 0.95, maxLife: 0.95, size: 7.5, smoke: true, wake: true, color: 'rgba(218,242,255,0.42)' });
+            if (Math.random() < 0.5) {
+              const side = Math.random() < 0.5 ? 1 : -1;
+              s.particles.push({ x: u.x + bx * 6 + px * side * 7, y: u.y + by * 6 + py * side * 7, vx: px * side * 14 - bx * 6, vy: py * side * 14 - by * 6, life: 0.72, maxLife: 0.72, size: 5.5, smoke: true, wake: true, color: 'rgba(235,248,255,0.34)' });
+            }
+          } else if (def.layer === 'ground' && def.armor !== 'infantry' && Math.random() < 0.16) {
+            s.particles.push({ x: u.x - (dx/dist)*14, y: u.y + 6, vx: (Math.random()-0.5)*8, vy: -4, life: 0.45, maxLife: 0.45, size: 8, smoke: true, color: 'rgba(110,94,76,0.36)' });
           }
         }
       } else if (!inRange && u.attackMoveDest && !target && u.repathCD <= 0) {
         u.path = findPath(s, u.x, u.y, u.attackMoveDest.x, u.attackMoveDest.y, def.layer, u.faction !== PLAYER); u.repathCD = 1.0;
+      }
+
+      // Active damage dark smoke & fire embers on heavily damaged vehicles/aircraft/ships!
+      if (def.armor !== 'infantry' && u.hp < u.maxHp * 0.52) {
+        const dmgRate = u.hp < u.maxHp * 0.28 ? 0.28 : 0.11;
+        if (Math.random() < dmgRate) {
+          const altOff = def.layer === 'air' ? 34 : 4;
+          s.particles.push({ x: u.x + (Math.random()-0.5)*10, y: u.y - altOff, vx: (Math.random()-0.5)*10, vy: -22 - Math.random()*14, life: 0.85, maxLife: 0.85, size: 10, smoke: true, color: 'rgba(22,24,28,0.58)' });
+          if (u.hp < u.maxHp * 0.28 && Math.random() < 0.45) {
+            s.particles.push({ x: u.x + (Math.random()-0.5)*8, y: u.y - altOff, vx: (Math.random()-0.5)*14, vy: -26 - Math.random()*14, life: 0.32, maxLife: 0.32, size: 5, smoke: true, color: 'rgba(251,146,60,0.85)' });
+          }
+        }
+      }
+    }
+
+    // Active damage fire & smoke on damaged buildings
+    for (const b of s.buildings) {
+      if (b.hp < b.maxHp * 0.55 && Math.random() < (b.hp < b.maxHp * 0.28 ? 0.24 : 0.09)) {
+        const ox = (Math.random() - 0.5) * b.w * TILE * 0.55;
+        const oy = (Math.random() - 0.5) * b.h * TILE * 0.35 - 10;
+        s.particles.push({ x: b.x + ox, y: b.y + oy, vx: 6 + (Math.random()-0.5)*10, vy: -26 - Math.random()*16, life: 1.15, maxLife: 1.15, size: 14, smoke: true, color: 'rgba(20,22,26,0.62)' });
+        if (b.hp < b.maxHp * 0.32 && Math.random() < 0.5) {
+          s.particles.push({ x: b.x + ox, y: b.y + oy + 4, vx: (Math.random()-0.5)*12, vy: -24, life: 0.36, maxLife: 0.36, size: 7, smoke: true, color: 'rgba(251,146,60,0.86)' });
+        }
       }
     }
 
@@ -1380,11 +1529,58 @@
       else { p.x += (dx / dist) * step; p.y += (dy / dist) * step; }
     }
 
-    // Animated Real-Sprite Explosions, Beams, Particles, Markers
-    for (let i = s.explosions.length - 1; i >= 0; i--) { s.explosions[i].t += sdt; if (s.explosions[i].t >= s.explosions[i].dur) s.explosions.splice(i, 1); }
+    // Animated Real-Sprite Explosions, Shockwaves, Ballistic Debris, Burning Wrecks, Beams, Particles
+    for (let i = s.explosions.length - 1; i >= 0; i--) {
+      const ex = s.explosions[i];
+      if (ex.delay > 0) { ex.delay -= sdt; continue; }
+      ex.t += sdt;
+      if (ex.t >= ex.dur) s.explosions.splice(i, 1);
+    }
+    for (let i = s.shockwaves.length - 1; i >= 0; i--) {
+      const sw = s.shockwaves[i];
+      sw.t += sdt;
+      if (sw.t >= sw.dur) s.shockwaves.splice(i, 1);
+    }
+    for (let i = s.debris.length - 1; i >= 0; i--) {
+      const d = s.debris[i];
+      d.x += d.vx * sdt; d.y += d.vy * sdt;
+      d.z += d.vz * sdt; d.vz -= 290 * sdt;
+      d.rot += d.vrot * sdt;
+      if (d.z <= 0) {
+        d.z = 0; d.vz = -d.vz * 0.36; d.vx *= 0.62; d.vy *= 0.62; d.vrot *= 0.5;
+      }
+      if (d.z > 2 && Math.random() < 0.45) {
+        s.particles.push({ x: d.x, y: d.y - d.z, vx: (Math.random()-0.5)*8, vy: -10, life: 0.36, maxLife: 0.36, size: 5.5, smoke: true, color: 'rgba(28,30,36,0.5)' });
+      }
+      d.life -= sdt;
+      if (d.life <= 0) s.debris.splice(i, 1);
+    }
+    for (let i = s.wrecks.length - 1; i >= 0; i--) {
+      const w = s.wrecks[i];
+      w.life -= sdt;
+      if (w.sinking) {
+        if (Math.random() < 0.32) {
+          s.particles.push({ x: w.x + (Math.random()-0.5)*26, y: w.y + (Math.random()-0.5)*16, vx: (Math.random()-0.5)*8, vy: (Math.random()-0.5)*8, life: 0.85, maxLife: 0.85, size: 9, smoke: true, wake: true, color: 'rgba(220,244,255,0.48)' });
+        }
+        if (w.life > w.maxLife * 0.4 && Math.random() < 0.25) {
+          s.particles.push({ x: w.x + (Math.random()-0.5)*14, y: w.y - 6, vx: 6, vy: -26, life: 1.0, maxLife: 1.0, size: 12, smoke: true, color: 'rgba(20,22,26,0.58)' });
+        }
+      } else if (w.life > w.maxLife * 0.22) {
+        if (Math.random() < 0.22) {
+          s.particles.push({ x: w.x + (Math.random()-0.5)*16, y: w.y - 4, vx: 8 + (Math.random()-0.5)*10, vy: -24 - Math.random()*16, life: 1.15, maxLife: 1.15, size: 13, smoke: true, color: 'rgba(18,20,24,0.62)' });
+        }
+        if (w.life > w.maxLife * 0.5 && Math.random() < 0.28) {
+          s.particles.push({ x: w.x + (Math.random()-0.5)*14, y: w.y - 2, vx: (Math.random()-0.5)*12, vy: -22 - Math.random()*14, life: 0.34, maxLife: 0.34, size: 6.5, smoke: true, color: Math.random() < 0.5 ? 'rgba(251,146,60,0.9)' : 'rgba(253,224,71,0.85)' });
+        }
+      }
+      if (w.life <= 0) s.wrecks.splice(i, 1);
+    }
     for (let i = s.beams.length - 1; i >= 0; i--) { s.beams[i].life -= sdt; if (s.beams[i].life <= 0) s.beams.splice(i, 1); }
     for (let i = s.particles.length - 1; i >= 0; i--) {
-      const pt = s.particles[i]; pt.x += pt.vx * sdt; pt.y += pt.vy * sdt; pt.life -= sdt;
+      const pt = s.particles[i];
+      pt.x += pt.vx * sdt; pt.y += pt.vy * sdt;
+      if (pt.gravity) pt.vy += pt.gravity * sdt;
+      pt.life -= sdt;
       if (pt.life <= 0) s.particles.splice(i, 1);
     }
     for (let i = s.markers.length - 1; i >= 0; i--) { s.markers[i].life -= sdt; if (s.markers[i].life <= 0) s.markers.splice(i, 1); }
@@ -1465,31 +1661,89 @@
     if (u.path.length > 0 && u.harvestState !== 'mining') {
       const wp = u.path[0], dx = wp.x - u.x, dy = wp.y - u.y, dist = Math.hypot(dx, dy);
       if (dist < 14) u.path.shift();
-      else { if (Math.abs(dx) > 2) u.facingLeft = dx < 0; moveUnitSafe(s, u, (dx / dist) * def.speed * hMult * dt, (dy / dist) * def.speed * hMult * dt, 'ground'); }
+      else {
+        u.angle = turnAngle(u.angle, Math.atan2(dy, dx), 7.5 * dt);
+        if (Math.abs(dx) > 2) u.facingLeft = dx < 0;
+        moveUnitSafe(s, u, (dx / dist) * def.speed * hMult * dt, (dy / dist) * def.speed * hMult * dt, 'ground');
+      }
     }
   }
 
   // =========================================================================
-  // COMBAT, REALISTIC EXPLOSIONS, CRATERS, TESLA & PRISM REFRACTION
+  // COMBAT, CINEMATIC 6-FRAME EXPLOSIONS, WATER PLUMES, DEBRIS & WRECKS
   // =========================================================================
-  function spawnExplosion(x, y, scale = 1.0, leaveCrater = true, isFlak = false) {
+  function spawnDebris(x, y, count = 5, scale = 1.0) {
     const s = state;
-    s.explosions.push({ x, y, t: 0, dur: isFlak ? 0.42 : 0.62, scale, isFlak });
-    if (leaveCrater) {
-      const c = Math.floor(x / TILE), r = Math.floor(y / TILE);
+    for (let i = 0; i < count; i++) {
+      const a = Math.random() * Math.PI * 2;
+      const spd = (42 + Math.random() * 115) * scale;
+      s.debris.push({
+        x, y, z: 6 + Math.random() * 8,
+        vx: Math.cos(a) * spd, vy: Math.sin(a) * spd,
+        vz: (95 + Math.random() * 135) * scale,
+        rot: Math.random() * Math.PI * 2, vrot: (Math.random() - 0.5) * 16,
+        size: (3.5 + Math.random() * 4.5) * Math.min(1.4, scale),
+        color: Math.random() < 0.35 ? '#57534e' : (Math.random() < 0.65 ? '#292524' : '#78350f'),
+        life: 1.4 + Math.random() * 0.9
+      });
+    }
+    if (s.debris.length > 140) s.debris.splice(0, s.debris.length - 140);
+  }
+
+  function spawnExplosion(x, y, scale = 1.0, leaveCrater = true, isFlak = false, opts = {}) {
+    const s = state;
+    const c = Math.floor(x / TILE), r = Math.floor(y / TILE);
+    const overWater = !isFlak && !opts.isAir && s.grid[r]?.[c] === T_WATER;
+    const delay = opts.delay || 0;
+
+    if (overWater && !opts.forceFire) {
+      // Towering naval water geyser plume + sea foam ring!
+      s.explosions.push({ x, y, t: 0, delay, dur: 0.78, scale: scale * 1.15, isWater: true, bigWater: scale >= 0.9 });
+      s.shockwaves.push({ x, y, t: 0, dur: 0.68, maxR: 54 * scale, color: 'rgba(218, 242, 255, 0.72)', width: 3.5 });
+      for (let i = 0; i < Math.round(8 * scale); i++) {
+        const a = Math.random() * Math.PI * 2, sp = 25 + Math.random() * 65 * scale;
+        s.particles.push({ x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 28, gravity: 95, life: 0.55 + Math.random() * 0.3, maxLife: 0.85, size: 5.5 * scale, smoke: true, wake: true, color: 'rgba(224,242,254,0.68)' });
+      }
+      return;
+    }
+
+    // 6-frame Hollywood photorealistic diesel/ordnance explosion (or realistic flak puff)
+    s.explosions.push({ x, y, t: 0, delay, dur: isFlak ? 0.52 : (0.86 + Math.min(0.35, scale * 0.18)), scale, isFlak, isWater: false });
+
+    if (scale >= 0.78 && !isFlak) {
+      s.shockwaves.push({ x, y, t: 0, dur: 0.44, maxR: 72 * scale, color: 'rgba(255, 232, 185, 0.75)', width: 4.5 * Math.min(1.5, scale) });
+    }
+
+    if (leaveCrater && !overWater) {
       if (s.grid[r]?.[c] !== T_WATER && s.grid[r]?.[c] !== T_CHASM && s.grid[r]?.[c] !== T_BRIDGE) {
-        s.craters.push({ x, y, size: (46 + Math.random() * 20) * scale, rot: Math.random() * Math.PI * 2 });
-        if (s.craters.length > 75) s.craters.shift();
+        s.craters.push({ x, y, size: (50 + Math.random() * 22) * scale, rot: Math.random() * Math.PI * 2 });
+        if (s.craters.length > 85) s.craters.shift();
       }
     }
-    // Fiery embers + rising soft smoke clouds
-    for (let i = 0; i < Math.round(7 * scale); i++) {
-      const a = Math.random() * Math.PI * 2, sp = 25 + Math.random() * 85 * scale;
-      s.particles.push({ x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 15, life: 0.45 + Math.random() * 0.35, maxLife: 0.8, size: 3.5 * scale, color: '#fde047' });
+
+    // Incandescent motion-streaked sparks with gravity + billowing dark battlefield smoke
+    const sparkCnt = Math.round((isFlak ? 5 : 14) * scale);
+    for (let i = 0; i < sparkCnt; i++) {
+      const a = Math.random() * Math.PI * 2, sp = (65 + Math.random() * 175) * scale;
+      s.particles.push({
+        x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 42 * scale,
+        gravity: 210, spark: true,
+        life: 0.32 + Math.random() * 0.42, maxLife: 0.74,
+        size: 2.2 + Math.random() * 1.8,
+        color: Math.random() < 0.45 ? '#fff7ed' : '#fb923c'
+      });
     }
-    for (let i = 0; i < Math.round(4 * scale); i++) {
-      s.particles.push({ x: x + (Math.random()-0.5)*16*scale, y: y + (Math.random()-0.5)*10*scale, vx: (Math.random()-0.5)*16, vy: -24 - Math.random()*22, life: 0.95, maxLife: 0.95, size: 18 * scale, smoke: true, color: 'rgba(26,28,34,0.58)' });
+    const smokeCnt = Math.round((isFlak ? 2 : 5) * scale);
+    for (let i = 0; i < smokeCnt; i++) {
+      s.particles.push({
+        x: x + (Math.random() - 0.5) * 20 * scale,
+        y: y + (Math.random() - 0.5) * 12 * scale,
+        vx: 8 + (Math.random() - 0.5) * 22, vy: -26 - Math.random() * 28,
+        life: 1.25 + Math.random() * 0.5, maxLife: 1.75,
+        size: 20 * scale, smoke: true, color: 'rgba(18,20,24,0.62)'
+      });
     }
+    if (opts.debris) spawnDebris(x, y, opts.debris, scale);
   }
 
   function findNearestEnemyUnit(s, x, y, myFaction, maxR, targetsMode = 'ground', ex = null) {
@@ -1517,9 +1771,13 @@
   }
 
   function fireWeapon(s, shooter, target, targetType, def) {
-    const isAirShooter = shooter.type && UNITS[shooter.type]?.layer === 'air';
+    const uDef = shooter.col === undefined ? UNITS[shooter.type] : null;
+    const isAirShooter = uDef?.layer === 'air';
     const isAirTarget = targetType === 'unit' && UNITS[target.type]?.layer === 'air';
-    const sx = shooter.x, sy = shooter.y - (isAirShooter ? 34 : (shooter.col !== undefined ? 26 : 6));
+    const barrelLen = uDef ? (uDef.radius * 1.15) : 14;
+    const ang = shooter.angle || 0;
+    const sx = shooter.x + (uDef ? Math.cos(ang) * barrelLen : 0);
+    const sy = shooter.y - (isAirShooter ? 34 : (shooter.col !== undefined ? 26 : 6)) + (uDef ? Math.sin(ang) * barrelLen * 0.7 : 0);
     const tx = target.x, ty = target.y - (isAirTarget ? 34 : 0);
     const dmgBoost = (shooter.faction === PLAYER && isAirShooter) ? (1 + s.perks.airBonus) : 1;
     const baseDmg = def.dmg * dmgBoost;
@@ -1549,7 +1807,7 @@
 
     if (def.proj === 'flak') {
       SFX.play('flak');
-      spawnExplosion(tx + (Math.random()-0.5)*18, ty + (Math.random()-0.5)*14, 0.85, false, true);
+      spawnExplosion(tx + (Math.random()-0.5)*18, ty + (Math.random()-0.5)*14, 0.92, false, true, { isAir: true });
       applySplashDamage(s, target.x, target.y, def.splash || 55, baseDmg, def, shooter.faction, true);
       return;
     }
@@ -1575,8 +1833,8 @@
 
   function spawnSparks(x, y, color, count) {
     for (let i = 0; i < count; i++) {
-      const a = Math.random() * Math.PI * 2, spd = 40 + Math.random() * 110;
-      state.particles.push({ x, y, vx: Math.cos(a) * spd, vy: Math.sin(a) * spd, life: 0.25 + Math.random() * 0.25, maxLife: 0.5, size: 3, color });
+      const a = Math.random() * Math.PI * 2, spd = 55 + Math.random() * 140;
+      state.particles.push({ x, y, vx: Math.cos(a) * spd, vy: Math.sin(a) * spd - 20, gravity: 160, spark: true, life: 0.24 + Math.random() * 0.26, maxLife: 0.5, size: 2.2, color });
     }
   }
 
@@ -1585,22 +1843,22 @@
     if (p.splash > 0) {
       applySplashDamage(s, gx, gy, p.splash, p.dmg, p, p.faction, p.hitAir);
       const big = p.type === 'artillery' || p.type === 'bomb';
-      spawnExplosion(p.tx, p.ty, big ? 1.15 : 0.65, !p.hitAir && (big || p.type === 'shell'), p.hitAir);
+      spawnExplosion(p.tx, p.ty, big ? 1.25 : 0.72, !p.hitAir && (big || p.type === 'shell'), p.hitAir, { isAir: p.hitAir, debris: big ? 5 : 0 });
       if (big) {
         SFX.play('explosion'); s.shake = Math.max(s.shake, 5.5);
         if (p.faction === PLAYER && s.perks.clusterBombs) {
           for (let k = 0; k < 3; k++) {
             const a = (Math.PI * 2 * k) / 3 + Math.random(), cx = gx + Math.cos(a) * 48, cy = gy + Math.sin(a) * 48;
             applySplashDamage(s, cx, cy, 44, p.dmg * 0.5, p, p.faction, false);
-            spawnExplosion(cx, cy, 0.65, true, false);
+            spawnExplosion(cx, cy, 0.72, true, false, { delay: 0.08 * k });
           }
         }
       }
     } else {
       const tgt = p.targetType === 'unit' ? s.units.find(u => u.id === p.targetId) : s.buildings.find(b => b.id === p.targetId);
       if (tgt && tgt.hp > 0) dealDamage(s, tgt, p.targetType, p.dmg, p);
-      if (p.type === 'sam' || p.type === 'rocket') spawnExplosion(p.tx, p.ty, 0.52, false, p.hitAir);
-      else spawnSparks(p.tx, p.ty, '#fde047', 5);
+      if (p.type === 'sam' || p.type === 'rocket') spawnExplosion(p.tx, p.ty, 0.58, false, p.hitAir, { isAir: p.hitAir });
+      else spawnSparks(p.tx, p.ty, '#fde047', 6);
     }
   }
 
@@ -1638,9 +1896,30 @@
     for (let i = s.units.length - 1; i >= 0; i--) {
       const u = s.units[i];
       if (u.hp <= 0) {
-        const isAir = UNITS[u.type].layer === 'air';
-        spawnExplosion(u.x, u.y - (isAir ? 34 : 0), isAir ? 1.05 : (UNITS[u.type].armor === 'infantry' ? 0.5 : 0.9), !isAir && UNITS[u.type].armor !== 'infantry', isAir);
-        if (UNITS[u.type].armor !== 'infantry') { SFX.play('explosion'); s.shake = Math.max(s.shake, 3.5); }
+        const def = UNITS[u.type];
+        const isAir = def.layer === 'air';
+        const isNaval = def.layer === 'naval';
+        if (isNaval) {
+          // Dramatic warship magazine detonation + water geyser + sinking hull!
+          spawnExplosion(u.x, u.y - 6, 1.25, false, false, { forceFire: true, debris: 8 });
+          spawnExplosion(u.x + (Math.random()-0.5)*18, u.y + 4, 1.3, false, false, { delay: 0.14 });
+          const dirInfo = resolveDirectionalSprite(def.sprite, u.angle || 0);
+          s.wrecks.push({ x: u.x, y: u.y, sprite: dirInfo.key, flip: dirInfo.flip, drawW: def.drawW, sinking: true, life: 5.5, maxLife: 5.5 });
+        } else if (isAir) {
+          spawnExplosion(u.x, u.y - 34, def.id === 'kirov_blimp' ? 1.8 : 1.15, false, false, { isAir: true, debris: 10 });
+          if (def.id === 'kirov_blimp') {
+            spawnExplosion(u.x - 18, u.y - 26, 1.25, false, false, { isAir: true, delay: 0.16 });
+            spawnExplosion(u.x + 16, u.y - 38, 1.35, false, false, { isAir: true, delay: 0.30 });
+          }
+        } else if (def.armor !== 'infantry') {
+          // Vehicle detonation: 6-frame fireball + crater + ballistic steel chunks + burning tank hulk!
+          spawnExplosion(u.x, u.y, 1.12, true, false, { debris: 8 });
+          s.wrecks.push({ x: u.x, y: u.y, sprite: 'wreck_burn', flip: !!u.facingLeft, drawW: def.drawW * 0.96, sinking: false, life: 16.0, maxLife: 16.0 });
+          if (s.wrecks.length > 26) s.wrecks.shift();
+        } else {
+          spawnExplosion(u.x, u.y, 0.48, false, false);
+        }
+        if (def.armor !== 'infantry') { SFX.play('explosion'); s.shake = Math.max(s.shake, isNaval ? 6.0 : 4.2); }
         s.selectedUnits.delete(u.id); s.activeWaveIds.delete(u.id);
         for (const g of [1, 2, 3]) s.controlGroups[g].delete(u.id);
         if (u.faction !== PLAYER) s.stats.enemiesKilled++;
@@ -1651,8 +1930,12 @@
       const b = s.buildings[i];
       if (b.hp <= 0) {
         bRem = true;
-        spawnExplosion(b.x, b.y, 1.45, true, false);
-        SFX.play('explosion'); s.shake = Math.max(s.shake, 7.5);
+        // Multi-stage realistic industrial structural collapse!
+        spawnExplosion(b.x, b.y - 8, 1.65, true, false, { forceFire: true, debris: 14 });
+        spawnExplosion(b.x - 24, b.y + 8, 1.15, false, false, { forceFire: true, delay: 0.14, debris: 6 });
+        spawnExplosion(b.x + 22, b.y - 12, 1.25, false, false, { forceFire: true, delay: 0.28, debris: 6 });
+        if (b.type === 'shipyard') spawnExplosion(b.x, b.y + 10, 1.4, false, false, { delay: 0.18 });
+        SFX.play('explosion'); s.shake = Math.max(s.shake, 8.5);
         for (let r = b.row; r < b.row + b.h; r++) for (let c = b.col; c < b.col + b.w; c++) if (s.occupied[r]?.[c] === b.id) s.occupied[r][c] = 0;
         if (s.selectedBuildingId === b.id) s.selectedBuildingId = null;
         s.buildings.splice(i, 1);
@@ -1766,7 +2049,7 @@
   }
 
   // =========================================================================
-  // RENDERING (ISOMETRIC 3/4 SPRITES + REAL EXPLOSIONS + CRATERS + AIR/NAVAL)
+  // RENDERING (8-DIR REALISTIC 3D SPRITES + OCEAN SURF + 6-FRAME EXPLOSIONS)
   // =========================================================================
   function render() {
     const s = state; if (!s) return;
@@ -1779,38 +2062,88 @@
     ctx.translate(-Math.round(s.camX + shX), -Math.round(s.camY + shY));
 
     if (terrainCache) ctx.drawImage(terrainCache, 0, 0);
-    else { ctx.fillStyle = '#4a382b'; ctx.fillRect(0, 0, WORLD_W, WORLD_H); }
+    else { ctx.fillStyle = '#473c30'; ctx.fillRect(0, 0, WORLD_W, WORLD_H); }
 
     const c0 = Math.max(0, Math.floor(s.camX / TILE)), c1 = Math.min(COLS - 1, Math.ceil((s.camX + vw) / TILE));
     const r0 = Math.max(0, Math.floor(s.camY / TILE)), r1 = Math.min(ROWS - 1, Math.ceil((s.camY + vh) / TILE));
 
-    // Animated sea wave shimmer on water tiles
+    // 0. Animated realistic ocean sun-glints & gentle white coastal surf lapping onto the beach
     if (s.mapId === 'bay') {
-      ctx.fillStyle = 'rgba(186, 230, 253, 0.14)';
+      // Soft rolling sun-glint swells across open water
+      ctx.save();
       for (let r = r0; r <= r1; r++) for (let c = c0; c <= c1; c++) {
-        if (s.grid[r][c] === T_WATER && ((r * 7 + c * 13) % 5 === 0)) {
-          const ox = Math.sin(s.time * 2.2 + r + c) * 6;
-          ctx.fillRect(c * TILE + 8 + ox, r * TILE + 18, 16, 2.5);
+        if (s.grid[r][c] === T_WATER && ((r * 11 + c * 17) % 7 === 0)) {
+          const ph = s.time * 1.45 + r * 0.9 + c * 0.6;
+          const al = 0.05 + (Math.sin(ph) * 0.5 + 0.5) * 0.11;
+          const ox = Math.cos(ph * 0.7) * 8;
+          ctx.fillStyle = `rgba(210, 238, 250, ${al.toFixed(3)})`;
+          ctx.beginPath();
+          ctx.ellipse(c * TILE + 20 + ox, r * TILE + 20 + Math.sin(ph) * 3, 14, 2.6, -0.18, 0, Math.PI * 2);
+          ctx.fill();
         }
       }
+      // Animated coastal white surf foam breathing onto the rocky/sandy beach
+      if (s.coastEdges && s.coastEdges.length > 0) {
+        for (const ce of s.coastEdges) {
+          if (ce.x < s.camX - 40 || ce.x > s.camX + vw + 40 || ce.y < s.camY - 40 || ce.y > s.camY + vh + 40) continue;
+          const wave = Math.sin(s.time * 1.9 + ce.phase);
+          const push = 4.5 + (wave * 0.5 + 0.5) * 6.5;
+          const alpha = 0.14 + (wave * 0.5 + 0.5) * 0.24;
+          ctx.strokeStyle = `rgba(226, 245, 255, ${alpha.toFixed(3)})`;
+          ctx.lineWidth = 2.6;
+          ctx.beginPath();
+          const tx = -ce.ny, ty = ce.nx;
+          const fx = ce.x + ce.nx * push, fy = ce.y + ce.ny * push;
+          ctx.moveTo(fx - tx * 15, fy - ty * 15);
+          ctx.lineTo(fx + tx * 15, fy + ty * 15);
+          ctx.stroke();
+        }
+      }
+      ctx.restore();
     }
 
     // 1. REALISTIC SCORCHED CRATERS ON GROUND
     for (const cr of s.craters) {
       if (cr.x + cr.size < s.camX || cr.x - cr.size > s.camX + vw || cr.y + cr.size < s.camY || cr.y - cr.size > s.camY + vh) continue;
       if (SPRITES.crater_real) {
-        ctx.drawImage(SPRITES.crater_real, cr.x - cr.size / 2, cr.y - cr.size * 0.42, cr.size, cr.size * 0.84);
+        ctx.save();
+        ctx.translate(cr.x, cr.y);
+        ctx.rotate((cr.rot || 0) * 0.15);
+        ctx.drawImage(SPRITES.crater_real, -cr.size / 2, -cr.size * 0.42, cr.size, cr.size * 0.84);
+        ctx.restore();
       } else {
         ctx.fillStyle = 'rgba(15,12,10,0.5)'; ctx.beginPath(); ctx.ellipse(cr.x, cr.y, cr.size * 0.4, cr.size * 0.28, 0, 0, Math.PI * 2); ctx.fill();
       }
+    }
+
+    // 1b. BURNING TANK WRECKS & SINKING WARSHIPS
+    for (const w of s.wrecks) {
+      if (w.x + 80 < s.camX || w.x - 80 > s.camX + vw || w.y + 80 < s.camY || w.y - 80 > s.camY + vh) continue;
+      const sp = SPRITES[w.sprite];
+      if (!sp) continue;
+      const ratio = Math.max(0, w.life / w.maxLife);
+      ctx.save();
+      ctx.translate(w.x, w.y + (w.sinking ? (1 - ratio) * 14 : 0));
+      if (w.sinking) {
+        ctx.rotate((1 - ratio) * (w.flip ? -0.35 : 0.35));
+        ctx.globalAlpha = Math.min(0.9, ratio * 1.4);
+      } else {
+        ctx.globalAlpha = ratio < 0.2 ? ratio / 0.2 : 0.94;
+      }
+      if (w.flip) ctx.scale(-1, 1);
+      const sw = sp.naturalWidth || sp.width, sh = sp.naturalHeight || sp.height;
+      const sc = (w.drawW || 60) / Math.max(sw, sh);
+      const dw = sw * sc, dh = sh * sc;
+      ctx.drawImage(sp, -dw / 2, -dh * 0.56, dw, dh);
+      ctx.restore();
     }
 
     // 2. Glowing Ore Crystals
     for (let r = r0; r <= r1; r++) for (let c = c0; c <= c1; c++) {
       const amt = s.ore[r][c]; if (amt <= 0) continue;
       const x = c * TILE, y = r * TILE, sc = Math.min(1.05, 0.52 + amt / 1250);
-      ctx.fillStyle = `rgba(250,204,21,${0.14 + Math.sin(s.time * 4 + c + r) * 0.06})`;
-      ctx.beginPath(); ctx.arc(x + 20, y + 20, 18 * sc, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = `rgba(250,204,21,${0.12 + Math.sin(s.time * 4 + c + r) * 0.05})`;
+      ctx.beginPath(); ctx.arc(x + 20, y + 20, 17 * sc, 0, Math.PI * 2); ctx.fill();
       if (SPRITES.ore) { const sz = 44 * sc; ctx.drawImage(SPRITES.ore, x + 20 - sz / 2, y + 20 - sz / 2 - 3, sz, sz); }
     }
 
@@ -1839,6 +2172,17 @@
       ctx.fillStyle = 'rgba(56,189,248,0.18)'; ctx.fill();
       ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2; ctx.setLineDash([8, 5]); ctx.stroke(); ctx.setLineDash([]);
     }
+
+    // 3b. Naval Wakes underneath ships!
+    for (const pt of s.particles) {
+      if (!pt.wake) continue;
+      const a = Math.max(0, pt.life / pt.maxLife);
+      ctx.globalAlpha = a * 0.75;
+      ctx.fillStyle = pt.color;
+      const rad = pt.size * (1.75 - a * 0.75);
+      ctx.beginPath(); ctx.arc(pt.x, pt.y, rad, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
 
     // 4. Depth-sorted Ground Buildings + Ground & Naval Units
     const groundDraw = [];
@@ -1879,7 +2223,6 @@
         ctx.strokeStyle = `rgba(255,255,255,${a})`; ctx.lineWidth = 2.8 * a;
         ctx.beginPath(); ctx.moveTo(bm.x1, bm.y1); ctx.lineTo(bm.x2, bm.y2); ctx.stroke();
       } else {
-        // Multi-branch electric Tesla arc with cyan glow
         ctx.shadowColor = '#38bdf8'; ctx.shadowBlur = 16;
         for (let pass = 0; pass < 2; pass++) {
           ctx.strokeStyle = pass === 0 ? `rgba(56,189,248,${a})` : `rgba(255,255,255,${a})`;
@@ -1895,43 +2238,116 @@
       ctx.restore();
     }
 
-    // 7. Projectiles
+    // 7. Projectiles (glowing shells, tracers & missiles)
     for (const p of s.projectiles) {
-      ctx.fillStyle = p.type === 'artillery' || p.type === 'bomb' ? '#fb923c' : (p.type === 'sam' || p.type === 'air_missile' ? '#f87171' : '#fde047');
-      ctx.beginPath(); ctx.arc(p.x, p.y, p.type === 'artillery' || p.type === 'bomb' ? 5 : 3.2, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = p.type === 'artillery' || p.type === 'bomb' ? '#fb923c' : (p.type === 'sam' || p.type === 'air_missile' ? '#f87171' : '#fef08a');
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.type === 'artillery' || p.type === 'bomb' ? 4.8 : 3.0, 0, Math.PI * 2); ctx.fill();
     }
 
-    // 8. Soft Radial Smoke Clouds & Bright Sparks
+    // 7b. Expanding Shockwave Rings
+    for (const sw of s.shockwaves) {
+      const p = sw.t / sw.dur;
+      const rad = 8 + sw.maxR * (1 - Math.pow(1 - p, 2.2));
+      ctx.save();
+      ctx.globalAlpha = Math.max(0, (1 - p) * 0.85);
+      ctx.strokeStyle = sw.color;
+      ctx.lineWidth = Math.max(1, sw.width * (1 - p));
+      ctx.beginPath(); ctx.ellipse(sw.x, sw.y, rad, rad * 0.72, 0, 0, Math.PI * 2); ctx.stroke();
+      ctx.restore();
+    }
+
+    // 7c. Ballistic Flying Armor Debris & Shrapnel Chunks
+    for (const d of s.debris) {
+      ctx.fillStyle = 'rgba(0,0,0,0.28)';
+      ctx.beginPath(); ctx.ellipse(d.x, d.y + 2, d.size * 0.9, d.size * 0.45, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.save();
+      ctx.translate(d.x, d.y - d.z);
+      ctx.rotate(d.rot);
+      ctx.globalAlpha = Math.min(1, d.life * 2.2);
+      ctx.fillStyle = d.color;
+      ctx.fillRect(-d.size, -d.size * 0.55, d.size * 2, d.size * 1.1);
+      ctx.fillStyle = 'rgba(251,146,60,0.65)';
+      ctx.fillRect(-d.size * 0.4, -d.size * 0.3, d.size * 0.8, d.size * 0.5);
+      ctx.restore();
+    }
+
+    // 8. Soft Radial Smoke Clouds & Motion-Streaked Incandescent Sparks
     for (const pt of s.particles) {
+      if (pt.wake) continue;
       const a = Math.max(0, pt.life / pt.maxLife);
       ctx.globalAlpha = a;
-      ctx.fillStyle = pt.color;
       if (pt.smoke) {
-        const rad = pt.size * (1.4 - a * 0.45);
+        ctx.fillStyle = pt.color;
+        const rad = pt.size * (1.55 - a * 0.55);
         ctx.beginPath(); ctx.arc(pt.x, pt.y, rad, 0, Math.PI * 2); ctx.fill();
+      } else if (pt.spark) {
+        ctx.strokeStyle = pt.color;
+        ctx.lineWidth = pt.size;
+        ctx.beginPath();
+        ctx.moveTo(pt.x, pt.y);
+        ctx.lineTo(pt.x - pt.vx * 0.045, pt.y - pt.vy * 0.045);
+        ctx.stroke();
       } else {
+        ctx.fillStyle = pt.color;
         ctx.fillRect(pt.x - pt.size / 2, pt.y - pt.size / 2, pt.size, pt.size);
       }
     }
     ctx.globalAlpha = 1;
 
-    // 9. REAL ANIMATED PIXEL-ART EXPLOSION SPRITES (3-frame fireball / Flak burst!)
+    // 9. HOLLYWOOD 6-FRAME PHOTOREALISTIC EXPLOSIONS, WATER GEYSERS & FLAK BURSTS!
     for (const ex of s.explosions) {
-      const prog = ex.t / ex.dur;
-      let sp = null;
-      if (ex.isFlak) sp = SPRITES.fx_flak;
-      else if (prog < 0.24) sp = SPRITES.fx_exp0;
-      else if (prog < 0.62) sp = SPRITES.fx_exp1;
-      else sp = SPRITES.fx_exp2;
-
-      if (sp) {
-        ctx.save();
-        ctx.globalAlpha = Math.max(0, 1 - Math.max(0, (prog - 0.68) / 0.32));
-        if (!ex.isFlak && prog < 0.5) ctx.globalCompositeOperation = 'lighter';
-        const sz = (74 + prog * 46) * ex.scale;
-        ctx.drawImage(sp, ex.x - sz / 2, ex.y - sz * 0.58, sz, sz);
-        ctx.restore();
+      if (ex.delay > 0) continue;
+      const prog = Math.min(1, ex.t / ex.dur);
+      ctx.save();
+      if (ex.isWater) {
+        const sp = ex.bigWater ? SPRITES.fx_water_1 : SPRITES.fx_water_0;
+        if (sp) {
+          const sw = sp.naturalWidth || sp.width, sh = sp.naturalHeight || sp.height;
+          const rise = Math.sin(Math.min(1, prog * 1.25) * Math.PI * 0.5);
+          const dh = (78 + rise * 48) * ex.scale;
+          const dw = dh * (sw / sh);
+          ctx.globalAlpha = prog < 0.65 ? 0.96 : Math.max(0, 1 - (prog - 0.65) / 0.35);
+          ctx.drawImage(sp, ex.x - dw / 2, ex.y - dh * 0.88, dw, dh);
+        }
+      } else if (ex.isFlak) {
+        const sp = SPRITES.fx_flak_real;
+        if (sp) {
+          ctx.globalAlpha = prog < 0.55 ? 0.95 : Math.max(0, 1 - (prog - 0.55) / 0.45);
+          const sz = (58 + prog * 44) * ex.scale;
+          ctx.drawImage(sp, ex.x - sz / 2, ex.y - sz / 2, sz, sz);
+        }
+      } else {
+        // Dynamic warm ground illumination flash during detonation frames
+        if (prog < 0.32) {
+          const fl = (1 - prog / 0.32) * 0.52;
+          const grad = ctx.createRadialGradient(ex.x, ex.y, 4, ex.x, ex.y, 92 * ex.scale);
+          grad.addColorStop(0, `rgba(255, 224, 150, ${fl.toFixed(3)})`);
+          grad.addColorStop(0.5, `rgba(249, 115, 22, ${(fl * 0.48).toFixed(3)})`);
+          grad.addColorStop(1, 'rgba(249, 115, 22, 0)');
+          ctx.globalCompositeOperation = 'lighter';
+          ctx.fillStyle = grad;
+          ctx.beginPath(); ctx.arc(ex.x, ex.y, 92 * ex.scale, 0, Math.PI * 2); ctx.fill();
+          ctx.globalCompositeOperation = 'source-over';
+        }
+        // Select exact frame in 6-frame cinematic sequence (fx_real_0 -> fx_real_5)
+        let fIdx = 0;
+        if (prog < 0.11) fIdx = 0;
+        else if (prog < 0.25) fIdx = 1;
+        else if (prog < 0.43) fIdx = 2;
+        else if (prog < 0.63) fIdx = 3;
+        else if (prog < 0.82) fIdx = 4;
+        else fIdx = 5;
+        const sp = SPRITES['fx_real_' + fIdx];
+        if (sp) {
+          const fade = prog < 0.72 ? 1.0 : Math.max(0, 1 - (prog - 0.72) / 0.28);
+          ctx.globalAlpha = fade;
+          if (fIdx <= 2) ctx.globalCompositeOperation = 'lighter';
+          const sz = (78 + prog * 68) * ex.scale;
+          const yLift = fIdx >= 3 ? (prog - 0.35) * 28 * ex.scale : 0;
+          ctx.drawImage(sp, ex.x - sz / 2, ex.y - sz * 0.56 - yLift, sz, sz);
+        }
       }
+      ctx.restore();
     }
 
     // 10. Floating Markers
@@ -1995,8 +2411,11 @@
       }
     }
     if (b.muzzleFlash > 0) {
-      ctx.fillStyle = '#fef08a';
-      ctx.beginPath(); ctx.arc(b.x + Math.cos(b.angle) * 16, b.y - 12 + Math.sin(b.angle) * 14, 8, 0, Math.PI * 2); ctx.fill();
+      ctx.save();
+      ctx.globalCompositeOperation = 'lighter';
+      ctx.fillStyle = 'rgba(254, 240, 138, 0.9)';
+      ctx.beginPath(); ctx.arc(b.x + Math.cos(b.angle) * 16, b.y - 12 + Math.sin(b.angle) * 14, 10, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
     }
     if (b.type !== 'wall') {
       ctx.fillStyle = teamColor; ctx.fillRect(x + 4, y + 4, 9, 9);
@@ -2009,37 +2428,57 @@
   function drawUnitIsoSprite(ctx, u, s, selected, isAir) {
     const def = UNITS[u.type];
     const teamColor = s.playerColors[u.faction] || '#ef4444';
-    const alt = isAir ? 34 + Math.sin(s.time * 3.5 + u.id) * 3.5 : 0;
+    const alt = isAir ? 36 + Math.sin(s.time * 3.5 + u.id) * 3.5 : 0;
 
-    // Ground shadow (far below for aircraft so height reads immediately!)
-    ctx.fillStyle = isAir ? 'rgba(0,0,0,0.28)' : 'rgba(0,0,0,0.40)';
+    // Ground/water contact shadow
+    ctx.fillStyle = isAir ? 'rgba(0,0,0,0.26)' : (def.layer === 'naval' ? 'rgba(4,16,28,0.44)' : 'rgba(0,0,0,0.42)');
     ctx.beginPath();
-    ctx.ellipse(u.x + (isAir ? 10 : 2), u.y + (isAir ? 14 : 6), def.radius * (isAir ? 1.1 : 1.15), def.radius * 0.62, 0, 0, Math.PI * 2);
+    ctx.ellipse(u.x + (isAir ? 12 : 2), u.y + (isAir ? 16 : 6), def.radius * (isAir ? 1.05 : 1.18), def.radius * 0.62, 0, 0, Math.PI * 2);
     ctx.fill();
 
     // Tactical team/selection ring
     ctx.strokeStyle = selected ? '#4ade80' : teamColor;
-    ctx.globalAlpha = selected ? 1.0 : 0.62;
+    ctx.globalAlpha = selected ? 1.0 : 0.56;
     ctx.lineWidth = selected ? 2.4 : 1.4;
     ctx.beginPath(); ctx.ellipse(u.x, u.y + 3 - alt * 0.15, def.radius + (selected ? 6 : 2), (def.radius + (selected ? 4 : 1)) * 0.65, 0, 0, Math.PI * 2); ctx.stroke();
     ctx.globalAlpha = 1;
 
-    const sp = getTeamSprite(def.sprite, u.faction, teamColor);
+    // True 8-direction sprite selection (N, NE, E, SE, S + mirrored NW, W, SW) for vehicles/ships/aircraft!
+    let spriteKey = def.sprite, flipX = !!u.facingLeft;
+    if (def.directional) {
+      const dirInfo = resolveDirectionalSprite(def.sprite, u.angle || 0);
+      spriteKey = dirInfo.key;
+      flipX = dirInfo.flip;
+    }
+
+    const sp = getTeamSprite(spriteKey, u.faction, teamColor);
     ctx.save();
     ctx.translate(u.x, u.y - alt);
     if (def.stealth && u.stealthReveal <= 0) ctx.globalAlpha = u.faction === PLAYER ? 0.55 : 0.32;
-    if (u.facingLeft) ctx.scale(-1, 1);
 
     if (sp) {
+      ctx.save();
+      if (flipX) ctx.scale(-1, 1);
       const sw = sp.naturalWidth || sp.width, sh = sp.naturalHeight || sp.height;
-      const dw = def.drawW || 56, dh = dw * (sh / sw);
-      ctx.drawImage(sp, -dw / 2, -dh * 0.58, dw, dh);
+      // Normalize by max(sw, sh) so N/S vertical ships & tanks stay identical physical size to E/W!
+      const sc = (def.drawW || 60) / Math.max(sw, sh);
+      const dw = sw * sc, dh = sh * sc;
+      ctx.drawImage(sp, -dw / 2, -dh * 0.54, dw, dh);
+      ctx.restore();
     } else {
       ctx.fillStyle = teamColor; ctx.fillRect(-12, -8, 24, 16);
     }
+
+    // Barrel-aligned realistic radial muzzle flash!
     if (u.muzzleFlash > 0) {
-      ctx.fillStyle = '#fef08a';
-      ctx.beginPath(); ctx.arc((def.drawW || 52) * 0.36, -4, 7, 0, Math.PI * 2); ctx.fill();
+      const ang = u.angle || 0;
+      const dist = (def.radius || 14) * 1.18;
+      const mx = Math.cos(ang) * dist, my = Math.sin(ang) * dist * 0.72 - 3;
+      ctx.globalCompositeOperation = 'lighter';
+      ctx.fillStyle = 'rgba(255, 236, 153, 0.92)';
+      ctx.beginPath(); ctx.arc(mx, my, 8.5, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath(); ctx.arc(mx, my, 4, 0, Math.PI * 2); ctx.fill();
     }
     ctx.restore();
 
@@ -2161,7 +2600,7 @@
           const tag = u.layer === 'air' ? '<span class="layer-tag">✈ Aire</span>' : (u.layer === 'naval' ? '<span class="layer-tag">⚓ Mar</span>' : (u.targets === 'both' ? '<span class="layer-tag">🎯 AA</span>' : ''));
           btn.innerHTML = `
             <div class="progress-bar" style="background:rgba(56,189,248,0.22);"></div>
-            <div class="card-thumb-wrap"><img src="${assetSrc(u.sprite, 'png')}" alt="${u.name}" />${tag}<span class="count-badge hidden">x1</span></div>
+            <div class="card-thumb-wrap"><img src="${assetSrc(u.directional ? u.sprite + '_se' : u.sprite, 'png')}" alt="${u.name}" />${tag}<span class="count-badge hidden">x1</span></div>
             <div class="card-top"><span class="truncate" style="font-weight:800;font-size:11px;color:#f1f5f9;">${u.name}</span></div>
             <div class="card-mid mono"><span class="cost-lbl">$${u.cost}</span><span style="color:#94a3b8;">HP ${u.hp}</span></div>
             <div class="status-lbl card-bot">${u.time}s</div>
