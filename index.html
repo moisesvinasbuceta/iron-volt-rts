@@ -524,9 +524,9 @@
       'ore', 'rock', 'wreck_burn', 'crater_real',
       'mountain_peak', 'cliff_ridge', 'crag_spires',
       'harvester_mine', 'harvester_dump',
-      'conscript_f0', 'conscript_f1', 'conscript_f2',
-      'ranger_f0', 'ranger_f1', 'ranger_f2',
-      'rocket_f0', 'rocket_f1', 'rocket_f2',
+      'conscript_f0', 'conscript_f1', 'conscript_f2', 'conscript_f3', 'conscript_aim',
+      'ranger_f0', 'ranger_f1', 'ranger_f2', 'ranger_f3', 'ranger_aim',
+      'rocket_f0', 'rocket_f1', 'rocket_f2', 'rocket_f3', 'rocket_aim',
       'fx_real_0', 'fx_real_1', 'fx_real_2', 'fx_real_3', 'fx_real_4', 'fx_real_5',
       'fx_water_0', 'fx_water_1', 'fx_flak_real'
     ];
@@ -573,20 +573,20 @@
   };
 
   const BUILDINGS = {
-    hq: { id: 'hq', name: 'Centro Mando', tab: 'base', sprite: 'hq', w: 3, h: 3, cost: 2200, time: 14, hp: 2200, power: 35, sight: 9.5, spriteScale: 1.18, yOff: -12, desc: 'Núcleo de tu civilización. Si cae, pierdes.' },
-    power: { id: 'power', name: 'Reactor Energía', tab: 'base', sprite: 'power', w: 2, h: 2, cost: 300, time: 4.2, hp: 600, power: 75, sight: 5, spriteScale: 1.24, yOff: -10, desc: 'Genera +75 energía. Mantiene Tesla/Prisma y producción al 100%.' },
-    refinery: { id: 'refinery', name: 'Refinería', tab: 'base', sprite: 'refinery', w: 3, h: 2, cost: 650, time: 7.5, hp: 980, power: -15, sight: 6, spriteScale: 1.12, yOff: -16, desc: 'Refina cristal radiactivo (+1 Recolector con volquete gratis).' },
-    barracks: { id: 'barracks', name: 'Cuartel', tab: 'base', sprite: 'barracks', w: 2, h: 2, cost: 400, time: 5.0, hp: 760, power: -10, sight: 6, spriteScale: 1.24, yOff: -8, desc: 'Entrena soldados individuales animados y antitanque/antiaéreos.' },
-    factory: { id: 'factory', name: 'Fábrica Guerra', tab: 'base', sprite: 'factory', w: 3, h: 2, cost: 800, time: 8.5, hp: 1200, power: -20, sight: 6, req: 'refinery', spriteScale: 1.16, yOff: -12, desc: 'Produce tanques pesados, artillería y recolectores.' },
-    airfield: { id: 'airfield', name: 'Aeródromo (4 plazas)', tab: 'base', sprite: 'airfield', w: 4, h: 3, cost: 850, time: 8.5, hp: 1080, power: -25, sight: 9.5, req: 'factory', maxSlots: 4, spriteScale: 1.26, yOff: -8, desc: '4 plazas visibles para aviones (despegan al atacar y regresan a recargar). Activa el reloj de Reconocimiento (1:00).' },
-    shipyard: { id: 'shipyard', name: 'Astillero Naval', tab: 'base', sprite: 'shipyard', w: 3, h: 2, cost: 750, time: 7.5, hp: 1100, power: -15, sight: 8, req: 'refinery', navalOnly: true, spriteScale: 1.16, yOff: -12, desc: '¡Se coloca en el MAR costero! Construye Lanchas, Destructores y Submarinos.' },
-    tech: { id: 'tech', name: 'Centro Tech', tab: 'base', sprite: 'tech', w: 2, h: 2, cost: 780, time: 9.0, hp: 820, power: -25, sight: 10.5, req: 'factory', spriteScale: 1.22, yOff: -14, desc: 'Desbloquea Tesla/Prisma, Artillería, Kirov/Furtivo y buques pesados.' },
-    wall: { id: 'wall', name: 'Muro Acero', tab: 'defense', sprite: 'wall', w: 1, h: 1, cost: 45, time: 1.0, hp: 480, power: 0, sight: 2, spriteScale: 1.22, yOff: -4, desc: 'Frena blindados enemigos y canaliza oleadas.' },
-    pillbox: { id: 'pillbox', name: 'Búnker MG', tab: 'defense', sprite: 'pillbox', w: 1, h: 1, cost: 240, time: 3.2, hp: 520, power: -5, sight: 7, range: 235, dmg: 16, fireRate: 0.27, proj: 'bullet', targets: 'ground', antiInf: 1.5, spriteScale: 1.35, yOff: -5, desc: 'Defensa terrestre rápida contra infantería y blindados ligeros.' },
-    flak_aa: { id: 'flak_aa', name: 'Cañón Flak AA', tab: 'defense', sprite: 'flak_aa', w: 1, h: 1, cost: 340, time: 4.0, hp: 580, power: -10, sight: 9.5, req: 'barracks', range: 350, dmg: 44, fireRate: 0.58, proj: 'flak', targets: 'air', splash: 55, spriteScale: 1.44, yOff: -10, desc: 'Artillería antiaérea explosiva del Pacto Rojo. Destroza cazas y Apaches.' },
-    sam_site: { id: 'sam_site', name: 'Batería SAM AA', tab: 'defense', sprite: 'sam_site', w: 1, h: 1, cost: 360, time: 4.0, hp: 540, power: -12, sight: 10, req: 'barracks', range: 390, dmg: 64, fireRate: 0.95, proj: 'sam', targets: 'air', spriteScale: 1.44, yOff: -10, desc: 'Misiles tierra-aire occidentales teledirigidos de largo alcance.' },
-    tesla: { id: 'tesla', name: 'Bobina Tesla', tab: 'defense', sprite: 'tesla', w: 1, h: 1, cost: 640, time: 7.0, hp: 680, power: -30, sight: 8.5, req: 'tech', needsPower: true, range: 280, dmg: 128, fireRate: 1.4, proj: 'tesla', targets: 'ground', antiArmor: 1.35, spriteScale: 1.55, yOff: -22, desc: 'Arco eléctrico masivo del Este. ¡Se apaga si hay Baja Tensión!' },
-    prism_tower: { id: 'prism_tower', name: 'Torre Prisma', tab: 'defense', sprite: 'prism_tower', w: 1, h: 1, cost: 680, time: 7.0, hp: 620, power: -30, sight: 9.0, req: 'tech', needsPower: true, range: 315, dmg: 118, fireRate: 1.45, proj: 'prism', targets: 'ground', antiArmor: 1.25, spriteScale: 1.55, yOff: -22, desc: 'Láser térmico occidental que refracta automáticamente a otro enemigo cercano.' }
+    hq: { id: 'hq', name: 'Centro Mando', tab: 'base', sprite: 'hq', w: 3, h: 3, cost: 2200, time: 14, hp: 2200, power: 35, sight: 9.5, spriteScale: 1.18, yOff: -4, groundBase: 'iso', desc: 'Núcleo de tu civilización. Si cae, pierdes.' },
+    power: { id: 'power', name: 'Reactor Energía', tab: 'base', sprite: 'power', w: 2, h: 2, cost: 300, time: 4.2, hp: 600, power: 75, sight: 5, spriteScale: 1.24, yOff: -4, groundBase: 'iso', desc: 'Genera +75 energía. Mantiene Tesla/Prisma y producción al 100%.' },
+    refinery: { id: 'refinery', name: 'Refinería', tab: 'base', sprite: 'refinery', w: 3, h: 2, cost: 650, time: 7.5, hp: 980, power: -15, sight: 6, spriteScale: 1.16, yOff: -6, groundBase: 'iso', desc: 'Refina cristal radiactivo (+1 Recolector con volquete gratis).' },
+    barracks: { id: 'barracks', name: 'Cuartel', tab: 'base', sprite: 'barracks', w: 2, h: 2, cost: 400, time: 5.0, hp: 760, power: -10, sight: 6, spriteScale: 1.24, yOff: -3, groundBase: 'iso', desc: 'Entrena soldados individuales animados y antitanque/antiaéreos.' },
+    factory: { id: 'factory', name: 'Fábrica Guerra', tab: 'base', sprite: 'factory', w: 3, h: 2, cost: 800, time: 8.5, hp: 1200, power: -20, sight: 6, req: 'refinery', spriteScale: 1.18, yOff: -5, groundBase: 'iso', desc: 'Produce tanques pesados, artillería y recolectores.' },
+    airfield: { id: 'airfield', name: 'Aeródromo (4 plazas)', tab: 'base', sprite: 'airfield', w: 4, h: 3, cost: 850, time: 8.5, hp: 1080, power: -25, sight: 9.5, req: 'factory', maxSlots: 4, spriteScale: 1.26, yOff: -1, groundBase: 'iso', desc: '4 plazas visibles para aviones (despegan al atacar y regresan a recargar). Activa el reloj de Reconocimiento (1:00).' },
+    shipyard: { id: 'shipyard', name: 'Astillero Naval', tab: 'base', sprite: 'shipyard', w: 3, h: 2, cost: 750, time: 7.5, hp: 1100, power: -15, sight: 8, req: 'refinery', navalOnly: true, spriteScale: 1.18, yOff: -4, groundBase: 'naval', desc: '¡Se coloca en el MAR costero! Construye Lanchas, Destructores y Submarinos.' },
+    tech: { id: 'tech', name: 'Centro Tech', tab: 'base', sprite: 'tech', w: 2, h: 2, cost: 780, time: 9.0, hp: 820, power: -25, sight: 10.5, req: 'factory', spriteScale: 1.24, yOff: -6, groundBase: 'iso', desc: 'Desbloquea Tesla/Prisma, Artillería, Kirov/Furtivo y buques pesados.' },
+    wall: { id: 'wall', name: 'Muro Acero', tab: 'defense', sprite: 'wall', w: 1, h: 1, cost: 45, time: 1.0, hp: 480, power: 0, sight: 2, spriteScale: 1.24, yOff: -2, groundBase: 'iso', desc: 'Frena blindados enemigos y canaliza oleadas.' },
+    pillbox: { id: 'pillbox', name: 'Búnker MG', tab: 'defense', sprite: 'pillbox', w: 1, h: 1, cost: 240, time: 3.2, hp: 520, power: -5, sight: 7, range: 235, dmg: 16, fireRate: 0.27, proj: 'bullet', targets: 'ground', antiInf: 1.5, spriteScale: 1.38, yOff: -2, groundBase: 'round', desc: 'Defensa terrestre rápida contra infantería y blindados ligeros.' },
+    flak_aa: { id: 'flak_aa', name: 'Cañón Flak AA', tab: 'defense', sprite: 'flak_aa', w: 1, h: 1, cost: 340, time: 4.0, hp: 580, power: -10, sight: 9.5, req: 'barracks', range: 350, dmg: 44, fireRate: 0.58, proj: 'flak', targets: 'air', splash: 55, spriteScale: 1.44, yOff: -4, groundBase: 'round', desc: 'Artillería antiaérea explosiva del Pacto Rojo. Destroza cazas y Apaches.' },
+    sam_site: { id: 'sam_site', name: 'Batería SAM AA', tab: 'defense', sprite: 'sam_site', w: 1, h: 1, cost: 360, time: 4.0, hp: 540, power: -12, sight: 10, req: 'barracks', range: 390, dmg: 64, fireRate: 0.95, proj: 'sam', targets: 'air', spriteScale: 1.44, yOff: -5, groundBase: 'round', desc: 'Misiles tierra-aire occidentales teledirigidos de largo alcance.' },
+    tesla: { id: 'tesla', name: 'Bobina Tesla', tab: 'defense', sprite: 'tesla', w: 1, h: 1, cost: 640, time: 7.0, hp: 680, power: -30, sight: 8.5, req: 'tech', needsPower: true, range: 280, dmg: 128, fireRate: 1.4, proj: 'tesla', targets: 'ground', antiArmor: 1.35, spriteScale: 1.52, yOff: -12, groundBase: 'iso', desc: 'Arco eléctrico masivo del Este. ¡Se apaga si hay Baja Tensión!' },
+    prism_tower: { id: 'prism_tower', name: 'Torre Prisma', tab: 'defense', sprite: 'prism_tower', w: 1, h: 1, cost: 680, time: 7.0, hp: 620, power: -30, sight: 9.0, req: 'tech', needsPower: true, range: 315, dmg: 118, fireRate: 1.45, proj: 'prism', targets: 'ground', antiArmor: 1.25, spriteScale: 1.52, yOff: -12, groundBase: 'iso', desc: 'Láser térmico occidental que refracta automáticamente a otro enemigo cercano.' }
   };
 
   const UNITS = {
@@ -602,7 +602,7 @@
     // AIRCRAFT (occupy 1 of 4 visible Airfield pads; takeoff on attack, return to rearm!)
     mig_jet: { id: 'mig_jet', name: 'Caza MiG-29', sprite: 'mig_jet', directional: true, producer: 'airfield', layer: 'air', targets: 'both', cost: 580, time: 6.2, hp: 265, speed: 185, range: 240, dmg: 64, fireRate: 0.72, maxAmmo: 4, radius: 17, sight: 11, armor: 'air', proj: 'air_missile', splash: 38, drawW: 64, desc: 'Despega desde tu Aeródromo (4 misiles). Regresa a aterrizar para recargar.' },
     kirov_blimp: { id: 'kirov_blimp', name: 'Dirigible Kirov', sprite: 'kirov_blimp', directional: true, producer: 'airfield', req: 'tech', layer: 'air', targets: 'ground', cost: 920, time: 9.8, hp: 1200, speed: 58, range: 115, dmg: 185, fireRate: 1.8, maxAmmo: 6, radius: 24, sight: 9.5, armor: 'air', proj: 'bomb', splash: 82, drawW: 84, desc: '¡Kirov reportando! Bombardero acorazado de 6 bombas pesadas.' },
-    apache_heli: { id: 'apache_heli', name: 'Helicóptero Apache', sprite: 'apache_heli', directional: true, producer: 'airfield', layer: 'air', targets: 'both', cost: 540, time: 5.8, hp: 310, speed: 145, range: 230, dmg: 38, fireRate: 0.52, maxAmmo: 8, radius: 17, sight: 10.5, armor: 'air', proj: 'rocket', splash: 26, drawW: 62, desc: 'Despega desde tu Aeródromo (8 cohetes Hellfire). Regresa a recargar.' },
+    apache_heli: { id: 'apache_heli', name: 'Helicóptero Apache', sprite: 'apache_heli', directional: true, isHelicopter: true, producer: 'airfield', layer: 'air', targets: 'both', cost: 540, time: 5.8, hp: 310, speed: 145, range: 230, dmg: 38, fireRate: 0.52, maxAmmo: 8, radius: 17, sight: 10.5, armor: 'air', proj: 'rocket', splash: 26, drawW: 56, desc: 'Despega desde tu Aeródromo con hélices giratorias (8 cohetes Hellfire). Regresa a recargar.' },
     stealth_jet: { id: 'stealth_jet', name: 'Caza Furtivo', sprite: 'stealth_jet', directional: true, producer: 'airfield', req: 'tech', layer: 'air', targets: 'both', cost: 740, time: 7.4, hp: 290, speed: 205, range: 265, dmg: 110, fireRate: 0.85, maxAmmo: 3, radius: 18, sight: 12, armor: 'air', proj: 'air_missile', splash: 52, drawW: 66, desc: 'Ataque quirúrgico furtivo de 3 misiles pesados desde el Aeródromo.' },
     // NAVAL WARSHIPS (8-way directional)
     gunboat: { id: 'gunboat', name: 'Lancha Misilera', sprite: 'gunboat', directional: true, producer: 'shipyard', layer: 'naval', targets: 'both', cost: 380, time: 4.8, hp: 360, speed: 92, range: 250, dmg: 34, fireRate: 0.9, radius: 19, sight: 9.5, armor: 'heavy', proj: 'rocket', splash: 24, drawW: 74, desc: 'Buque rápido costero. Ataca barcos, costas y aeronaves.' },
@@ -1485,11 +1485,13 @@
       hp: maxHp, maxHp, fireCD: Math.random() * 0.25, muzzleFlash: 0,
       path: [], targetId: null, targetType: null, attackMoveDest: null,
       cargo: 0, harvestState: def.isHarvester ? 'seekOre' : null, dumpTimer: 0,
-      walkPhase: Math.random() * 4, isMoving: false,
+      walkPhase: Math.random() * 4, isMoving: false, aimTimer: 0,
       // Aircraft realistic airfield cycle (parked -> takingOff -> flying -> returning -> landing)
       airfieldId: null, padIdx: -1,
       airState: def.layer === 'air' ? (opts.airborne ? 'flying' : 'parked') : null,
       alt: def.layer === 'air' ? (opts.airborne ? 38 : 0) : 0,
+      rotorAngle: Math.random() * Math.PI * 2,
+      rotorSpeed: def.isHelicopter ? (opts.airborne ? 34 : 0) : 0,
       ammo: def.maxAmmo || 0, maxAmmo: def.maxAmmo || 0, reloadTimer: 0,
       aiRole: faction !== PLAYER ? 'guard' : null, repathCD: 0, stealthReveal: 0
     };
@@ -1504,6 +1506,7 @@
       } else {
         u.airState = 'flying';
         u.alt = 38;
+        if (def.isHelicopter) u.rotorSpeed = 34;
       }
     }
     s.units.push(u);
@@ -1721,6 +1724,15 @@
       u.airState = 'takingOff';
     }
 
+    // Physical helicopter rotor spin-up / cruise / spin-down
+    if (def.isHelicopter) {
+      const targetSpd = u.airState === 'parked' ? 0 : (u.airState === 'landing' ? 24 : 34);
+      const accel = u.airState === 'parked' ? 14 : 30;
+      if (u.rotorSpeed < targetSpd) u.rotorSpeed = Math.min(targetSpd, u.rotorSpeed + accel * sdt);
+      else if (u.rotorSpeed > targetSpd) u.rotorSpeed = Math.max(targetSpd, u.rotorSpeed - accel * sdt);
+      u.rotorAngle = (u.rotorAngle + u.rotorSpeed * sdt) % (Math.PI * 2);
+    }
+
     if (u.airState === 'parked') {
       u.isMoving = false;
       u.alt = 0;
@@ -1746,9 +1758,12 @@
     }
 
     if (u.airState === 'takingOff') {
-      u.alt = Math.min(38, u.alt + 48 * sdt);
+      // Helicopters spool up main rotor before lifting off tarmac!
+      if (!def.isHelicopter || u.rotorSpeed >= 18) {
+        u.alt = Math.min(38, u.alt + 48 * sdt);
+      }
       if (Math.random() < 0.35) {
-        s.particles.push({ x: u.x, y: u.y + 6, vx: (Math.random()-0.5)*18, vy: (Math.random()-0.5)*14, life: 0.42, maxLife: 0.42, size: 8, smoke: true, color: 'rgba(180,190,200,0.42)' });
+        s.particles.push({ x: u.x, y: u.y + 6, vx: (Math.random()-0.5)*22, vy: (Math.random()-0.5)*16, life: 0.42, maxLife: 0.42, size: 8, smoke: true, color: 'rgba(180,190,200,0.40)' });
       }
       if (u.alt >= 38) u.airState = 'flying';
       return;
@@ -1989,6 +2004,7 @@
       const def = UNITS[u.type];
       u.fireCD = Math.max(0, u.fireCD - sdt); u.repathCD = Math.max(0, u.repathCD - sdt);
       u.muzzleFlash = Math.max(0, u.muzzleFlash - sdt); u.stealthReveal = Math.max(0, u.stealthReveal - sdt);
+      u.aimTimer = Math.max(0, (u.aimTimer || 0) - sdt);
       u.isMoving = false;
       if (u.faction === PLAYER && s.perks.autoRepair > 0 && u.hp < u.maxHp) u.hp = Math.min(u.maxHp, u.hp + s.perks.autoRepair * sdt);
       if (def.isHarvester) { updateHarvester(s, u, def, sdt); continue; }
@@ -2017,11 +2033,12 @@
         const pad = u.targetType === 'building' ? (BUILDINGS[target.type].w * TILE * 0.45) : UNITS[target.type].radius;
         if (Math.hypot(target.x - u.x, target.y - u.y) - pad <= effRange) {
           inRange = true;
+          u.aimTimer = 1.1;
           const aimAng = Math.atan2(target.y - u.y, target.x - u.x);
           u.angle = turnAngle(u.angle, aimAng, (def.layer === 'naval' ? 4.5 : 8.5) * sdt);
-          if (Math.abs(target.x - u.x) > 4) u.facingLeft = target.x < u.x;
+          if (Math.abs(target.x - u.x) > 5) u.facingLeft = target.x < u.x;
           if (u.fireCD <= 0) {
-            u.muzzleFlash = 0.12; u.stealthReveal = 4.0;
+            u.muzzleFlash = 0.12; u.stealthReveal = 4.0; u.aimTimer = 1.35;
             fireWeapon(s, u, target, u.targetType, def);
             u.fireCD = def.fireRate / ((u.faction === PLAYER && def.layer === 'naval') ? (1 + s.perks.navalAaBonus) : 1);
           }
@@ -2046,10 +2063,19 @@
           const spd = def.speed * roadB;
           const moveAng = Math.atan2(dy, dx);
           u.angle = turnAngle(u.angle, moveAng, (def.layer === 'naval' ? 4.2 : 9.5) * sdt);
-          if (Math.abs(dx) > 2) u.facingLeft = dx < 0;
+          if (Math.abs(dx) > 4.5) u.facingLeft = dx < 0;
+          const prevX = u.x, prevY = u.y;
           moveUnitSafe(s, u, (dx / dist) * spd * sdt, (dy / dist) * spd * sdt, def.layer);
-          u.isMoving = true;
-          if (def.walkAnim) u.walkPhase += spd * sdt * 0.14;
+          const moved = Math.hypot(u.x - prevX, u.y - prevY);
+          if (moved > 0.15) {
+            u.isMoving = true;
+            if (def.walkAnim) {
+              u.walkPhase = (u.walkPhase + moved * 0.145) % 4;
+              if (curTile !== T_FORD && Math.random() < 0.06) {
+                s.particles.push({ x: u.x, y: u.y + 2, vx: (Math.random()-0.5)*6, vy: -3, life: 0.3, maxLife: 0.3, size: 3.5, smoke: true, color: 'rgba(115,98,78,0.28)' });
+              }
+            }
+          }
           // Realistic naval V-wake bow foam, river ford splashes, or tank dust!
           if (def.layer === 'naval' && Math.random() < 0.55) {
             const bx = dx / dist, by = dy / dist;
@@ -3002,29 +3028,125 @@
     renderMinimap(s, vw, vh);
   }
 
+  const APACHE_ROTOR_HUBS = {
+    n:  [0.50, 0.34],
+    ne: [0.61, 0.27],
+    e:  [0.57, 0.27],
+    se: [0.58, 0.44],
+    s:  [0.50, 0.56]
+  };
+
+  function drawIsoDiamond(ctx, cx, cy, rx, ry) {
+    ctx.beginPath();
+    ctx.moveTo(cx, cy - ry);
+    ctx.lineTo(cx + rx, cy);
+    ctx.lineTo(cx, cy + ry);
+    ctx.lineTo(cx - rx, cy);
+    ctx.closePath();
+  }
+
   function drawBuildingSprite(ctx, b, s, isGhost) {
     const def = BUILDINGS[b.type], x = b.col * TILE, y = b.row * TILE, w = b.w * TILE, h = b.h * TILE;
     const teamColor = s.playerColors[b.faction] || '#ef4444';
+    const sp = getTeamSprite(def.sprite, b.faction, teamColor);
+    const sw = sp ? (sp.naturalWidth || sp.width) : w;
+    const sh = sp ? (sp.naturalHeight || sp.height) : h;
+    const scale = (Math.max(w, h) * (def.spriteScale || 1.18)) / Math.max(1, Math.max(sw, sh));
+    const dw = sp ? sw * scale : w - 8;
+    const dh = sp ? sh * scale : h - 8;
+    const drawX = b.x - dw / 2;
+    const drawY = b.y - dh / 2 + (def.yOff || -4);
+    const baseType = def.groundBase || 'iso';
 
     if (!isGhost) {
-      ctx.fillStyle = 'rgba(0,0,0,0.40)';
-      ctx.beginPath(); ctx.ellipse(b.x + 4, b.y + h * 0.24, w * 0.52, h * 0.34, 0, 0, Math.PI * 2); ctx.fill();
-      ctx.strokeStyle = s.selectedBuildingId === b.id ? '#38bdf8' : teamColor;
-      ctx.globalAlpha = s.selectedBuildingId === b.id ? 0.95 : 0.42;
-      ctx.lineWidth = s.selectedBuildingId === b.id ? 2.5 : 1.5;
-      ctx.strokeRect(x + 2, y + 2, w - 4, h - 4);
-      ctx.globalAlpha = 1;
+      if (baseType === 'naval') {
+        // Naval dock: dark underwater footprint + gentle animated water ripples lapping the pilings
+        const pulse = Math.sin(s.time * 2.5 + b.id) * 2.2;
+        ctx.fillStyle = 'rgba(4, 15, 28, 0.44)';
+        ctx.beginPath();
+        ctx.ellipse(b.x + 3, drawY + dh * 0.64, dw * 0.52, dh * 0.31, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(215, 240, 255, 0.34)';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.ellipse(b.x, drawY + dh * 0.63, dw * 0.49 + pulse, dh * 0.28 + pulse * 0.55, 0, 0, Math.PI * 2);
+        ctx.stroke();
+      } else {
+        // 1. Compacted dirt / gravel foundation apron seamlessly blending building into grass/mud
+        const footY = baseType === 'round' ? (drawY + dh * 0.66) : (drawY + dh * (b.type === 'tesla' || b.type === 'prism_tower' ? 0.78 : 0.62));
+        const rx = dw * (b.type === 'tesla' || b.type === 'prism_tower' ? 0.42 : 0.49);
+        const ry = dh * (b.type === 'tesla' || b.type === 'prism_tower' ? 0.19 : 0.30);
+        const apronR = Math.max(rx, ry) * 1.32;
+        const grad = ctx.createRadialGradient(b.x, footY, apronR * 0.22, b.x, footY, apronR);
+        grad.addColorStop(0, 'rgba(48, 41, 31, 0.62)');
+        grad.addColorStop(0.58, 'rgba(56, 48, 36, 0.32)');
+        grad.addColorStop(1, 'rgba(56, 48, 36, 0)');
+        ctx.save();
+        ctx.translate(b.x, footY);
+        ctx.scale(1, (ry / Math.max(1, rx)) * 1.18);
+        ctx.fillStyle = grad;
+        ctx.beginPath(); ctx.arc(0, 0, apronR, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+
+        // 2. Grounded directional cast shadow (SE sun) + tight contact ambient occlusion directly hugging the base!
+        const shShiftX = Math.max(5, dw * 0.085);
+        const shShiftY = Math.max(4, dh * 0.065);
+        if (baseType === 'round') {
+          ctx.fillStyle = 'rgba(5, 8, 12, 0.38)';
+          ctx.beginPath(); ctx.ellipse(b.x + shShiftX, footY + shShiftY, rx * 0.96, ry * 0.94, 0, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = 'rgba(4, 6, 9, 0.58)';
+          ctx.beginPath(); ctx.ellipse(b.x + 1, footY + 3, rx * 0.94, ry * 0.88, 0, 0, Math.PI * 2); ctx.fill();
+        } else {
+          ctx.fillStyle = 'rgba(5, 8, 12, 0.36)';
+          drawIsoDiamond(ctx, b.x + shShiftX, footY + shShiftY, rx * 0.98, ry * 0.98);
+          ctx.fill();
+          ctx.fillStyle = 'rgba(4, 6, 9, 0.56)';
+          drawIsoDiamond(ctx, b.x + 1, footY + 3, rx * 1.01, ry * 1.02);
+          ctx.fill();
+        }
+      }
     }
 
-    const sp = getTeamSprite(def.sprite, b.faction, teamColor);
     if (sp) {
-      const sw = sp.naturalWidth || sp.width, sh = sp.naturalHeight || sp.height;
-      const scale = (Math.max(w, h) * (def.spriteScale || 1.15)) / Math.max(sw, sh);
-      const dw = sw * scale, dh = sh * scale;
-      ctx.drawImage(sp, b.x - dw / 2, b.y - dh / 2 + (def.yOff || -8), dw, dh);
-    } else { ctx.fillStyle = teamColor; ctx.fillRect(x + 4, y + 4, w - 8, h - 8); }
+      ctx.drawImage(sp, drawX, drawY, dw, dh);
+    } else {
+      ctx.fillStyle = teamColor; ctx.fillRect(x + 4, y + 4, w - 8, h - 8);
+    }
 
     if (isGhost) return;
+
+    // 3. Subtle front-lip ground contact crease on land buildings (visually locks concrete plinth into soil!)
+    if (baseType !== 'naval' && b.type !== 'wall') {
+      const footY = baseType === 'round' ? (drawY + dh * 0.66) : (drawY + dh * (b.type === 'tesla' || b.type === 'prism_tower' ? 0.78 : 0.62));
+      const rx = dw * (b.type === 'tesla' || b.type === 'prism_tower' ? 0.40 : 0.47);
+      const ry = dh * (b.type === 'tesla' || b.type === 'prism_tower' ? 0.18 : 0.29);
+      ctx.save();
+      ctx.strokeStyle = 'rgba(18, 15, 11, 0.48)';
+      ctx.lineWidth = 2.4;
+      ctx.lineCap = 'round';
+      if (baseType === 'round') {
+        ctx.beginPath(); ctx.ellipse(b.x, footY + 2, rx * 0.90, ry * 0.82, 0, 0.15, Math.PI - 0.15); ctx.stroke();
+      } else {
+        ctx.beginPath();
+        ctx.moveTo(b.x - rx * 0.92, footY + 1);
+        ctx.lineTo(b.x, footY + ry * 0.96 + 1);
+        ctx.lineTo(b.x + rx * 0.92, footY + 1);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    // Clean corner brackets ONLY when selected (removes floating square outline!)
+    if (s.selectedBuildingId === b.id) {
+      const pad = 4, bl = Math.min(16, w * 0.24);
+      ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.4;
+      ctx.beginPath();
+      ctx.moveTo(x + pad, y + pad + bl); ctx.lineTo(x + pad, y + pad); ctx.lineTo(x + pad + bl, y + pad);
+      ctx.moveTo(x + w - pad - bl, y + pad); ctx.lineTo(x + w - pad, y + pad); ctx.lineTo(x + w - pad, y + pad + bl);
+      ctx.moveTo(x + pad, y + h - pad - bl); ctx.lineTo(x + pad, y + h - pad); ctx.lineTo(x + pad + bl, y + h - pad);
+      ctx.moveTo(x + w - pad - bl, y + h - pad); ctx.lineTo(x + w - pad, y + h - pad); ctx.lineTo(x + w - pad, y + h - pad - bl);
+      ctx.stroke();
+    }
 
     // Live 4-slot parking indicator badge on every Airfield!
     if (b.type === 'airfield' && b.slots) {
@@ -3044,25 +3166,27 @@
       const powered = !s.lowPower[b.faction];
       if (powered) {
         ctx.fillStyle = 'rgba(56,189,248,0.34)';
-        ctx.beginPath(); ctx.arc(b.x, b.y - 36, 9 + Math.sin(s.time * 13) * 3, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(b.x, b.y - 30, 9 + Math.sin(s.time * 13) * 3, 0, Math.PI * 2); ctx.fill();
       } else {
         ctx.fillStyle = '#fb7185'; ctx.font = 'bold 11px monospace'; ctx.textAlign = 'center';
-        ctx.fillText('⚡OFF', b.x, b.y - 30);
+        ctx.fillText('⚡OFF', b.x, b.y - 26);
       }
     }
     if (b.muzzleFlash > 0) {
       ctx.save();
       ctx.globalCompositeOperation = 'lighter';
       ctx.fillStyle = 'rgba(254, 240, 138, 0.9)';
-      ctx.beginPath(); ctx.arc(b.x + Math.cos(b.angle) * 16, b.y - 12 + Math.sin(b.angle) * 14, 10, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(b.x + Math.cos(b.angle) * 16, b.y - 10 + Math.sin(b.angle) * 14, 10, 0, Math.PI * 2); ctx.fill();
       ctx.restore();
     }
     if (b.type !== 'wall') {
-      ctx.fillStyle = teamColor; ctx.fillRect(x + 4, y + 4, 9, 9);
-      ctx.strokeStyle = '#090c10'; ctx.lineWidth = 1.5; ctx.strokeRect(x + 4, y + 4, 9, 9);
+      // Compact faction beacon tucked neatly near top-left of roof
+      ctx.fillStyle = teamColor;
+      ctx.beginPath(); ctx.arc(b.x - dw * 0.28, drawY + 12, 4.5, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#090c10'; ctx.lineWidth = 1.4; ctx.stroke();
     }
     if (b.repairing) { ctx.fillStyle = '#38bdf8'; ctx.font = 'bold 15px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('🔧', b.x, y - 6); }
-    if (b.hp < b.maxHp || s.selectedBuildingId === b.id) drawHealthBar(ctx, x + 4, y - 12, w - 8, 5, b.hp / b.maxHp);
+    if (b.hp < b.maxHp || s.selectedBuildingId === b.id) drawHealthBar(ctx, x + 4, y - 10, w - 8, 5, b.hp / b.maxHp);
   }
 
   function drawUnitIsoSprite(ctx, u, s, selected, isAir) {
@@ -3071,27 +3195,54 @@
     const alt = isAir ? (u.alt > 2 ? u.alt + Math.sin(s.time * 3.5 + u.id) * 2.5 : u.alt) : 0;
     const isParked = isAir && u.airState === 'parked';
 
-    // Ground/water contact shadow (close when parked/ground, far below when flying!)
-    ctx.fillStyle = (isAir && alt > 8) ? 'rgba(0,0,0,0.24)' : (def.layer === 'naval' ? 'rgba(4,16,28,0.44)' : 'rgba(0,0,0,0.42)');
-    ctx.beginPath();
-    const shOff = isAir ? (alt / 38) * 12 : 2;
-    ctx.ellipse(u.x + shOff, u.y + (isAir ? (alt / 38) * 14 + 4 : 6), def.radius * (isParked ? 0.85 : 1.08), def.radius * 0.56, 0, 0, Math.PI * 2);
-    ctx.fill();
+    // Ground/water contact shadow (tight under boots/treads when grounded; offset far below when flying!)
+    if (def.walkAnim) {
+      ctx.fillStyle = 'rgba(0,0,0,0.45)';
+      ctx.beginPath();
+      ctx.ellipse(u.x + 1, u.y + 1.5, 8.5, 4.2, 0, 0, Math.PI * 2);
+      ctx.fill();
+    } else {
+      ctx.fillStyle = (isAir && alt > 8) ? 'rgba(0,0,0,0.24)' : (def.layer === 'naval' ? 'rgba(4,16,28,0.44)' : 'rgba(0,0,0,0.44)');
+      ctx.beginPath();
+      const shOff = isAir ? (alt / 38) * 14 : 2;
+      const shY = u.y + (isAir ? (alt / 38) * 16 + 4 : 4);
+      ctx.ellipse(u.x + shOff, shY, def.radius * (isParked ? 0.85 : 1.06), def.radius * 0.54, 0, 0, Math.PI * 2);
+      ctx.fill();
+      // Subtle projected rotor disc shadow on the ground beneath Apache helicopters!
+      if (def.isHelicopter && (u.rotorSpeed || 0) > 4) {
+        ctx.fillStyle = 'rgba(0,0,0,0.11)';
+        ctx.beginPath();
+        ctx.ellipse(u.x + shOff, shY - 2, def.radius * 1.65, def.radius * 0.88, 0, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
 
-    // Tactical team/selection ring
+    // Tactical team/selection ring (subtle under grounded units, crisp bright green when selected)
     ctx.strokeStyle = selected ? '#4ade80' : teamColor;
-    ctx.globalAlpha = selected ? 1.0 : (isParked ? 0.35 : 0.56);
-    ctx.lineWidth = selected ? 2.4 : 1.4;
-    ctx.beginPath(); ctx.ellipse(u.x, u.y + 3 - alt * 0.15, def.radius + (selected ? 6 : 1), (def.radius + (selected ? 4 : 1)) * 0.62, 0, 0, Math.PI * 2); ctx.stroke();
+    ctx.globalAlpha = selected ? 1.0 : (isParked ? 0.32 : (def.walkAnim ? 0.45 : 0.52));
+    ctx.lineWidth = selected ? 2.2 : 1.3;
+    ctx.beginPath();
+    const ringR = def.walkAnim ? (selected ? 12 : 8.5) : (def.radius + (selected ? 6 : 1));
+    ctx.ellipse(u.x, u.y + (def.walkAnim ? 1 : 3) - alt * 0.15, ringR, ringR * 0.56, 0, 0, Math.PI * 2);
+    ctx.stroke();
     ctx.globalAlpha = 1;
 
-    // Resolve sprite: Animated Infantry walk cycle / Animated Harvester scoop & tipping bed / 8-direction Vehicles & Aircraft!
-    let spriteKey = def.sprite, flipX = !!u.facingLeft, stepBob = 0;
+    // Resolve sprite: Natural 4-frame Infantry March + Dedicated Aim Stance / Animated Harvester / 8-dir Vehicles & Aircraft
+    let spriteKey = def.sprite, flipX = !!u.facingLeft, stepBob = 0, strideLean = 0, dirKey = 'se';
     if (def.walkAnim) {
-      const cycle = [0, 1, 2, 1];
-      const fIdx = u.isMoving ? cycle[Math.floor(u.walkPhase) % 4] : 1;
-      spriteKey = `${def.sprite}_f${fIdx}`;
-      if (u.isMoving) stepBob = (fIdx === 1 ? -1.8 : 0.4);
+      if (u.isMoving) {
+        const fIdx = Math.floor(u.walkPhase) % 4;
+        spriteKey = `${def.sprite}_f${fIdx}`;
+        // Natural sinusoidal walk bounce (rises smoothly during passing frames f1/f3, settles on stride contact f0/f2)
+        stepBob = -Math.abs(Math.sin(u.walkPhase * Math.PI * 0.5)) * 1.9;
+        strideLean = flipX ? -0.045 : 0.045;
+      } else if ((u.aimTimer || 0) > 0) {
+        spriteKey = `${def.sprite}_aim`;
+        stepBob = u.muzzleFlash > 0 ? 0.6 : 0;
+      } else {
+        spriteKey = `${def.sprite}_f1`;
+        stepBob = Math.sin(s.time * 2.3 + u.id) * 0.35; // Subtle idle breathing
+      }
     } else if (def.isHarvester && u.harvestState === 'dumping') {
       spriteKey = 'harvester_dump';
       flipX = !!u.facingLeft;
@@ -3103,6 +3254,7 @@
       const dirInfo = resolveDirectionalSprite(def.sprite, u.angle || 0);
       spriteKey = dirInfo.key;
       flipX = dirInfo.flip;
+      dirKey = spriteKey.slice(spriteKey.lastIndexOf('_') + 1);
     }
 
     const sp = getTeamSprite(spriteKey, u.faction, teamColor);
@@ -3110,33 +3262,91 @@
     ctx.translate(u.x, u.y - alt + stepBob);
     if (def.stealth && u.stealthReveal <= 0) ctx.globalAlpha = u.faction === PLAYER ? 0.55 : 0.32;
 
+    let dw = 0, dh = 0, topY = 0;
+    const baseDraw = isParked ? (def.drawW || 62) * 0.80 : (def.drawW || 60);
     if (sp) {
       ctx.save();
+      if (strideLean !== 0) ctx.rotate(strideLean);
       if (flipX) ctx.scale(-1, 1);
       const sw = sp.naturalWidth || sp.width, sh = sp.naturalHeight || sp.height;
-      const baseDraw = isParked ? (def.drawW || 62) * 0.80 : (def.drawW || 60);
       const sc = baseDraw / Math.max(sw, sh);
-      const dw = sw * sc, dh = sh * sc;
-      ctx.drawImage(sp, -dw / 2, -dh * (def.walkAnim ? 0.72 : 0.54), dw, dh);
+      dw = sw * sc; dh = sh * sc;
+      topY = -dh * (def.walkAnim ? 0.88 : 0.54);
+      ctx.drawImage(sp, -dw / 2, topY, dw, dh);
       ctx.restore();
     } else {
       ctx.fillStyle = teamColor; ctx.fillRect(-12, -8, 24, 16);
+    }
+
+    // LIVE SPINNING HELICOPTER ROTOR (4 blades + motion-blur disc + yellow blade tips + Longbow mast cap!)
+    if (def.isHelicopter && dw > 0) {
+      const hub = APACHE_ROTOR_HUBS[dirKey] || [0.5, 0.42];
+      const hubX = (flipX ? (0.5 - hub[0]) : (hub[0] - 0.5)) * dw;
+      const hubY = topY + hub[1] * dh;
+      const rotorR = baseDraw * 0.62;
+      const spd = u.rotorSpeed || 0;
+      const blurK = Math.min(1, spd / 24);
+      const ang = u.rotorAngle || 0;
+
+      ctx.save();
+      ctx.translate(hubX, hubY);
+      ctx.scale(1, 0.54); // 3/4 isometric perspective foreshortening
+
+      // Translucent high-RPM rotor wash disc
+      if (blurK > 0.15) {
+        const rg = ctx.createRadialGradient(0, 0, rotorR * 0.12, 0, 0, rotorR);
+        rg.addColorStop(0, `rgba(25, 30, 34, ${(0.22 * blurK).toFixed(3)})`);
+        rg.addColorStop(0.72, `rgba(18, 22, 26, ${(0.16 * blurK).toFixed(3)})`);
+        rg.addColorStop(0.92, `rgba(215, 225, 232, ${(0.20 * blurK).toFixed(3)})`);
+        rg.addColorStop(1, 'rgba(250, 204, 21, 0)');
+        ctx.fillStyle = rg;
+        ctx.beginPath(); ctx.arc(0, 0, rotorR, 0, Math.PI * 2); ctx.fill();
+      }
+
+      // 4 spinning rotor blades (with motion-blur sweep wedges at high RPM + crisp dark blades + yellow tips!)
+      for (let k = 0; k < 4; k++) {
+        const ba = ang + k * (Math.PI / 2);
+        if (blurK > 0.2) {
+          ctx.fillStyle = `rgba(14, 18, 22, ${(0.26 * blurK).toFixed(3)})`;
+          ctx.beginPath();
+          ctx.moveTo(0, 0);
+          ctx.arc(0, 0, rotorR, ba - 0.42 * blurK, ba);
+          ctx.closePath();
+          ctx.fill();
+        }
+        const bx = Math.cos(ba) * rotorR, by = Math.sin(ba) * rotorR;
+        const tx = Math.cos(ba) * (rotorR * 0.84), ty = Math.sin(ba) * (rotorR * 0.84);
+        ctx.strokeStyle = blurK > 0.65 ? 'rgba(22, 26, 30, 0.78)' : 'rgba(28, 34, 38, 0.96)';
+        ctx.lineWidth = blurK > 0.65 ? 2.6 : 3.2;
+        ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(bx, by); ctx.stroke();
+        // High-visibility yellow safety tip on each blade
+        ctx.strokeStyle = `rgba(250, 204, 21, ${(0.92 - blurK * 0.35).toFixed(2)})`;
+        ctx.lineWidth = 2.4;
+        ctx.beginPath(); ctx.moveTo(tx, ty); ctx.lineTo(bx, by); ctx.stroke();
+      }
+
+      // Central Longbow radar hub cap sitting neatly over the blade roots
+      ctx.fillStyle = '#334139';
+      ctx.beginPath(); ctx.arc(0, 0, 4.4, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#111613'; ctx.lineWidth = 1.2; ctx.stroke();
+      ctx.restore();
     }
 
     // Barrel-aligned realistic radial muzzle flash!
     if (u.muzzleFlash > 0) {
       const ang = u.angle || 0;
       const dist = (def.radius || 14) * 1.18;
-      const mx = Math.cos(ang) * dist, my = Math.sin(ang) * dist * 0.72 - 3;
+      const mx = Math.cos(ang) * dist, my = Math.sin(ang) * dist * 0.72 - (def.walkAnim ? 16 : 3);
       ctx.globalCompositeOperation = 'lighter';
       ctx.fillStyle = 'rgba(255, 236, 153, 0.92)';
-      ctx.beginPath(); ctx.arc(mx, my, 8.5, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(mx, my, def.walkAnim ? 6.0 : 8.5, 0, Math.PI * 2); ctx.fill();
       ctx.fillStyle = '#ffffff';
-      ctx.beginPath(); ctx.arc(mx, my, 4, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(mx, my, def.walkAnim ? 2.8 : 4, 0, Math.PI * 2); ctx.fill();
     }
     ctx.restore();
 
-    if (selected || u.hp < u.maxHp) drawHealthBar(ctx, u.x - 16, u.y - alt - def.radius - 14, 32, 4, u.hp / u.maxHp);
+    if (selected || u.hp < u.maxHp) drawHealthBar(ctx, u.x - 16, u.y - alt - (def.walkAnim ? 36 : def.radius + 14), 32, 4, u.hp / u.maxHp);
     // Aircraft ammo indicator pips (shows how many missiles/bombs remain before returning to base!)
     if (isAir && u.maxAmmo > 0 && (selected || u.ammo < u.maxAmmo || isParked)) {
       const pipW = Math.min(5, Math.floor(28 / u.maxAmmo));
@@ -3270,7 +3480,7 @@
           btn.dataset.kind = 'unit'; btn.dataset.id = u.id;
           btn.className = 'metal-btn build-card';
           const tag = u.layer === 'air' ? '<span class="layer-tag">✈ Aire</span>' : (u.layer === 'naval' ? '<span class="layer-tag">⚓ Mar</span>' : (u.targets === 'both' ? '<span class="layer-tag">🎯 AA</span>' : ''));
-          const thumbSprite = u.walkAnim ? `${u.sprite}_f1` : (u.directional ? `${u.sprite}_se` : u.sprite);
+          const thumbSprite = u.walkAnim ? `${u.sprite}_aim` : (u.directional ? `${u.sprite}_se` : u.sprite);
           btn.innerHTML = `
             <div class="progress-bar" style="background:rgba(56,189,248,0.22);"></div>
             <div class="card-thumb-wrap"><img src="${assetSrc(thumbSprite, 'png')}" alt="${u.name}" />${tag}<span class="count-badge hidden">x1</span></div>

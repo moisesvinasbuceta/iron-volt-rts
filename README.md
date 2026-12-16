@@ -1,11 +1,15 @@
-# IRON VOLT: Guerra Fría — Operaciones Tácticas (v0.7)
+# IRON VOLT: Guerra Fría — Operaciones Tácticas (v0.8)
 
-Juego de estrategia en tiempo real (**RTS clásico + Defensa de Torres + Mejoras Roguelike**) en HTML5, inspirado en *Command & Conquer: Red Alert* con **figuras militares 3D fotorrealistas en 8 direcciones**, costas orgánicas suaves, geografía táctica en tamaños **S / M / L**, aeródromos realistas de 4 plazas y reconocimiento aéreo asimétrico por **tierra, aire y mar** para **2 a 4 jugadores**.
+Juego de estrategia en tiempo real (**RTS clásico + Defensa de Torres + Mejoras Roguelike**) en HTML5, inspirado en *Command & Conquer: Red Alert* con **figuras militares 3D fotorrealistas en 8 direcciones**, edificios anclados al terreno con sombra de contacto isométrica, infantería con ciclo natural de 4 fotogramas de marcha, helicópteros con hélices giratorias reales, costas orgánicas suaves y mapas **S / M / L**.
 
 👉 **Jugar Demo En Vivo:** https://moisesvinasbuceta.github.io/iron-volt-rts/
 
+## Novedades de la v0.8 — *Acabado Realista*
+- **Edificios anclados al terreno (adiós efecto flotante):** lecho de tierra compactada/grava que funde el cemento con el terreno, sombra proyectada isométrica y sombra de contacto pegada al zócalo en rombo (y olas animadas alrededor del Astillero Naval), eliminando los recuadros planos flotantes.
+- **Infantería con marcha natural en 4 fotogramas + postura de combate:** ciclo fluido de zancada real de 4 fotogramas sincronizado con el desplazamiento (con el arma baja estable e inclinación natural), cambiando a la postura dedicada de apuntado solo al combatir.
+- **Helicóptero Apache con hélices giratorias físicas:** rotor principal animado de 4 palas con puntas amarillas y disco borroso de alta velocidad sobre el mástil Longbow; las palas cogen revoluciones antes de despegar, giran a tope en vuelo y se frenan al aterrizar en el Aeródromo.
+
 ## Novedades de la v0.7 — *Operaciones Tácticas*
-- **Infantería individual con piernas animadas:** soldados individuales fotorrealistas (Fusilero Rojo, Ranger OTAN y Soldado Antitanque RPG/Javelin) con **animación de zancada de 3 fotogramas** al marchar y postura de disparo en combate.
 - **Camión Cosechador con piezas móviles:** pala frontal recogiendo mineral con chispas doradas al minar y **caja basculante hidráulica levantada a 45°** vertiendo el mineral al descargar en la Refinería.
 - **Aeródromos realistas de 4 plazas:** máximo **4 aeronaves por Aeródromo**, aparcadas visiblemente sobre 4 pistas numeradas (`✈X/4`). Los aviones/helicópteros permanecen en tierra y **solo despegan cuando les das un objetivo o defienden la base**, consumen munición limitada y **vuelven a aterrizar para recargar y repararse**.
 - **Costas orgánicas y sin bordes cuadrados:** máscara de agua por píxeles suaves con textura real del océano Atlántico sobre playas curvas de arena/guijarros y espuma animada siguiendo el contorno natural de la costa.
