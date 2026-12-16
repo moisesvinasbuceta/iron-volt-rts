@@ -136,15 +136,79 @@
     .pick-card.sel-west { border-color: #38bdf8; box-shadow: 0 0 16px rgba(56,189,248,0.32); }
     .pick-card.sel-map { border-color: #f59e0b; box-shadow: 0 0 14px rgba(245,158,11,0.28); }
 
-    .cmd-mini { width: 42px; height: 42px; border-radius: 4px; object-fit: cover; border: 1px solid #64748b; flex-shrink: 0; }
+    .cmd-mini { width: 58px; height: 58px; border-radius: 5px; object-fit: cover; border: 2px solid #64748b; flex-shrink: 0; }
 
-    .tech-card {
-      background: linear-gradient(180deg, #212938 0%, #141a24 100%);
-      border: 2px solid #475569; border-radius: 7px; padding: 14px; cursor: pointer;
-      display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
-      transition: transform 0.12s, border-color 0.12s, box-shadow 0.12s;
+    /* 3-SCREEN WIZARD & 30-MAP SELECTOR */
+    .modal-card { max-width: 880px; }
+    .wizard-steps {
+      display: flex; align-items: center; gap: 6px; padding: 9px 18px;
+      background: #0e131a; border-bottom: 1px solid #2b3545;
     }
-    .tech-card:hover { transform: translateY(-3px); border-color: #f59e0b; box-shadow: 0 8px 24px rgba(245,158,11,0.3); }
+    .step-pill {
+      flex: 1; text-align: center; padding: 6px 8px; border-radius: 4px;
+      font-size: 11px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase;
+      color: #64748b; background: #141a24; border: 1px solid #263040; cursor: pointer;
+      transition: all 0.14s;
+    }
+    .step-pill.active { color: #fde68a; background: linear-gradient(180deg, #3b2a14 0%, #23180b 100%); border-color: #f59e0b; box-shadow: 0 0 12px rgba(245,158,11,0.22); }
+    .step-pill.done { color: #6ee7b7; border-color: #10b981; background: #0f241f; }
+    .wizard-footer {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding-top: 8px; border-top: 1px solid #273142; margin-top: 2px;
+    }
+    .skirmish-group {
+      background: #0f141c; border: 1px solid #2b3545; border-radius: 6px; padding: 11px 13px;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .skirmish-label { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: #94a3b8; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .btn-row .metal-btn { flex: 1; min-width: 72px; padding: 8px 10px; font-size: 12px; }
+
+    .map-filters { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+    .filter-chip {
+      background: #141a24; border: 1px solid #323f52; color: #cbd5e1; border-radius: 4px;
+      padding: 4px 8px; font-size: 11px; font-weight: 700; cursor: pointer;
+    }
+    .filter-chip:hover { border-color: #94a3b8; color: #fff; }
+    .filter-chip.active { background: #3b2a14; border-color: #f59e0b; color: #fde68a; }
+    .map-search {
+      margin-left: auto; background: #0b0f15; border: 1px solid #334155; color: #f1f5f9;
+      border-radius: 4px; padding: 4px 9px; font-size: 11.5px; width: 155px; outline: none;
+    }
+    .map-search:focus { border-color: #f59e0b; }
+
+    .map-browser-layout {
+      display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 12px;
+      min-height: 300px;
+    }
+    @media (max-width: 720px) { .map-browser-layout { grid-template-columns: 1fr; } }
+    .map-list {
+      max-height: 315px; overflow-y: auto; display: flex; flex-direction: column; gap: 5px;
+      padding-right: 4px;
+    }
+    .map-list::-webkit-scrollbar { width: 6px; }
+    .map-list::-webkit-scrollbar-track { background: #0e1218; }
+    .map-list::-webkit-scrollbar-thumb { background: #3b4656; border-radius: 3px; }
+    .map-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 7px 9px; background: #131923; border: 1px solid #2b3648; border-radius: 5px;
+      cursor: pointer; text-align: left; color: #e2e8f0; transition: all 0.12s;
+    }
+    .map-item:hover { border-color: #64748b; background: #1a2230; }
+    .map-item.active { border-color: #f59e0b; background: linear-gradient(90deg, rgba(245,158,11,0.18) 0%, #161d28 100%); box-shadow: inset 3px 0 0 #f59e0b; }
+    .map-tag {
+      font-size: 10px; font-weight: 800; padding: 1px 5px; border-radius: 3px;
+      background: #0d121a; border: 1px solid #334155; color: #94a3b8; white-space: nowrap;
+    }
+    .map-preview-panel {
+      background: #0e131b; border: 1px solid #2e3a4d; border-radius: 6px; padding: 10px;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .map-preview-frame {
+      width: 100%; aspect-ratio: 84 / 54; background: #070a0f; border: 1px solid #3c4a5e;
+      border-radius: 4px; overflow: hidden;
+    }
+    #mapPreviewCanvas { width: 100%; height: 100%; display: block; image-rendering: pixelated; }
 
     /* SIDEBAR */
     .side-box { padding: 8px 10px; border-bottom: 1px solid #323c4b; position: relative; z-index: 10; }
@@ -227,7 +291,7 @@
       <div class="top-bar-row">
         <div class="bar-pill">
           <span id="factionDot" class="dot" style="background:#ef4444"></span>
-          <span style="font-weight:900;color:#fbbf24;letter-spacing:0.06em;">IRON VOLT <span style="font-size:10px;color:#94a3b8">v0.7</span></span>
+          <span style="font-weight:900;color:#fbbf24;letter-spacing:0.06em;">IRON VOLT <span style="font-size:10px;color:#94a3b8">v0.9</span></span>
           <span style="color:#475569">|</span>
           <span id="waveTimerLabel" class="mono" style="color:#fda4af;font-weight:700;">Oleada 1 en 0:42</span>
           <span style="color:#475569">|</span>
@@ -245,8 +309,6 @@
           <button id="btnMenu" class="metal-btn" title="Menú">☰ Menú</button>
         </div>
       </div>
-
-      <div id="activePerksBar"></div>
     </div>
 
     <!-- RED ALERT COMMANDER RADIO TRANSMISSION -->
@@ -275,99 +337,169 @@
       <div style="font-size:12px;color:#cbd5e1;margin-top:4px;">Planifica defensas y da órdenes • Pulsa ESPACIO para continuar</div>
     </div>
 
-    <!-- ROGUELIKE DOCTRINE MODAL -->
-    <div id="upgradeModal" class="modal-backdrop hidden">
-      <div class="modal-card" style="max-width:720px;">
-        <div class="modal-header" style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
-          <div>
-            <div style="font-size:11px;font-weight:900;letter-spacing:0.1em;color:#fbbf24;text-transform:uppercase;">📦 Suministro Experimental • Oleada Superada</div>
-            <h2 id="upgradeModalTitle" style="margin:2px 0 0;font-size:18px;font-weight:900;color:#fff;">ELIGE 1 MEJORA DE DOCTRINA</h2>
-          </div>
-          <span class="mono" style="font-size:11px;color:#7dd3fc;background:rgba(12,74,110,0.6);border:1px solid rgba(56,189,248,0.4);padding:4px 8px;border-radius:4px;">Juego en pausa</span>
-        </div>
-        <div id="upgradeCardsGrid" class="grid-3" style="padding:16px;"></div>
-      </div>
-    </div>
-
-    <!-- START / MENU / END MODAL -->
+    <!-- 3-SCREEN WIZARD START / MENU / END MODAL -->
     <div id="modalOverlay" class="modal-backdrop">
       <div class="modal-card">
-        <div class="cover-hero">
+        <div id="coverHeroWrap" class="cover-hero">
           <img id="coverHeroImg" src="assets/cover.jpg" alt="IRON VOLT Key Art" />
           <div class="cover-hero-overlay">
-            <div style="font-size:11px;font-weight:900;letter-spacing:0.14em;color:#fbbf24;text-transform:uppercase;text-shadow:0 2px 6px #000;">Edición Operaciones Tácticas v0.7 • Mapas S / M / L</div>
+            <div style="font-size:11px;font-weight:900;letter-spacing:0.14em;color:#fbbf24;text-transform:uppercase;text-shadow:0 2px 6px #000;">RTS Clásico Guerra Fría v0.9 • 30 Teatros de Operaciones</div>
             <h1 id="modalTitle" style="margin:2px 0 0;font-size:26px;font-weight:900;color:#fff;letter-spacing:0.05em;text-shadow:0 3px 12px rgba(0,0,0,0.9);">IRON VOLT: GUERRA FRÍA</h1>
-            <p id="modalSubtitle" style="margin:2px 0 0;font-size:12px;color:#e2e8f0;text-shadow:0 1px 6px #000;">Aeródromos de 4 Plazas • Infantería y Recolector Animados • Costas Orgánicas, Ríos, Riscos y Mesetas</p>
+            <p id="modalSubtitle" style="margin:2px 0 0;font-size:12px;color:#e2e8f0;text-shadow:0 1px 6px #000;">Estrategia clásica pura por Tierra, Aire y Mar • Sin cartas aleatorias • 30 Mapas Únicos</p>
           </div>
+        </div>
+
+        <!-- STEP INDICATOR BAR -->
+        <div id="wizardStepsBar" class="wizard-steps">
+          <button id="stepTab1" class="step-pill active">1. Civilización</button>
+          <button id="stepTab2" class="step-pill">2. Escaramuza</button>
+          <button id="stepTab3" class="step-pill">3. Teatro de Guerra (30 Mapas)</button>
         </div>
 
         <div id="modalBody" class="modal-body">
-          <!-- 1. CIVILIZATIONS -->
-          <div>
-            <div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.08em;color:#94a3b8;margin-bottom:6px;">1. Elige tu Civilización:</div>
-            <div class="grid-2">
-              <div id="pickRed" class="pick-card sel-red" style="display:flex;gap:10px;align-items:flex-start;">
+          <!-- SCREEN 1: FACTION SELECTION -->
+          <div id="step1Pane" style="display:flex;flex-direction:column;gap:12px;">
+            <div style="font-size:12px;color:#cbd5e1;">Elige el bloque militar al que comandarás. Cada bando posee blindados, torres defensivas, aviación, armada y reconocimiento propios:</div>
+            <div class="grid-2" style="gap:12px;">
+              <div id="pickRed" class="pick-card sel-red" style="display:flex;gap:12px;align-items:flex-start;padding:13px;">
                 <img id="thumbCmdRed" class="cmd-mini" src="assets/cmd_red.jpg" alt="General Rojo" />
                 <div>
-                  <div style="font-weight:900;color:#f87171;font-size:13px;">🔴 PACTO ROJO (ESTE)</div>
-                  <p style="margin:3px 0 0;font-size:11px;color:#cbd5e1;line-height:1.35;"><b>Apocalipsis</b>, <b>Tesla</b>, Flak AA, Katyusha, <b>MiG-29</b>, <b>Kirov</b>, <b>Submarino</b> • Aeródromo: <b>Escáner Circular cada 1:00</b>.</p>
+                  <div style="font-weight:900;color:#f87171;font-size:15px;">🔴 PACTO ROJO (ESTE)</div>
+                  <div style="font-size:11px;color:#fca5a5;font-weight:700;margin-top:2px;">Fuerza bruta blindada y potencia de choque</div>
+                  <ul style="margin:7px 0 0;padding-left:15px;font-size:11.5px;color:#cbd5e1;line-height:1.45;">
+                    <li><b>Blindados:</b> Tanque Apocalipsis, Artillería Katyusha</li>
+                    <li><b>Defensas:</b> Bobina Tesla, Cañón Flak AA</li>
+                    <li><b>Aire y Mar:</b> Caza MiG-29, Dirigible Kirov, Submarino Tifón</li>
+                    <li><b>Aeródromo (1:00):</b> <span style="color:#fbbf24;">Escáner Espía Circular</span></li>
+                  </ul>
                 </div>
               </div>
-              <div id="pickWest" class="pick-card" style="display:flex;gap:10px;align-items:flex-start;">
+              <div id="pickWest" class="pick-card" style="display:flex;gap:12px;align-items:flex-start;padding:13px;">
                 <img id="thumbCmdWest" class="cmd-mini" src="assets/cmd_west.jpg" alt="Comandante Occidente" />
                 <div>
-                  <div style="font-weight:900;color:#7dd3fc;font-size:13px;">🔵 ALIANZA OCCIDENTAL</div>
-                  <p style="margin:3px 0 0;font-size:11px;color:#cbd5e1;line-height:1.35;"><b>Abrams</b>, <b>Prisma</b>, Misiles SAM, <b>Apache</b>, <b>Furtivo</b>, <b>Destructor Aegis</b> • Aeródromo: <b>Satélite Mapa Total en 1:00</b>.</p>
+                  <div style="font-weight:900;color:#7dd3fc;font-size:15px;">🔵 ALIANZA OCCIDENTAL</div>
+                  <div style="font-size:11px;color:#bae6fd;font-weight:700;margin-top:2px;">Precisión tecnológica, movilidad y supremacía satelital</div>
+                  <ul style="margin:7px 0 0;padding-left:15px;font-size:11.5px;color:#cbd5e1;line-height:1.45;">
+                    <li><b>Blindados:</b> Tanque Abrams, Tanque Prisma láser</li>
+                    <li><b>Defensas:</b> Torre Prisma, Batería Misiles SAM</li>
+                    <li><b>Aire y Mar:</b> Helicóptero Apache, Caza Furtivo, Destructor Aegis</li>
+                    <li><b>Aeródromo (1:00):</b> <span style="color:#38bdf8;">Satélite GPS (Mapa Total)</span></li>
+                  </ul>
                 </div>
               </div>
             </div>
+            <div class="wizard-footer">
+              <div style="font-size:11px;color:#94a3b8;">Paso 1 de 3 • Puedes cambiar de bando en cualquier momento antes de desplegar.</div>
+              <button id="btnToStep2" class="primary-btn">SIGUIENTE: ESCARAMUZA ▶</button>
+            </div>
           </div>
 
-          <!-- 2. MAPS (3 MAPS WITH SMOOTH COASTS, RIVERS, CLIFFS & MOUNTAINS) -->
-          <div>
-            <div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.08em;color:#94a3b8;margin-bottom:6px;">2. Elige el Teatro de Operaciones:</div>
+          <!-- SCREEN 2: SKIRMISH SETTINGS -->
+          <div id="step2Pane" class="hidden" style="display:flex;flex-direction:column;gap:11px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;background:#101620;border:1px solid #2b3648;padding:8px 12px;border-radius:5px;">
+              <div style="font-size:12px;color:#cbd5e1;">Bando seleccionado: <b id="step2FactionSummary" style="color:#f87171;">🔴 Pacto Rojo (Este)</b></div>
+              <button id="btnChangeFactionQuick" class="metal-btn" style="padding:4px 8px;font-size:11px;">Cambiar facción</button>
+            </div>
+
+            <div class="grid-2" style="gap:10px;">
+              <div class="skirmish-group">
+                <div class="skirmish-label">⚔ Número de Bandos</div>
+                <div class="btn-row">
+                  <button id="pl2" class="metal-btn active">2 Bandos (1v1)</button>
+                  <button id="pl3" class="metal-btn">3 Bandos (1v2)</button>
+                  <button id="pl4" class="metal-btn">4 Guerra Total</button>
+                </div>
+                <div style="font-size:11px;color:#94a3b8;">Cada rival despliega su propia base fortificada con aviación y oleadas.</div>
+              </div>
+
+              <div class="skirmish-group">
+                <div class="skirmish-label">🗺 Tamaño del Sector</div>
+                <div class="btn-row">
+                  <button id="sizeS" class="metal-btn">S (60×38)</button>
+                  <button id="sizeM" class="metal-btn active">M (84×54)</button>
+                  <button id="sizeL" class="metal-btn">L (112×72)</button>
+                </div>
+                <div style="font-size:11px;color:#94a3b8;">S = escaramuza rápida • M = frente táctico • L = campaña a gran escala.</div>
+              </div>
+
+              <div class="skirmish-group">
+                <div class="skirmish-label">🧠 Dificultad de la IA</div>
+                <div class="btn-row">
+                  <button id="diffNormal" class="metal-btn active">Normal</button>
+                  <button id="diffHard" class="metal-btn">Veterano</button>
+                </div>
+                <div style="font-size:11px;color:#94a3b8;">Veterano acelera los asaltos combinados enemigos y refuerza sus oleadas.</div>
+              </div>
+
+              <div class="skirmish-group">
+                <div class="skirmish-label">💰 Fondos Iniciales</div>
+                <div class="btn-row">
+                  <button id="credStd" class="metal-btn active">$2.000 Clásico</button>
+                  <button id="credFast" class="metal-btn">$4.000 Rápido</button>
+                  <button id="credRich" class="metal-btn">$8.000 Total</button>
+                </div>
+                <div style="font-size:11px;color:#94a3b8;">Controla la velocidad de expansión inicial de tu base y tu ejército.</div>
+              </div>
+            </div>
+
+            <div class="wizard-footer">
+              <button id="btnBackToStep1" class="metal-btn" style="padding:9px 14px;">◀ ATRÁS: FACCIÓN</button>
+              <button id="btnToStep3" class="primary-btn">SIGUIENTE: ELEGIR MAPA (30) ▶</button>
+            </div>
+          </div>
+
+          <!-- SCREEN 3: 30-MAP SELECTOR WITH LIVE TOPOGRAPHY PREVIEW -->
+          <div id="step3Pane" class="hidden" style="display:flex;flex-direction:column;gap:9px;">
+            <div class="map-filters">
+              <button class="filter-chip active" data-cat="all">Todos (30)</button>
+              <button class="filter-chip" data-cat="naval">⚓ Costeros</button>
+              <button class="filter-chip" data-cat="mountain">⛰ Montañas</button>
+              <button class="filter-chip" data-cat="river">🌊 Ríos</button>
+              <button class="filter-chip" data-cat="desert">🏜 Desierto</button>
+              <button class="filter-chip" data-cat="arctic">❄ Ártico</button>
+              <button class="filter-chip" data-cat="plains">🏭 Llanura</button>
+              <button id="btnRandomMap" class="filter-chip" title="Elegir un mapa al azar" style="color:#fcd34d;border-color:#92400e;">🎲 Azar</button>
+              <input id="mapSearchInput" class="map-search" type="text" placeholder="Buscar mapa..." />
+            </div>
+
+            <div class="map-browser-layout">
+              <div id="mapListContainer" class="map-list"></div>
+
+              <div class="map-preview-panel">
+                <div class="map-preview-frame">
+                  <canvas id="mapPreviewCanvas" width="280" height="180"></canvas>
+                </div>
+                <div>
+                  <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
+                    <div id="previewMapName" style="font-size:15px;font-weight:900;color:#fcd34d;">Bahía de Hierro</div>
+                    <span id="previewBiomeBadge" class="map-tag" style="color:#7dd3fc;">Templado</span>
+                  </div>
+                  <p id="previewMapDesc" style="margin:4px 0 6px;font-size:11.5px;color:#cbd5e1;line-height:1.38;">Informe táctico del sector.</p>
+                  <div id="previewMapTags" style="display:flex;flex-wrap:wrap;gap:5px;"></div>
+                </div>
+                <div id="previewSetupSummary" class="mono" style="margin-top:auto;font-size:10.5px;color:#94a3b8;border-top:1px solid #263142;padding-top:6px;">
+                  Pacto Rojo • 2 Bandos • Tamaño M • $2000
+                </div>
+              </div>
+            </div>
+
+            <div class="wizard-footer">
+              <button id="btnBackToStep2" class="metal-btn" style="padding:9px 14px;">◀ ATRÁS: ESCARAMUZA</button>
+              <button id="btnStartGame" class="primary-btn">⚔ DESPLEGAR BASE ▶</button>
+            </div>
+          </div>
+
+          <!-- END GAME SCREEN -->
+          <div id="endGamePane" class="hidden" style="display:flex;flex-direction:column;gap:12px;">
             <div class="grid-3">
-              <div id="pickMapBay" class="pick-card sel-map">
-                <div style="font-weight:900;color:#38bdf8;font-size:12.5px;">🌊 Bahía de Hierro</div>
-                <p style="margin:3px 0 0;font-size:11px;color:#cbd5e1;line-height:1.3;">Mar central con costas naturales, <b>Astilleros y Barcos</b>, isla mineral, ríos tributarios, vados y mesetas elevadas.</p>
-              </div>
-              <div id="pickMapCanyon" class="pick-card">
-                <div style="font-weight:900;color:#fcd34d;font-size:12.5px;">🏔 Valle de los Riscos</div>
-                <p style="margin:3px 0 0;font-size:11px;color:#cbd5e1;line-height:1.3;">Río sinuoso con puentes y <b>vados de cruce</b>, <b>desniveles con rampas</b> (+alcance en altura) y cordilleras.</p>
-              </div>
-              <div id="pickMapHighway" class="pick-card">
-                <div style="font-weight:900;color:#fb923c;font-size:12.5px;">🛤 Río y Cordillera</div>
-                <p style="margin:3px 0 0;font-size:11px;color:#cbd5e1;line-height:1.3;">Gran río central con 3 vados y puente de acero, pasos entre montañas, riscos y mesetas estratégicas.</p>
-              </div>
+              <div class="stat-box"><div style="color:#94a3b8;font-size:11px;">Duración</div><div id="endStatTime" class="mono" style="font-size:20px;font-weight:900;color:#fbbf24;">0:00</div></div>
+              <div class="stat-box"><div style="color:#94a3b8;font-size:11px;">Enemigos abatidos</div><div id="endStatKills" class="mono" style="font-size:20px;font-weight:900;color:#34d399;">0</div></div>
+              <div class="stat-box"><div style="color:#94a3b8;font-size:11px;">Estructuras construidas</div><div id="endStatBuilt" class="mono" style="font-size:20px;font-weight:900;color:#38bdf8;">0</div></div>
             </div>
-          </div>
-
-          <!-- 3. MAP SIZE (S/M/L), PLAYERS & DIFFICULTY -->
-          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;background:#0f141c;border:1px solid #2b3545;padding:9px 12px;border-radius:5px;">
-            <div style="display:flex;align-items:center;gap:5px;">
-              <span style="color:#94a3b8;font-weight:800;font-size:11.5px;">Mapa:</span>
-              <button id="sizeS" class="metal-btn" title="60x38 — Escaramuza rápida">S</button>
-              <button id="sizeM" class="metal-btn active" title="84x54 — Frente táctico">M</button>
-              <button id="sizeL" class="metal-btn" title="112x72 — Guerra a gran escala">L</button>
+            <div class="wizard-footer">
+              <button id="btnBackMenu" class="metal-btn" style="padding:10px 16px;">☰ Cambiar Mapa / Escaramuza</button>
+              <button id="btnRestartGame" class="primary-btn">JUGAR DE NUEVO ↻</button>
             </div>
-            <div style="display:flex;align-items:center;gap:5px;">
-              <span style="color:#94a3b8;font-weight:800;font-size:11.5px;">Bandos:</span>
-              <button id="pl2" class="metal-btn active">2 (1v1)</button>
-              <button id="pl3" class="metal-btn">3</button>
-              <button id="pl4" class="metal-btn">4 Total</button>
-            </div>
-            <div style="display:flex;align-items:center;gap:5px;">
-              <span style="color:#94a3b8;font-weight:800;font-size:11.5px;">IA:</span>
-              <button id="diffNormal" class="metal-btn active">Normal</button>
-              <button id="diffHard" class="metal-btn">Veterano</button>
-            </div>
-          </div>
-
-          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
-            <div style="font-size:11px;color:#94a3b8;max-width:460px;line-height:1.35;">
-              <b>Claves Tácticas:</b> Cada <b>Aeródromo</b> aloja hasta <b>4 aviones</b> (despegan al atacar y regresan a recargar) y activa el <b>Reloj de Reconocimiento (1:00)</b>. Las colinas dan <b>+15 % de alcance</b>.
-            </div>
-            <button id="btnStartGame" class="primary-btn">DESPLEGAR BASE ▶</button>
           </div>
         </div>
       </div>
@@ -611,61 +743,84 @@
   };
 
   // =========================================================================
-  // 10 ROGUELIKE DOCTRINE CARDS
+  // 5 VISUAL BIOMES & 30 UNIQUE TACTICAL MAPS CATALOG
   // =========================================================================
-  const TECH_CARDS = [
-    { id: 'chain_energy', icon: '⚡', title: 'Sobrecarga Tesla / Prisma', tag: 'ENERGÍA',
-      desc: 'Bobinas Tesla, Torres Prisma y Tanques Prisma rebotan a +2 enemigos cercanos.',
-      apply(s) { s.perks.energyChain += 2; } },
-    { id: 'air_supremacy', icon: '✈️', title: 'Superioridad Aérea', tag: 'AVIACIÓN',
-      desc: 'Todos tus aviones y helicópteros ganan +30% vida, +25% daño y llega un escuadrón gratis.',
-      apply(s) {
-        s.perks.airBonus += 0.25;
-        const hq = s.buildings.find(b => b.faction === PLAYER && b.type === 'hq');
-        if (hq) {
-          const aType = s.playerFactionId === 'red_pact' ? 'mig_jet' : 'apache_heli';
-          spawnUnit(s, PLAYER, aType, hq.x + 60, hq.y - 40);
-          spawnUnit(s, PLAYER, aType, hq.x + 90, hq.y - 20);
-        }
-      } },
-    { id: 'naval_dominance', icon: '⚓', title: 'Flota de Acero', tag: 'NAVAL',
-      desc: 'Barcos y defensas antiaéreas ganan +30% alcance y +25% cadencia de fuego.',
-      apply(s) { s.perks.navalAaBonus += 0.25; } },
-    { id: 'reinforced_base', icon: '🛡', title: 'Búnkeres Reforzados', tag: 'DEFENSA',
-      desc: 'Todos tus edificios y torres ganan +35% vida máxima y se reparan 35% al instante.',
-      apply(s) {
-        s.perks.buildingHpBonus += 0.35;
-        for (const b of s.buildings) if (b.faction === PLAYER) { b.maxHp = Math.round(b.maxHp * 1.35); b.hp = Math.min(b.maxHp, b.hp + Math.round(b.maxHp * 0.35)); }
-      } },
-    { id: 'overclock_grid', icon: '⚙️', title: 'Reactor Sobrecargado', tag: 'ECONOMÍA',
-      desc: 'Los Reactores producen +50% energía y construyes un +25% más rápido.',
-      apply(s) { s.perks.powerMult += 0.5; s.perks.buildSpeedMult += 0.25; recalcPower(s); } },
-    { id: 'turbo_harvest', icon: '💰', title: 'Refinado Turbo', tag: 'RECURSOS',
-      desc: 'Recolectores minan y circulan +40% más rápido. Recibes +$550 inmediatos.',
-      apply(s) { s.perks.harvestMult += 0.4; s.credits[PLAYER] += 550; SFX.play('cash'); } },
-    { id: 'double_salvo', icon: '💥', title: 'Salva Doble Blindada', tag: 'TANQUES',
-      desc: 'Tus Tanques Apocalipsis y Abrams disparan una doble descarga devastadora.',
-      apply(s) { s.perks.tankDouble = true; } },
-    { id: 'cluster_shells', icon: '💣', title: 'Artillería de Racimo', tag: 'ASEDIO',
-      desc: 'Artillería Katyusha, Destructores y Kirovs generan sub-explosiones en cadena.',
-      apply(s) { s.perks.clusterBombs = true; } },
-    { id: 'field_nanobots', icon: '🔧', title: 'Reparación de Campo', tag: 'SOPORTE',
-      desc: 'Todas tus unidades terrestres, aéreas y navales se autoreparan (+9 HP/seg).',
-      apply(s) { s.perks.autoRepair += 9; } },
-    { id: 'heavy_drop', icon: '🪖', title: 'División de Choque', tag: 'REFUERZOS',
-      desc: 'Llegan inmediatamente 2 Tanques Pesados y 2 Escuadrones Antiaéreos a tu base.',
-      apply(s) {
-        const hq = s.buildings.find(b => b.faction === PLAYER && b.type === 'hq');
-        if (hq) {
-          const tId = s.playerFactionId === 'red_pact' ? 'apocalypse' : 'abrams';
-          const iId = s.playerFactionId === 'red_pact' ? 'rpg_trooper' : 'javelin_trooper';
-          spawnUnit(s, PLAYER, tId, hq.x + 85, hq.y - 35);
-          spawnUnit(s, PLAYER, tId, hq.x + 115, hq.y - 10);
-          spawnUnit(s, PLAYER, iId, hq.x + 75, hq.y + 20);
-          spawnUnit(s, PLAYER, iId, hq.x + 100, hq.y + 30);
-        }
-      } }
+  const BIOMES = {
+    temperate: {
+      name: 'Templado', icon: '🌲',
+      groundTint: 'rgba(16, 20, 14, 0.14)', highTint: 'rgba(130, 152, 98, 0.26)',
+      cliffFill: 'rgba(34, 30, 26, 0.85)', waterTint: 'rgba(12, 45, 62, 0.16)',
+      miniLand: '#4d4736', miniHigh: '#6b754c', miniWater: '#0f4c6e', miniFord: '#3b82a6', miniCliff: '#2d2924', miniRoad: '#6b655c'
+    },
+    arctic: {
+      name: 'Ártico', icon: '❄',
+      groundTint: 'rgba(210, 228, 245, 0.62)', highTint: 'rgba(235, 246, 255, 0.42)',
+      cliffFill: 'rgba(64, 78, 96, 0.88)', waterTint: 'rgba(18, 66, 98, 0.28)',
+      miniLand: '#cbd5e1', miniHigh: '#e2ecf5', miniWater: '#164e63', miniFord: '#7dd3fc', miniCliff: '#475569', miniRoad: '#94a3b8'
+    },
+    desert: {
+      name: 'Desierto', icon: '🏜',
+      groundTint: 'rgba(202, 152, 82, 0.56)', highTint: 'rgba(226, 178, 108, 0.34)',
+      cliffFill: 'rgba(116, 68, 38, 0.86)', waterTint: 'rgba(14, 116, 134, 0.22)',
+      miniLand: '#b58d52', miniHigh: '#cfa464', miniWater: '#0e7490', miniFord: '#5ea7b8', miniCliff: '#7c4a2b', miniRoad: '#8c7654'
+    },
+    volcanic: {
+      name: 'Volcánico', icon: '🌋',
+      groundTint: 'rgba(26, 22, 24, 0.62)', highTint: 'rgba(92, 62, 48, 0.30)',
+      cliffFill: 'rgba(22, 18, 20, 0.92)', waterTint: 'rgba(16, 30, 42, 0.36)',
+      miniLand: '#383234', miniHigh: '#59423a', miniWater: '#172536', miniFord: '#475569', miniCliff: '#1c181a', miniRoad: '#57534e'
+    },
+    autumn: {
+      name: 'Otoñal', icon: '🍂',
+      groundTint: 'rgba(148, 96, 44, 0.34)', highTint: 'rgba(176, 128, 68, 0.28)',
+      cliffFill: 'rgba(54, 40, 30, 0.86)', waterTint: 'rgba(20, 56, 72, 0.20)',
+      miniLand: '#6e5739', miniHigh: '#8c6f46', miniWater: '#15526b', miniFord: '#4a8ea6', miniCliff: '#3b2d22', miniRoad: '#786854'
+    }
+  };
+
+  const MAP_CATALOG = [
+    // --- 10 COSTEROS / NAVALES ---
+    { id: 'bay',          name: 'Bahía de Hierro',       cat: 'naval',    biome: 'temperate', naval: true,  arch: 'central_bay',  seed: 101, oreMult: 1.05, tags: ['⚓ Naval', '🌉 2 Puentes', '🌊 Vados'],     desc: 'Mar central navegable con isla mineral, dos puentes costeros, ríos laterales con vados y mesetas de vigilancia.' },
+    { id: 'crimea',       name: 'Estrecho de Crimea',    cat: 'naval',    biome: 'temperate', naval: true,  arch: 'strait',       seed: 102, oreMult: 1.0,  tags: ['⚓ Naval', '🌉 Estrecho', '⛰ Colinas'],     desc: 'Canal marítimo profundo dividiendo el frente este-oeste, cruzado por puentes fortificables y vados costeros.' },
+    { id: 'baltic',       name: 'Archipiélago Báltico',  cat: 'naval',    biome: 'arctic',    naval: true,  arch: 'islands',      seed: 103, oreMult: 1.15, tags: ['⚓ Naval', '❄ Ártico', '🏝 Islas'],         desc: 'Islas heladas enlazadas por calzadas y vados rodeando un islote central de alto rendimiento mineral.' },
+    { id: 'murmansk',     name: 'Fiordo de Murmansk',    cat: 'naval',    biome: 'arctic',    naval: true,  arch: 'fjord',        seed: 104, oreMult: 1.0,  tags: ['⚓ Naval', '❄ Ártico', '⛰ Fiordo'],        desc: 'Base naval ártica en aguas gélidas escoltadas por cordilleras nevadas y pasos estrechos.' },
+    { id: 'sevastopol',   name: 'Puerto Sebastopol',     cat: 'naval',    biome: 'autumn',    naval: true,  arch: 'twin_bays',    seed: 105, oreMult: 1.1,  tags: ['⚓ Naval', '🍂 Otoñal', '⛰ Baterías'],     desc: 'Doble bahía portuaria con istmo central de combate terrestre y colinas ideales para artillería costera.' },
+    { id: 'normandy',     name: 'Costas de Normandía',   cat: 'naval',    biome: 'temperate', naval: true,  arch: 'north_south_sea', seed: 106, oreMult: 1.0, tags: ['⚓ Naval', '🏖 Playas', '⛰ Mesetas'],     desc: 'Mares abiertos al norte y al sur con un corredor terrestre central fortificado por riscos.' },
+    { id: 'pacific_atoll',name: 'Atolón del Pacífico',   cat: 'naval',    biome: 'desert',    naval: true,  arch: 'atoll',        seed: 107, oreMult: 1.2,  tags: ['⚓ Naval', '🏜 Arena', '💎 Laguna'],        desc: 'Laguna interior navegable rodeada por anillos de playa arenosa con ricas vetas de cristal.' },
+    { id: 'suez',         name: 'Canal de Suez',         cat: 'naval',    biome: 'desert',    naval: true,  arch: 'canal',        seed: 108, oreMult: 1.05, tags: ['⚓ Naval', '🏜 Desierto', '🌉 3 Puentes'],  desc: 'Canal estratégico norte-sur en pleno desierto, dominado por tres puentes de acero y flotas costeras.' },
+    { id: 'twin_gulfs',   name: 'Golfos Gemelos',        cat: 'naval',    biome: 'temperate', naval: true,  arch: 'twin_bays',    seed: 109, oreMult: 1.0,  tags: ['⚓ Naval', '🌊 Istmo', '🌉 Puentes'],       desc: 'Dos golfos enfrentados dejan un cuello de botella central donde se decide el control del mapa.' },
+    { id: 'kamchatka',    name: 'Costa de Kamchatka',    cat: 'naval',    biome: 'volcanic',  naval: true,  arch: 'central_bay',  seed: 110, oreMult: 1.15, tags: ['⚓ Naval', '🌋 Volcánico', '⛰ Basalto'],   desc: 'Mar oscuro del Pacífico norte rodeado de crestas basálticas, vados volcánicos y ricos cráteres.' },
+
+    // --- 8 MONTAÑAS / RISCOS ---
+    { id: 'canyon',       name: 'Valle de los Riscos',   cat: 'mountain', biome: 'temperate', naval: false, arch: 'canyon_mesa',  seed: 201, oreMult: 1.05, tags: ['⛰ Mesetas', '🌊 Vados', '🌉 Puentes'],    desc: 'Río diagonal con puentes y vados rodeado de cuatro mesetas con rampas (+15 % alcance en altura).' },
+    { id: 'carpathians',  name: 'Paso de los Cárpatos',  cat: 'mountain', biome: 'arctic',    naval: false, arch: 'mountain_wall',seed: 202, oreMult: 1.0,  tags: ['⛰ Pasos', '❄ Ártico', '🛡 Defensa'],       desc: 'Gran cordillera alpina diagonal dividida en tres pasos estrechos ideales para defensas Tesla/Prisma.' },
+    { id: 'devil_canyon', name: 'Cañón del Diablo',      cat: 'mountain', biome: 'desert',    naval: false, arch: 'twin_mesas',   seed: 203, oreMult: 1.15, tags: ['🏜 Desierto', '⛰ Cañón', '💎 Cristal'],    desc: 'Dos grandes mesetas rojizas flanquean un cañón árido lleno de mineral disputado.' },
+    { id: 'urals',        name: 'Meseta de los Urales',  cat: 'mountain', biome: 'autumn',    naval: false, arch: 'king_hill',    seed: 204, oreMult: 1.25, tags: ['🍂 Otoñal', '⛰ Rey Colina', '💎 Masivo'], desc: 'Enorme altiplanicie central con 4 rampas y un yacimiento colosal en la cumbre: quien la tome, manda.' },
+    { id: 'kalinin',      name: 'Cumbre de Kalinin',     cat: 'mountain', biome: 'arctic',    naval: false, arch: 'twin_mesas',   seed: 205, oreMult: 1.05, tags: ['❄ Ártico', '⛰ Fortalezas', '✈ Aire'],     desc: 'Mesetas nevadas enfrentadas con pasos angostos que premian los ataques aéreos con MiG y Apache.' },
+    { id: 'iron_gorge',   name: 'Garganta de Hierro',    cat: 'mountain', biome: 'volcanic',  naval: false, arch: 'chasm_bridges',seed: 206, oreMult: 1.15, tags: ['🌋 Volcánico', '🌉 3 Puentes', '🛡 Cuello'],desc: 'Profunda grieta volcánica infranqueable salvada únicamente por tres puentes de acero reforzado.' },
+    { id: 'red_sierra',   name: 'Sierra Roja',           cat: 'mountain', biome: 'desert',    naval: false, arch: 'corridors',    seed: 207, oreMult: 1.05, tags: ['🏜 Desierto', '⛰ 3 Carriles', '⚔ Flanco'], desc: 'Cadenas rocosas paralelas forman tres corredores tácticos para maniobras de flanqueo blindado.' },
+    { id: 'siberia',      name: 'Altiplano Siberiano',   cat: 'mountain', biome: 'arctic',    naval: false, arch: 'four_mesas',   seed: 208, oreMult: 1.1,  tags: ['❄ Ártico', '⛰ 4 Mesetas', '🎯 Altura'],    desc: 'Cuatro mesetas elevadas de observación artillera rodean una helada llanura central.' },
+
+    // --- 6 RÍOS / PUENTES ---
+    { id: 'highway',      name: 'Río y Cordillera',      cat: 'river',    biome: 'temperate', naval: false, arch: 'river_ridge',  seed: 301, oreMult: 1.05, tags: ['🌊 3 Vados', '🌉 2 Puentes', '⛰ Riscos'],  desc: 'Gran río central con tres vados de cruce, dos puentes y mesetas estratégicas en ambas orillas.' },
+    { id: 'rhine',        name: 'Puentes del Rin',       cat: 'river',    biome: 'temperate', naval: false, arch: 'wide_river',   seed: 302, oreMult: 1.0,  tags: ['🌊 Río Ancho', '🌉 3 Puentes', '🛡 Clásico'],desc: 'Frente clásico de la Guerra Fría separado por un caudaloso río con tres puentes vitales.' },
+    { id: 'volga',        name: 'Delta del Volga',       cat: 'river',    biome: 'autumn',    naval: false, arch: 'river_delta',  seed: 303, oreMult: 1.25, tags: ['🍂 Otoñal', '🌊 Delta', '💎 Isla Rica'],    desc: 'El río se bifurca en un gran delta formando una isla central repleta de cristal accesible por vados.' },
+    { id: 'danube',       name: 'Cruce del Danubio',     cat: 'river',    biome: 'temperate', naval: false, arch: 'double_river', seed: 304, oreMult: 1.1,  tags: ['🌊 Doble Río', '🌉 Escalonado', '⚔ Asalto'],desc: 'Dos ríos paralelos con vados alternados y colinas de cobertura exigen ofensivas coordinadas.' },
+    { id: 'dnieper',      name: 'Vados del Dniéper',     cat: 'river',    biome: 'autumn',    naval: false, arch: 's_river',      seed: 305, oreMult: 1.1,  tags: ['🍂 Otoñal', '🌊 4 Vados', '⚔ Anfibio'],     desc: 'Gran meandro en S con múltiples vados poco profundos ideales para cruces rápidos de blindados.' },
+    { id: 'frozen_river', name: 'Río Congelado',         cat: 'river',    biome: 'arctic',    naval: false, arch: 'river_ridge',  seed: 306, oreMult: 1.05, tags: ['❄ Ártico', '🌊 Pasos Hielo', '⛰ Crestas'], desc: 'Río ártico con amplios vados helados flanqueados por riscos nevados de gran visibilidad.' },
+
+    // --- 6 DESIERTO / ÁRTICO / LLANURA / CRÁTER ---
+    { id: 'el_alamein',   name: 'Oasis de El Alamein',   cat: 'desert',   biome: 'desert',    naval: false, arch: 'oasis',        seed: 401, oreMult: 1.15, tags: ['🏜 Desierto', '⚔ Tanques', '💧 Oasis'],     desc: 'Dunas abiertas para grandes cargas de carros alrededor de una laguna central rodeada de cristal.' },
+    { id: 'gobi',         name: 'Desierto de Gobi',      cat: 'desert',   biome: 'desert',    naval: false, arch: 'open_dunes',   seed: 402, oreMult: 1.2,  tags: ['🏜 Desierto', '⚡ Rápido', '💎 Abundante'], desc: 'Inmensa llanura árida con crestas rocosas dispersas y reservas generosas de mineral.' },
+    { id: 'fulda',        name: 'Autopista de Fulda',    cat: 'plains',   biome: 'temperate', naval: false, arch: 'highway_blitz',seed: 403, oreMult: 1.05, tags: ['🛣 Autopistas', '⚡ Blitzkrieg', '⚔ Tanques'],desc: 'El paso más temido de la Guerra Fría: autopistas de asfalto rápido para columnas blindadas.' },
+    { id: 'pripyat',      name: 'Complejo Pripyat',      cat: 'plains',   biome: 'autumn',    naval: false, arch: 'industrial',   seed: 404, oreMult: 1.2,  tags: ['🍂 Otoñal', '🏭 Calzadas', '💎 Alto Valor'],desc: 'Red industrial de carreteras en cruz con escombros rocosos y depósitos densos de cristal.' },
+    { id: 'tunguska',     name: 'Cráter de Tunguska',    cat: 'mountain', biome: 'volcanic',  naval: false, arch: 'crater_ring',  seed: 405, oreMult: 1.35, tags: ['🌋 Volcánico', '☄ Cráter', '💎 Extremo'],  desc: 'Anillo escarpado de un antiguo impacto rodeando un cráter central cargado de mineral radiactivo.' },
+    { id: 'kursk',        name: 'Llanura de Kursk',      cat: 'plains',   biome: 'temperate', naval: false, arch: 'open_plains',  seed: 406, oreMult: 1.15, tags: ['⚔ Choque Total', '🛣 Carreteras', '⛰ Suave'],desc: 'Campo abierto legendario para la mayor batalla de tanques pesados, con suaves colinas de flanqueo.' }
   ];
+
+  function getMapDef(id) {
+    return MAP_CATALOG.find(m => m.id === id) || MAP_CATALOG[0];
+  }
 
   // =========================================================================
   // AUDIO & INDUSTRIAL SYNTH-MARCH MUSIC
@@ -754,7 +909,7 @@
     tick() {
       if (!this.enabled || !SFX.ctx || !state || !state.running || state.gameOver || SFX.ctx.state !== 'running') return;
       const ctx = SFX.ctx, now = ctx.currentTime, s16 = this.step % 16, bar = Math.floor(this.step / 16) % 4;
-      const vol = (state.paused || state.upgradeOpen) ? 0.35 : 1.0;
+      const vol = state.paused ? 0.35 : 1.0;
       if (s16 % 4 === 0 || (bar === 3 && s16 === 14)) {
         const o = ctx.createOscillator(), g = ctx.createGain();
         o.type = 'sine'; o.frequency.setValueAtTime(115, now); o.frequency.exponentialRampToValueAtTime(36, now + 0.09);
@@ -783,7 +938,7 @@
   };
 
   // =========================================================================
-  // GAME STATE & 3 MAPS (INCLUDING NAVAL BAY!)
+  // GAME STATE & 30 UNIQUE TACTICAL MAPS ENGINE
   // =========================================================================
   const canvas = document.getElementById('gameCanvas');
   const ctx = canvas.getContext('2d');
@@ -792,6 +947,7 @@
 
   let terrainCache = null, state = null;
   let selectedFactionId = 'red_pact', selectedMapId = 'bay', selectedMapSize = 'M', selectedPlayerCount = 2, difficulty = 'normal';
+  let selectedStartCredits = 2000, wizardStep = 1, mapFilterCat = 'all', mapSearchQuery = '';
   let activeTab = 'base', builtTabKey = null, keys = {};
   let mouse = { x: 0, y: 0, wx: 0, wy: 0, down: false, dragStartX: 0, dragStartY: 0, dragging: false };
   let radioTimeout = null, lastTime = performance.now(), minimapDragging = false, nextId = 1;
@@ -821,35 +977,35 @@
     const octx = off.getContext('2d');
     if (!octx || !octx.fillRect) return null;
 
-    // 1. Realistic war-torn European battlefield ground base
+    const mapDef = getMapDef(s.mapId);
+    const biome = BIOMES[mapDef.biome] || BIOMES.temperate;
+
+    // 1. Realistic battlefield ground base tinted to each map's biome (Temperate, Arctic, Desert, Volcanic, Autumn)
     if (SPRITES.terrain) {
       const tileSz = 320;
       for (let ty = 0; ty < WORLD_H; ty += tileSz)
         for (let tx = 0; tx < WORLD_W; tx += tileSz)
           octx.drawImage(SPRITES.terrain, tx, ty, tileSz, tileSz);
-      octx.fillStyle = s.mapId === 'bay' ? 'rgba(14, 18, 20, 0.12)' : 'rgba(18, 15, 11, 0.15)';
+      octx.fillStyle = biome.groundTint;
       octx.fillRect(0, 0, WORLD_W, WORLD_H);
     } else {
-      octx.fillStyle = '#473c30'; octx.fillRect(0, 0, WORLD_W, WORLD_H);
+      octx.fillStyle = biome.miniLand; octx.fillRect(0, 0, WORLD_W, WORLD_H);
     }
 
-    let seed = 2027;
+    let seed = (mapDef.seed || 101) * 97 + 2027;
     const rand = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
 
     // 2. Elevated Highland Plateaus (T_HIGH), Steep Cliff Escarpments (T_CLIFF) & Sloped Ramps (T_RAMP)
     for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) {
       const x = c * TILE, y = r * TILE, t = s.grid[r][c];
       if (t === T_HIGH) {
-        // Sunlit elevated highland meadow/olive plateau tint
-        octx.fillStyle = 'rgba(130, 148, 102, 0.24)';
+        octx.fillStyle = biome.highTint;
         octx.fillRect(x, y, TILE, TILE);
-        // Crisp northern sunlit highland rim where high ground meets cliff
         if (s.grid[r - 1]?.[c] === T_CLIFF) {
-          octx.fillStyle = 'rgba(218, 210, 178, 0.26)';
+          octx.fillStyle = mapDef.biome === 'arctic' ? 'rgba(255, 255, 255, 0.35)' : 'rgba(218, 210, 178, 0.26)';
           octx.fillRect(x, y, TILE, 5);
         }
       } else if (t === T_RAMP) {
-        // Sloped stone/gravel highland ramp with clear tactical chevron tread lines
         octx.fillStyle = 'rgba(128, 116, 94, 0.72)';
         octx.fillRect(x, y, TILE, TILE);
         octx.fillStyle = 'rgba(72, 62, 48, 0.55)';
@@ -858,8 +1014,7 @@
         octx.lineWidth = 1.5;
         octx.strokeRect(x + 2, y + 2, TILE - 4, TILE - 4);
       } else if (t === T_CLIFF) {
-        // Dark rocky cliff escarpment base + shadow onto lowland below
-        octx.fillStyle = 'rgba(34, 30, 26, 0.85)';
+        octx.fillStyle = biome.cliffFill;
         octx.fillRect(x, y, TILE, TILE);
         if (s.grid[r + 1]?.[c] !== T_CLIFF && s.grid[r + 1]?.[c] !== T_HIGH) {
           octx.fillStyle = 'rgba(0, 0, 0, 0.34)';
@@ -1157,22 +1312,16 @@
     }
   }
 
-  function createInitialState() {
-    nextId = 1;
-    const szCfg = MAP_SIZES[selectedMapSize] || MAP_SIZES.M;
-    COLS = szCfg.cols;
-    ROWS = szCfg.rows;
-    WORLD_W = COLS * TILE;
-    WORLD_H = ROWS * TILE;
-
-    const grid = Array.from({ length: ROWS }, () => new Uint8Array(COLS));
-    const ore = Array.from({ length: ROWS }, () => new Uint16Array(COLS));
-    const occupied = Array.from({ length: ROWS }, () => new Int32Array(COLS));
-    const explored = Array.from({ length: ROWS }, () => new Uint8Array(COLS));
-    const visible = Array.from({ length: ROWS }, () => new Uint8Array(COLS));
-
-    const fx = (f) => Math.round(f * (COLS - 1));
-    const fy = (f) => Math.round(f * (ROWS - 1));
+  // Pure deterministic map topology builder (used for both live matches AND live preview canvas in Step 3!)
+  function generateMapTopology(mapId, cols, rows) {
+    const mapDef = getMapDef(mapId);
+    const grid = Array.from({ length: rows }, () => new Uint8Array(cols));
+    const ore = Array.from({ length: rows }, () => new Uint16Array(cols));
+    let rngState = (mapDef.seed || 101) * 7919 + cols * 31 + rows * 17;
+    const rand = () => { rngState = (rngState * 16807) % 2147483647; return (rngState - 1) / 2147483646; };
+    const fx = (f) => Math.round(f * (cols - 1));
+    const fy = (f) => Math.round(f * (rows - 1));
+    const om = mapDef.oreMult || 1.0;
 
     const paintRoad = (x0, y0, x1, y1) => {
       const steps = Math.max(1, Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0)) * 2);
@@ -1180,7 +1329,7 @@
         const c = Math.round(x0 + (x1 - x0) * (i / steps)), r = Math.round(y0 + (y1 - y0) * (i / steps));
         for (let dr = 0; dr <= 1; dr++) for (let dc = 0; dc <= 1; dc++) {
           const rr = r + dr, cc = c + dc;
-          if (rr >= 0 && rr < ROWS && cc >= 0 && cc < COLS && grid[rr][cc] === T_DIRT) grid[rr][cc] = T_ROAD;
+          if (rr >= 1 && rr < rows - 1 && cc >= 1 && cc < cols - 1 && grid[rr][cc] === T_DIRT) grid[rr][cc] = T_ROAD;
         }
       }
     };
@@ -1188,22 +1337,21 @@
     const addOrePatch = (cx, cy, radius, amount) => {
       const ri = Math.ceil(radius);
       for (let r = cy - ri; r <= cy + ri; r++) for (let c = cx - ri; c <= cx + ri; c++) {
-        if (r >= 1 && r < ROWS - 1 && c >= 1 && c < COLS - 1) {
+        if (r >= 1 && r < rows - 1 && c >= 1 && c < cols - 1) {
           const d = Math.hypot(c - cx, r - cy);
           const tt = grid[r][c];
-          if (d <= radius + (Math.random() * 0.35 - 0.15) && (tt === T_DIRT || tt === T_HIGH)) {
-            ore[r][c] = Math.round(amount * (1 - d / (radius + 2.2)));
+          if (d <= radius + (rand() * 0.35 - 0.15) && (tt === T_DIRT || tt === T_HIGH)) {
+            ore[r][c] = Math.round(amount * om * (1 - d / (radius + 2.2)));
           }
         }
       }
     };
 
-    // Carve an elevated highland plateau surrounded by cliffs + 2 ramps for tactical high-ground control!
     const addPlateau = (cx, cy, rx, ry, rampDirs = ['s', 'n']) => {
       const rxi = Math.ceil(rx) + 1, ryi = Math.ceil(ry) + 1;
       for (let r = cy - ryi; r <= cy + ryi; r++) for (let c = cx - rxi; c <= cx + rxi; c++) {
-        if (r < 2 || r >= ROWS - 2 || c < 2 || c >= COLS - 2) continue;
-        if (grid[r][c] === T_WATER || grid[r][c] === T_FORD || grid[r][c] === T_BRIDGE) continue;
+        if (r < 2 || r >= rows - 2 || c < 2 || c >= cols - 2) continue;
+        if (grid[r][c] === T_WATER || grid[r][c] === T_FORD || grid[r][c] === T_BRIDGE || grid[r][c] === T_CHASM) continue;
         const d = Math.hypot((c - cx) / rx, (r - cy) / ry);
         if (d <= 0.78) grid[r][c] = T_HIGH;
         else if (d <= 1.06) grid[r][c] = T_CLIFF;
@@ -1213,160 +1361,346 @@
         const rr = dir === 's' ? Math.round(cy + ry * 0.9) : (dir === 'n' ? Math.round(cy - ry * 0.9) : cy);
         for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) {
           const nr = rr + dr, nc = rc + dc;
-          if (nr >= 2 && nr < ROWS - 2 && nc >= 2 && nc < COLS - 2 && grid[nr][nc] === T_CLIFF) grid[nr][nc] = T_RAMP;
+          if (nr >= 2 && nr < rows - 2 && nc >= 2 && nc < cols - 2 && grid[nr][nc] === T_CLIFF) grid[nr][nc] = T_RAMP;
         }
       }
     };
 
-    // Paint an impassable mountain/crag cluster
     const addMountain = (cx, cy, rad) => {
       const ri = Math.ceil(rad);
       for (let r = cy - ri; r <= cy + ri; r++) for (let c = cx - ri; c <= cx + ri; c++) {
-        if (r >= 2 && r < ROWS - 2 && c >= 2 && c < COLS - 2) {
+        if (r >= 2 && r < rows - 2 && c >= 2 && c < cols - 2) {
           if (Math.hypot(c - cx, r - cy) <= rad && (grid[r][c] === T_DIRT || grid[r][c] === T_HIGH)) grid[r][c] = T_ROCK;
         }
       }
     };
 
-    // Carve a winding river with shallow crossing fords & steel bridges!
-    const carveRiver = (fnCenterX, halfWidth, fordRows = [], bridgeRows = []) => {
-      for (let r = 0; r < ROWS; r++) {
+    const carveRiverV = (fnCenterX, halfWidth, fordRows = [], bridgeRows = []) => {
+      for (let r = 0; r < rows; r++) {
         const center = fnCenterX(r);
-        for (let c = 0; c < COLS; c++) {
-          if (Math.abs(c - center) <= halfWidth) {
-            if (grid[r][c] !== T_WATER) grid[r][c] = T_WATER;
-          }
-        }
+        for (let c = 0; c < cols; c++) if (Math.abs(c - center) <= halfWidth) grid[r][c] = T_WATER;
       }
-      for (const fr of fordRows) {
-        for (let dr = -1; dr <= 1; dr++) {
-          const rr = fr + dr; if (rr < 2 || rr >= ROWS - 2) continue;
-          for (let c = 1; c < COLS - 1; c++) if (grid[rr][c] === T_WATER) grid[rr][c] = T_FORD;
-        }
+      for (const fr of fordRows) for (let dr = -1; dr <= 1; dr++) {
+        const rr = fr + dr; if (rr < 2 || rr >= rows - 2) continue;
+        for (let c = 1; c < cols - 1; c++) if (grid[rr][c] === T_WATER) grid[rr][c] = T_FORD;
       }
-      for (const br of bridgeRows) {
-        for (let dr = -1; dr <= 1; dr++) {
-          const rr = br + dr; if (rr < 2 || rr >= ROWS - 2) continue;
-          for (let c = 1; c < COLS - 1; c++) if (grid[rr][c] === T_WATER) grid[rr][c] = T_BRIDGE;
-        }
+      for (const br of bridgeRows) for (let dr = -1; dr <= 1; dr++) {
+        const rr = br + dr; if (rr < 2 || rr >= rows - 2) continue;
+        for (let c = 1; c < cols - 1; c++) if (grid[rr][c] === T_WATER) grid[rr][c] = T_BRIDGE;
       }
     };
 
-    if (selectedMapId === 'bay') {
-      // MAPA 1: BAHÍA DE HIERRO — Mar orgánico navegable + Isla mineral + Ríos con vados + Mesetas costeras + Montañas
-      for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) {
-        const westCoast = COLS * 0.30 + Math.sin(r * 0.19) * (COLS * 0.042) + Math.cos(r * 0.09) * (COLS * 0.02);
-        const eastCoast = COLS * 0.70 + Math.cos(r * 0.17) * (COLS * 0.042) - Math.sin(r * 0.11) * (COLS * 0.02);
-        if (c >= westCoast && c <= eastCoast) grid[r][c] = T_WATER;
+    const carveRiverH = (fnCenterY, halfWidth, fordCols = [], bridgeCols = []) => {
+      for (let c = 0; c < cols; c++) {
+        const center = fnCenterY(c);
+        for (let r = 0; r < rows; r++) if (Math.abs(r - center) <= halfWidth) grid[r][c] = T_WATER;
       }
-      // Central mineral island inside the bay
-      const icx = COLS * 0.5, icy = ROWS * 0.5, irad = Math.max(3.8, Math.min(COLS, ROWS) * 0.105);
-      for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) {
-        if (Math.hypot(c - icx, r - icy) <= irad) grid[r][c] = T_DIRT;
+      for (const fc of fordCols) for (let dc = -1; dc <= 1; dc++) {
+        const cc = fc + dc; if (cc < 2 || cc >= cols - 2) continue;
+        for (let r = 1; r < rows - 1; r++) if (grid[r][cc] === T_WATER) grid[r][cc] = T_FORD;
       }
-      // 2 wide coastal steel bridges (North & South) for armored land crossings
-      for (const bf of [0.10, 0.89]) {
-        const br = fy(bf);
-        for (let r = br - 1; r <= br + 1; r++) for (let c = fx(0.24); c <= fx(0.76); c++) {
-          if (grid[r]?.[c] === T_WATER) grid[r][c] = T_BRIDGE;
-        }
+      for (const bc of bridgeCols) for (let dc = -1; dc <= 1; dc++) {
+        const cc = bc + dc; if (cc < 2 || cc >= cols - 2) continue;
+        for (let r = 1; r < rows - 1; r++) if (grid[r][cc] === T_WATER) grid[r][cc] = T_BRIDGE;
       }
-      // Winding Western & Eastern tributary rivers with shallow pebble fords!
+    };
+
+    const addBridgeH = (rowCenter, c0, c1, tile = T_BRIDGE) => {
+      for (let r = rowCenter - 1; r <= rowCenter + 1; r++) for (let c = c0; c <= c1; c++) {
+        if (grid[r]?.[c] === T_WATER || grid[r]?.[c] === T_CHASM) grid[r][c] = tile;
+      }
+    };
+    const addBridgeV = (colCenter, r0, r1, tile = T_BRIDGE) => {
+      for (let c = colCenter - 1; c <= colCenter + 1; c++) for (let r = r0; r <= r1; r++) {
+        if (grid[r]?.[c] === T_WATER || grid[r]?.[c] === T_CHASM) grid[r][c] = tile;
+      }
+    };
+
+    const arch = mapDef.arch;
+    const ph = (mapDef.seed % 17) * 0.35;
+
+    if (arch === 'central_bay') {
+      for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+        const wC = cols * 0.30 + Math.sin(r * 0.19 + ph) * (cols * 0.042) + Math.cos(r * 0.09) * (cols * 0.02);
+        const eC = cols * 0.70 + Math.cos(r * 0.17 + ph) * (cols * 0.042) - Math.sin(r * 0.11) * (cols * 0.02);
+        if (c >= wC && c <= eC) grid[r][c] = T_WATER;
+      }
+      const icx = cols * 0.5, icy = rows * 0.5, irad = Math.max(3.8, Math.min(cols, rows) * 0.105);
+      for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) if (Math.hypot(c - icx, r - icy) <= irad) grid[r][c] = T_DIRT;
+      addBridgeH(fy(0.10), fx(0.22), fx(0.78)); addBridgeH(fy(0.89), fx(0.22), fx(0.78));
       for (let c = 0; c < fx(0.32); c++) {
-        const rr = Math.round(ROWS * 0.50 + Math.sin(c * 0.22) * 2.2);
+        const rr = Math.round(rows * 0.50 + Math.sin(c * 0.22 + ph) * 2.0);
         for (let dr = -1; dr <= 1; dr++) if (grid[rr + dr]?.[c] === T_DIRT) grid[rr + dr][c] = (c >= fx(0.11) && c <= fx(0.16)) ? T_FORD : T_WATER;
       }
-      for (let c = fx(0.68); c < COLS; c++) {
-        const rr = Math.round(ROWS * 0.50 + Math.cos(c * 0.22) * 2.2);
+      for (let c = fx(0.68); c < cols; c++) {
+        const rr = Math.round(rows * 0.50 + Math.cos(c * 0.22 + ph) * 2.0);
         for (let dr = -1; dr <= 1; dr++) if (grid[rr + dr]?.[c] === T_DIRT) grid[rr + dr][c] = (c >= fx(0.84) && c <= fx(0.89)) ? T_FORD : T_WATER;
       }
-
-      // Coastal highland plateaus with ramps overlooking the bay + mountain crags
-      addPlateau(fx(0.21), fy(0.30), Math.max(3.5, COLS * 0.055), Math.max(3.2, ROWS * 0.075), ['w', 's']);
-      addPlateau(fx(0.79), fy(0.70), Math.max(3.5, COLS * 0.055), Math.max(3.2, ROWS * 0.075), ['e', 'n']);
-      addMountain(fx(0.05), fy(0.45), 2.2);
-      addMountain(fx(0.95), fy(0.55), 2.2);
-      addMountain(fx(0.23), fy(0.70), 1.7);
-      addMountain(fx(0.77), fy(0.28), 1.7);
-
-      paintRoad(fx(0.13), fy(0.78), fx(0.28), fy(0.89)); paintRoad(fx(0.72), fy(0.89), fx(0.87), fy(0.78));
-      paintRoad(fx(0.13), fy(0.20), fx(0.28), fy(0.10)); paintRoad(fx(0.72), fy(0.10), fx(0.87), fy(0.20));
-      paintRoad(fx(0.13), fy(0.78), fx(0.13), fy(0.20)); paintRoad(fx(0.87), fy(0.78), fx(0.87), fy(0.20));
-
-      addOrePatch(fx(0.08), fy(0.62), 3.0, 1150); addOrePatch(fx(0.22), fy(0.90), 2.8, 1050);
-      addOrePatch(fx(0.91), fy(0.38), 3.0, 1150); addOrePatch(fx(0.76), fy(0.10), 2.8, 1050);
-      addOrePatch(fx(0.10), fy(0.36), 2.8, 1100); addOrePatch(fx(0.90), fy(0.64), 2.8, 1100);
+      addPlateau(fx(0.21), fy(0.30), Math.max(3.5, cols * 0.055), Math.max(3.2, rows * 0.075), ['w', 's']);
+      addPlateau(fx(0.79), fy(0.70), Math.max(3.5, cols * 0.055), Math.max(3.2, rows * 0.075), ['e', 'n']);
+      addMountain(fx(0.05), fy(0.45), 2.2); addMountain(fx(0.95), fy(0.55), 2.2);
       addOrePatch(fx(0.50), fy(0.50), Math.max(2.6, irad * 0.65), 2200);
-    } else if (selectedMapId === 'canyon') {
-      // MAPA 2: VALLE DE LOS RISCOS — Río sinuoso con puentes y vados + Mesetas con rampas + Cordilleras
-      carveRiver(
-        (r) => COLS * 0.28 + (r / ROWS) * (COLS * 0.44) + Math.sin(r * 0.18) * (COLS * 0.05),
-        Math.max(1.8, COLS * 0.026),
-        [fy(0.34), fy(0.68)],
-        [fy(0.16), fy(0.50), fy(0.84)]
-      );
-      addPlateau(fx(0.24), fy(0.46), Math.max(4.5, COLS * 0.07), Math.max(4.0, ROWS * 0.095), ['w', 's', 'e']);
-      addPlateau(fx(0.76), fy(0.54), Math.max(4.5, COLS * 0.07), Math.max(4.0, ROWS * 0.095), ['e', 'n', 'w']);
-      addPlateau(fx(0.50), fy(0.18), Math.max(4.0, COLS * 0.065), Math.max(3.2, ROWS * 0.075), ['w', 'e']);
-      addPlateau(fx(0.50), fy(0.82), Math.max(4.0, COLS * 0.065), Math.max(3.2, ROWS * 0.075), ['w', 'e']);
-
+    } else if (arch === 'strait') {
+      for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+        const mid = cols * 0.5 + Math.sin(r * 0.14 + ph) * (cols * 0.07);
+        const half = cols * (0.12 + 0.04 * Math.cos(r * 0.12));
+        if (Math.abs(c - mid) <= half) grid[r][c] = T_WATER;
+      }
+      addBridgeH(fy(0.24), fx(0.25), fx(0.75), T_BRIDGE);
+      addBridgeH(fy(0.76), fx(0.25), fx(0.75), T_BRIDGE);
+      addBridgeH(fy(0.50), fx(0.28), fx(0.72), T_FORD);
+      addPlateau(fx(0.24), fy(0.50), Math.max(3.6, cols * 0.055), Math.max(4.0, rows * 0.10), ['w', 'n', 's']);
+      addPlateau(fx(0.76), fy(0.50), Math.max(3.6, cols * 0.055), Math.max(4.0, rows * 0.10), ['e', 'n', 's']);
+      addOrePatch(fx(0.24), fy(0.50), 2.5, 1600); addOrePatch(fx(0.76), fy(0.50), 2.5, 1600);
+    } else if (arch === 'islands') {
+      for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) grid[r][c] = T_WATER;
+      const carveIsland = (cx, cy, rx, ry) => {
+        for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+          const n = Math.sin(c * 0.25 + r * 0.2 + ph) * 0.12;
+          if (Math.hypot((c - cx) / rx, (r - cy) / ry) <= 1.0 + n) grid[r][c] = T_DIRT;
+        }
+      };
+      carveIsland(fx(0.16), fy(0.80), cols * 0.20, rows * 0.24);
+      carveIsland(fx(0.84), fy(0.20), cols * 0.20, rows * 0.24);
+      carveIsland(fx(0.16), fy(0.20), cols * 0.20, rows * 0.24);
+      carveIsland(fx(0.84), fy(0.80), cols * 0.20, rows * 0.24);
+      carveIsland(fx(0.50), fy(0.50), cols * 0.13, rows * 0.17);
+      addBridgeH(fy(0.18), fx(0.26), fx(0.74), T_BRIDGE);
+      addBridgeH(fy(0.82), fx(0.26), fx(0.74), T_BRIDGE);
+      addBridgeV(fx(0.16), fy(0.28), fy(0.72), T_FORD);
+      addBridgeV(fx(0.84), fy(0.28), fy(0.72), T_FORD);
+      addBridgeH(fy(0.50), fx(0.14), fx(0.86), T_FORD);
+      addOrePatch(fx(0.50), fy(0.50), 3.4, 2400);
+    } else if (arch === 'fjord') {
+      for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+        const w1 = cols * 0.34 + Math.sin(r * 0.22 + ph) * 3.5;
+        const w2 = cols * 0.66 + Math.cos(r * 0.19 + ph) * 3.5;
+        if (c >= w1 && c <= w2 && r >= fy(0.12) && r <= fy(0.88)) grid[r][c] = T_WATER;
+      }
+      addBridgeH(fy(0.50), fx(0.30), fx(0.70), T_BRIDGE);
+      addMountain(fx(0.26), fy(0.30), 2.5); addMountain(fx(0.74), fy(0.70), 2.5);
+      addMountain(fx(0.26), fy(0.70), 2.3); addMountain(fx(0.74), fy(0.30), 2.3);
+      addPlateau(fx(0.50), fy(0.07), Math.max(5, cols * 0.09), 2.6, ['w', 'e']);
+      addPlateau(fx(0.50), fy(0.93), Math.max(5, cols * 0.09), 2.6, ['w', 'e']);
+      addOrePatch(fx(0.50), fy(0.07), 2.4, 1700); addOrePatch(fx(0.50), fy(0.93), 2.4, 1700);
+    } else if (arch === 'twin_bays') {
+      for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+        if (Math.hypot((c - cols * 0.5) / (cols * 0.22), (r - 0) / (rows * 0.36)) <= 1.0 + Math.sin(c * 0.2 + ph) * 0.08) grid[r][c] = T_WATER;
+        if (Math.hypot((c - cols * 0.5) / (cols * 0.22), (r - rows) / (rows * 0.36)) <= 1.0 + Math.cos(c * 0.2 + ph) * 0.08) grid[r][c] = T_WATER;
+      }
+      addBridgeH(fy(0.14), fx(0.25), fx(0.75), T_BRIDGE);
+      addBridgeH(fy(0.86), fx(0.25), fx(0.75), T_BRIDGE);
+      addPlateau(fx(0.50), fy(0.50), Math.max(4.5, cols * 0.075), Math.max(3.6, rows * 0.085), ['w', 'e', 'n', 's']);
+      addOrePatch(fx(0.50), fy(0.50), 3.0, 2100);
+    } else if (arch === 'north_south_sea') {
+      for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+        const edgeN = rows * 0.22 + Math.sin(c * 0.16 + ph) * 2.5;
+        const edgeS = rows * 0.78 + Math.cos(c * 0.16 + ph) * 2.5;
+        if ((r < edgeN || r > edgeS) && c > fx(0.26) && c < fx(0.74)) grid[r][c] = T_WATER;
+      }
+      addPlateau(fx(0.38), fy(0.50), Math.max(4, cols * 0.06), Math.max(4, rows * 0.10), ['w', 'e']);
+      addPlateau(fx(0.62), fy(0.50), Math.max(4, cols * 0.06), Math.max(4, rows * 0.10), ['w', 'e']);
+      addOrePatch(fx(0.50), fy(0.50), 3.0, 2000);
+      paintRoad(fx(0.14), fy(0.50), fx(0.86), fy(0.50));
+    } else if (arch === 'atoll') {
+      for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+        const d = Math.hypot((c - cols * 0.5) / (cols * 0.24), (r - rows * 0.5) / (rows * 0.30));
+        if (d <= 1.0 + Math.sin(Math.atan2(r - rows * 0.5, c - cols * 0.5) * 4 + ph) * 0.12) grid[r][c] = T_WATER;
+      }
+      // Small central sandbar island in the lagoon
+      for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+        if (Math.hypot(c - cols * 0.5, r - rows * 0.5) <= Math.max(3.2, Math.min(cols, rows) * 0.085)) grid[r][c] = T_DIRT;
+      }
+      addBridgeH(fy(0.50), fx(0.22), fx(0.78), T_FORD);
+      addBridgeV(fx(0.50), fy(0.16), fy(0.84), T_FORD);
+      addOrePatch(fx(0.50), fy(0.50), 2.8, 2400);
+      addOrePatch(fx(0.50), fy(0.10), 2.6, 1500); addOrePatch(fx(0.50), fy(0.90), 2.6, 1500);
+    } else if (arch === 'canal') {
+      carveRiverV((r) => cols * 0.5 + Math.sin(r * 0.06 + ph) * 2.2, Math.max(4.5, cols * 0.085), [], [fy(0.20), fy(0.50), fy(0.80)]);
+      addPlateau(fx(0.28), fy(0.35), Math.max(3.6, cols * 0.055), Math.max(3.4, rows * 0.08), ['w', 's']);
+      addPlateau(fx(0.72), fy(0.65), Math.max(3.6, cols * 0.055), Math.max(3.4, rows * 0.08), ['e', 'n']);
+      addOrePatch(fx(0.32), fy(0.50), 2.8, 1750); addOrePatch(fx(0.68), fy(0.50), 2.8, 1750);
+    } else if (arch === 'canyon_mesa') {
+      carveRiverV((r) => cols * 0.28 + (r / rows) * (cols * 0.44) + Math.sin(r * 0.18) * (cols * 0.05), Math.max(1.8, cols * 0.026), [fy(0.34), fy(0.68)], [fy(0.16), fy(0.50), fy(0.84)]);
+      addPlateau(fx(0.24), fy(0.46), Math.max(4.5, cols * 0.07), Math.max(4.0, rows * 0.095), ['w', 's', 'e']);
+      addPlateau(fx(0.76), fy(0.54), Math.max(4.5, cols * 0.07), Math.max(4.0, rows * 0.095), ['e', 'n', 'w']);
+      addPlateau(fx(0.50), fy(0.18), Math.max(4.0, cols * 0.065), Math.max(3.2, rows * 0.075), ['w', 'e']);
+      addPlateau(fx(0.50), fy(0.82), Math.max(4.0, cols * 0.065), Math.max(3.2, rows * 0.075), ['w', 'e']);
       addMountain(fx(0.38), fy(0.26), 2.4); addMountain(fx(0.62), fy(0.74), 2.4);
-      addMountain(fx(0.28), fy(0.72), 2.1); addMountain(fx(0.72), fy(0.28), 2.1);
-      addMountain(fx(0.49), fy(0.36), 1.8); addMountain(fx(0.51), fy(0.64), 1.8);
-
-      paintRoad(fx(0.13), fy(0.78), fx(0.50), fy(0.50)); paintRoad(fx(0.50), fy(0.50), fx(0.87), fy(0.20));
-      paintRoad(fx(0.13), fy(0.78), fx(0.66), fy(0.84)); paintRoad(fx(0.66), fy(0.84), fx(0.87), fy(0.20));
-      paintRoad(fx(0.13), fy(0.78), fx(0.34), fy(0.16)); paintRoad(fx(0.34), fy(0.16), fx(0.87), fy(0.20));
-
-      addOrePatch(fx(0.08), fy(0.60), 3.0, 1150); addOrePatch(fx(0.24), fy(0.90), 3.0, 1050);
       addOrePatch(fx(0.24), fy(0.46), 2.6, 1650); addOrePatch(fx(0.76), fy(0.54), 2.6, 1650);
-      addOrePatch(fx(0.91), fy(0.40), 3.0, 1150); addOrePatch(fx(0.74), fy(0.10), 2.8, 1050);
-      addOrePatch(fx(0.10), fy(0.34), 2.6, 1050); addOrePatch(fx(0.88), fy(0.68), 2.6, 1050);
+    } else if (arch === 'mountain_wall') {
+      // Diagonal Alpine mountain spine with 3 wide tactical passes!
+      for (let i = 0; i <= 40; i++) {
+        const t = i / 40;
+        if ((t > 0.16 && t < 0.27) || (t > 0.44 && t < 0.56) || (t > 0.73 && t < 0.84)) continue;
+        addMountain(fx(0.18 + t * 0.64), fy(0.12 + t * 0.76), Math.max(2.3, cols * 0.032));
+      }
+      addPlateau(fx(0.30), fy(0.60), Math.max(4.2, cols * 0.065), Math.max(3.5, rows * 0.08), ['w', 's']);
+      addPlateau(fx(0.70), fy(0.40), Math.max(4.2, cols * 0.065), Math.max(3.5, rows * 0.08), ['e', 'n']);
+      addOrePatch(fx(0.50), fy(0.50), 3.0, 2100);
+    } else if (arch === 'twin_mesas') {
+      addPlateau(fx(0.34), fy(0.42), Math.max(6.0, cols * 0.095), Math.max(5.5, rows * 0.14), ['w', 's', 'e']);
+      addPlateau(fx(0.66), fy(0.58), Math.max(6.0, cols * 0.095), Math.max(5.5, rows * 0.14), ['e', 'n', 'w']);
+      addMountain(fx(0.50), fy(0.18), 2.8); addMountain(fx(0.50), fy(0.82), 2.8);
+      addOrePatch(fx(0.50), fy(0.50), 3.5, 2250);
+      addOrePatch(fx(0.34), fy(0.42), 2.6, 1550); addOrePatch(fx(0.66), fy(0.58), 2.6, 1550);
+    } else if (arch === 'king_hill') {
+      addPlateau(fx(0.50), fy(0.50), Math.max(7.5, cols * 0.13), Math.max(6.2, rows * 0.16), ['n', 's', 'e', 'w']);
+      addMountain(fx(0.26), fy(0.28), 2.5); addMountain(fx(0.74), fy(0.72), 2.5);
+      addMountain(fx(0.26), fy(0.72), 2.5); addMountain(fx(0.74), fy(0.28), 2.5);
+      addOrePatch(fx(0.50), fy(0.50), 4.0, 2600);
+    } else if (arch === 'chasm_bridges') {
+      for (let r = 0; r < rows; r++) {
+        const cx = cols * 0.50 + Math.sin(r * 0.13 + ph) * (cols * 0.05);
+        for (let c = 0; c < cols; c++) if (Math.abs(c - cx) <= Math.max(2.2, cols * 0.032)) grid[r][c] = T_CHASM;
+      }
+      addBridgeH(fy(0.20), fx(0.36), fx(0.64), T_BRIDGE);
+      addBridgeH(fy(0.50), fx(0.36), fx(0.64), T_BRIDGE);
+      addBridgeH(fy(0.80), fx(0.36), fx(0.64), T_BRIDGE);
+      addPlateau(fx(0.28), fy(0.50), Math.max(4.0, cols * 0.06), Math.max(4.2, rows * 0.095), ['w', 'n', 's']);
+      addPlateau(fx(0.72), fy(0.50), Math.max(4.0, cols * 0.06), Math.max(4.2, rows * 0.095), ['e', 'n', 's']);
+      addOrePatch(fx(0.35), fy(0.34), 2.8, 1750); addOrePatch(fx(0.65), fy(0.66), 2.8, 1750);
+    } else if (arch === 'corridors') {
+      for (const rf of [0.33, 0.67]) {
+        for (let c = fx(0.24); c <= fx(0.76); c += 3) {
+          if (Math.abs(c - fx(0.50)) < 4) continue;
+          addMountain(c, fy(rf), Math.max(2.0, rows * 0.042));
+        }
+      }
+      addPlateau(fx(0.50), fy(0.50), Math.max(4.5, cols * 0.07), Math.max(3.0, rows * 0.07), ['w', 'e']);
+      paintRoad(fx(0.14), fy(0.18), fx(0.86), fy(0.18));
+      paintRoad(fx(0.14), fy(0.50), fx(0.86), fy(0.50));
+      paintRoad(fx(0.14), fy(0.82), fx(0.86), fy(0.82));
+      addOrePatch(fx(0.50), fy(0.16), 2.8, 1750); addOrePatch(fx(0.50), fy(0.84), 2.8, 1750);
+      addOrePatch(fx(0.50), fy(0.50), 2.8, 2000);
+    } else if (arch === 'four_mesas') {
+      addPlateau(fx(0.32), fy(0.30), Math.max(4.8, cols * 0.075), Math.max(4.0, rows * 0.095), ['s', 'e']);
+      addPlateau(fx(0.68), fy(0.30), Math.max(4.8, cols * 0.075), Math.max(4.0, rows * 0.095), ['s', 'w']);
+      addPlateau(fx(0.32), fy(0.70), Math.max(4.8, cols * 0.075), Math.max(4.0, rows * 0.095), ['n', 'e']);
+      addPlateau(fx(0.68), fy(0.70), Math.max(4.8, cols * 0.075), Math.max(4.0, rows * 0.095), ['n', 'w']);
+      addOrePatch(fx(0.50), fy(0.50), 3.4, 2200);
+      addOrePatch(fx(0.32), fy(0.30), 2.3, 1450); addOrePatch(fx(0.68), fy(0.70), 2.3, 1450);
+    } else if (arch === 'river_ridge') {
+      carveRiverV((r) => cols * 0.50 + Math.sin(r * 0.14 + ph) * (cols * 0.08), Math.max(2.0, cols * 0.03), [fy(0.18), fy(0.50), fy(0.82)], [fy(0.35), fy(0.65)]);
+      addPlateau(fx(0.30), fy(0.24), Math.max(4.2, cols * 0.068), Math.max(3.6, rows * 0.085), ['s', 'w']);
+      addPlateau(fx(0.70), fy(0.76), Math.max(4.2, cols * 0.068), Math.max(3.6, rows * 0.085), ['n', 'e']);
+      addMountain(fx(0.34), fy(0.50), 2.5); addMountain(fx(0.66), fy(0.50), 2.5);
+      addOrePatch(fx(0.30), fy(0.24), 2.6, 1650); addOrePatch(fx(0.70), fy(0.76), 2.6, 1650);
+      addOrePatch(fx(0.50), fy(0.50), 3.0, 1950);
+    } else if (arch === 'wide_river') {
+      carveRiverV((r) => cols * 0.50 + Math.cos(r * 0.10 + ph) * (cols * 0.05), Math.max(3.0, cols * 0.045), [fy(0.10), fy(0.90)], [fy(0.26), fy(0.50), fy(0.74)]);
+      addPlateau(fx(0.28), fy(0.50), Math.max(3.8, cols * 0.058), Math.max(4.2, rows * 0.095), ['w', 'n', 's']);
+      addPlateau(fx(0.72), fy(0.50), Math.max(3.8, cols * 0.058), Math.max(4.2, rows * 0.095), ['e', 'n', 's']);
+      addOrePatch(fx(0.35), fy(0.24), 2.8, 1650); addOrePatch(fx(0.65), fy(0.76), 2.8, 1650);
+    } else if (arch === 'river_delta') {
+      carveRiverV((r) => cols * 0.50 - Math.sin((r / rows) * Math.PI) * (cols * 0.14), Math.max(1.7, cols * 0.024), [fy(0.25), fy(0.50), fy(0.75)], []);
+      carveRiverV((r) => cols * 0.50 + Math.sin((r / rows) * Math.PI) * (cols * 0.14), Math.max(1.7, cols * 0.024), [fy(0.25), fy(0.50), fy(0.75)], []);
+      addOrePatch(fx(0.50), fy(0.50), 4.0, 2500);
+      addMountain(fx(0.22), fy(0.50), 2.3); addMountain(fx(0.78), fy(0.50), 2.3);
+    } else if (arch === 'double_river') {
+      carveRiverV((r) => cols * 0.36 + Math.sin(r * 0.15) * 2.5, Math.max(1.6, cols * 0.022), [fy(0.22), fy(0.64)], [fy(0.42), fy(0.84)]);
+      carveRiverV((r) => cols * 0.64 + Math.cos(r * 0.15) * 2.5, Math.max(1.6, cols * 0.022), [fy(0.36), fy(0.78)], [fy(0.16), fy(0.58)]);
+      addPlateau(fx(0.50), fy(0.50), Math.max(4.0, cols * 0.06), Math.max(4.5, rows * 0.10), ['n', 's']);
+      addOrePatch(fx(0.50), fy(0.50), 3.2, 2200);
+    } else if (arch === 's_river') {
+      carveRiverH((c) => rows * 0.50 + Math.sin((c / cols) * Math.PI * 2) * (rows * 0.22), Math.max(1.8, rows * 0.038), [fx(0.18), fx(0.38), fx(0.62), fx(0.82)], [fx(0.50)]);
+      addPlateau(fx(0.28), fy(0.24), Math.max(4.0, cols * 0.06), Math.max(3.2, rows * 0.075), ['w', 's']);
+      addPlateau(fx(0.72), fy(0.76), Math.max(4.0, cols * 0.06), Math.max(3.2, rows * 0.075), ['e', 'n']);
+      addOrePatch(fx(0.50), fy(0.26), 2.8, 1750); addOrePatch(fx(0.50), fy(0.74), 2.8, 1750);
+    } else if (arch === 'oasis') {
+      for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+        if (Math.hypot((c - cols * 0.5) / (cols * 0.11), (r - rows * 0.5) / (rows * 0.14)) <= 1.0) grid[r][c] = T_WATER;
+      }
+      addPlateau(fx(0.28), fy(0.32), Math.max(4.2, cols * 0.062), Math.max(3.4, rows * 0.078), ['w', 'e', 's']);
+      addPlateau(fx(0.72), fy(0.68), Math.max(4.2, cols * 0.062), Math.max(3.4, rows * 0.078), ['w', 'e', 'n']);
+      addOrePatch(fx(0.50), fy(0.30), 3.0, 1950); addOrePatch(fx(0.50), fy(0.70), 3.0, 1950);
+      addOrePatch(fx(0.34), fy(0.50), 2.8, 1800); addOrePatch(fx(0.66), fy(0.50), 2.8, 1800);
+    } else if (arch === 'open_dunes') {
+      addMountain(fx(0.35), fy(0.35), 2.4); addMountain(fx(0.65), fy(0.65), 2.4);
+      addMountain(fx(0.65), fy(0.35), 2.2); addMountain(fx(0.35), fy(0.65), 2.2);
+      addPlateau(fx(0.50), fy(0.22), Math.max(4.5, cols * 0.07), Math.max(3.0, rows * 0.07), ['w', 'e', 's']);
+      addPlateau(fx(0.50), fy(0.78), Math.max(4.5, cols * 0.07), Math.max(3.0, rows * 0.07), ['w', 'e', 'n']);
+      addOrePatch(fx(0.50), fy(0.50), 3.8, 2250);
+      addOrePatch(fx(0.25), fy(0.50), 2.8, 1650); addOrePatch(fx(0.75), fy(0.50), 2.8, 1650);
+    } else if (arch === 'highway_blitz') {
+      paintRoad(fx(0.10), fy(0.50), fx(0.90), fy(0.50));
+      paintRoad(fx(0.12), fy(0.78), fx(0.88), fy(0.22));
+      paintRoad(fx(0.12), fy(0.22), fx(0.88), fy(0.78));
+      addPlateau(fx(0.50), fy(0.20), Math.max(4.5, cols * 0.07), Math.max(3.0, rows * 0.07), ['w', 'e', 's']);
+      addPlateau(fx(0.50), fy(0.80), Math.max(4.5, cols * 0.07), Math.max(3.0, rows * 0.07), ['w', 'e', 'n']);
+      addMountain(fx(0.28), fy(0.50), 2.0); addMountain(fx(0.72), fy(0.50), 2.0);
+      addOrePatch(fx(0.50), fy(0.50), 3.4, 2100);
+      addOrePatch(fx(0.50), fy(0.20), 2.4, 1550); addOrePatch(fx(0.50), fy(0.80), 2.4, 1550);
+    } else if (arch === 'industrial') {
+      paintRoad(fx(0.10), fy(0.50), fx(0.90), fy(0.50));
+      paintRoad(fx(0.50), fy(0.10), fx(0.50), fy(0.90));
+      paintRoad(fx(0.25), fy(0.25), fx(0.75), fy(0.25));
+      paintRoad(fx(0.25), fy(0.75), fx(0.75), fy(0.75));
+      addMountain(fx(0.36), fy(0.36), 2.2); addMountain(fx(0.64), fy(0.64), 2.2);
+      addMountain(fx(0.64), fy(0.36), 2.2); addMountain(fx(0.36), fy(0.64), 2.2);
+      addOrePatch(fx(0.50), fy(0.50), 3.8, 2350);
+      addOrePatch(fx(0.28), fy(0.50), 2.6, 1650); addOrePatch(fx(0.72), fy(0.50), 2.6, 1650);
+    } else if (arch === 'crater_ring') {
+      // Volcanic impact crater ring with 4 wide breaches and rich crystal core!
+      const rx = cols * 0.24, ry = rows * 0.28;
+      for (let r = 2; r < rows - 2; r++) for (let c = 2; c < cols - 2; c++) {
+        const d = Math.hypot((c - cols * 0.5) / rx, (r - rows * 0.5) / ry);
+        const ang = Math.atan2(r - rows * 0.5, c - cols * 0.5);
+        const isGap = Math.abs(Math.sin(ang * 2)) < 0.28;
+        if (d > 0.78 && d < 1.08 && !isGap) grid[r][c] = T_CLIFF;
+        else if (d >= 1.08 && d < 1.24 && !isGap) grid[r][c] = T_ROCK;
+        else if (d > 0.78 && d < 1.08 && isGap) grid[r][c] = T_RAMP;
+      }
+      addOrePatch(fx(0.50), fy(0.50), 4.4, 2700);
     } else {
-      // MAPA 3: RÍO Y CORDILLERA — Gran río central con 3 vados + puente + pasos de montaña y mesetas
-      carveRiver(
-        (r) => COLS * 0.50 + Math.sin(r * 0.14) * (COLS * 0.08),
-        Math.max(2.0, COLS * 0.03),
-        [fy(0.18), fy(0.50), fy(0.82)],
-        [fy(0.35), fy(0.65)]
-      );
-      addPlateau(fx(0.30), fy(0.24), Math.max(4.2, COLS * 0.068), Math.max(3.6, ROWS * 0.085), ['s', 'w']);
-      addPlateau(fx(0.70), fy(0.76), Math.max(4.2, COLS * 0.068), Math.max(3.6, ROWS * 0.085), ['n', 'e']);
-      addPlateau(fx(0.30), fy(0.72), Math.max(3.8, COLS * 0.06), Math.max(3.2, ROWS * 0.075), ['n', 'e']);
-      addPlateau(fx(0.70), fy(0.28), Math.max(3.8, COLS * 0.06), Math.max(3.2, ROWS * 0.075), ['s', 'w']);
-
-      // Mountain ranges flanking the valley passes
-      addMountain(fx(0.34), fy(0.48), 2.6); addMountain(fx(0.66), fy(0.52), 2.6);
-      addMountain(fx(0.50), fy(0.06), 2.5); addMountain(fx(0.50), fy(0.94), 2.5);
-      addMountain(fx(0.20), fy(0.45), 2.0); addMountain(fx(0.80), fy(0.55), 2.0);
-
-      paintRoad(fx(0.12), fy(0.78), fx(0.50), fy(0.65)); paintRoad(fx(0.50), fy(0.65), fx(0.87), fy(0.20));
-      paintRoad(fx(0.12), fy(0.78), fx(0.14), fy(0.20)); paintRoad(fx(0.14), fy(0.20), fx(0.87), fy(0.20));
-      paintRoad(fx(0.12), fy(0.78), fx(0.86), fy(0.78)); paintRoad(fx(0.86), fy(0.78), fx(0.87), fy(0.20));
-
-      addOrePatch(fx(0.08), fy(0.58), 3.0, 1100); addOrePatch(fx(0.22), fy(0.90), 2.8, 1050);
-      addOrePatch(fx(0.30), fy(0.24), 2.8, 1650); addOrePatch(fx(0.70), fy(0.76), 2.8, 1650);
-      addOrePatch(fx(0.50), fy(0.50), 3.2, 2000);
-      addOrePatch(fx(0.91), fy(0.40), 3.0, 1150); addOrePatch(fx(0.74), fy(0.10), 2.8, 1050);
+      // open_plains (Llanura de Kursk)
+      addPlateau(fx(0.26), fy(0.50), Math.max(4.5, cols * 0.068), Math.max(4.0, rows * 0.095), ['n', 's', 'e', 'w']);
+      addPlateau(fx(0.74), fy(0.50), Math.max(4.5, cols * 0.068), Math.max(4.0, rows * 0.095), ['n', 's', 'e', 'w']);
+      paintRoad(fx(0.12), fy(0.78), fx(0.88), fy(0.22));
+      paintRoad(fx(0.12), fy(0.22), fx(0.88), fy(0.78));
+      addOrePatch(fx(0.50), fy(0.50), 3.6, 2200);
+      addOrePatch(fx(0.50), fy(0.22), 2.8, 1650); addOrePatch(fx(0.50), fy(0.78), 2.8, 1650);
     }
 
-    // Ensure clean flat ground around all 4 player starting corners
+    // Standard perimeter & connecting tactical roads + guaranteed starter ore near all 4 corners!
+    paintRoad(fx(0.13), fy(0.78), fx(0.13), fy(0.22));
+    paintRoad(fx(0.87), fy(0.78), fx(0.87), fy(0.22));
+
     const corners = [
-      { hq: [6, ROWS - 10],         dirX: 1,  dirY: -1, shipCol: Math.round(COLS * 0.34), shipRow: ROWS - 10 }, // P0: SW
-      { hq: [COLS - 10, 6],         dirX: -1, dirY: 1,  shipCol: Math.round(COLS * 0.64), shipRow: 8         }, // P1: NE
-      { hq: [6, 6],                 dirX: 1,  dirY: 1,  shipCol: Math.round(COLS * 0.34), shipRow: 8         }, // P2: NW
-      { hq: [COLS - 10, ROWS - 10], dirX: -1, dirY: -1, shipCol: Math.round(COLS * 0.64), shipRow: ROWS - 10 }  // P3: SE
+      { hq: [6, rows - 10],         dirX: 1,  dirY: -1 }, // P0: SW
+      { hq: [cols - 10, 6],         dirX: -1, dirY: 1  }, // P1: NE
+      { hq: [6, 6],                 dirX: 1,  dirY: 1  }, // P2: NW
+      { hq: [cols - 10, rows - 10], dirX: -1, dirY: -1 }  // P3: SE
     ];
     for (const cfg of corners) {
       const [hc, hr] = cfg.hq;
       for (let r = hr - 5; r <= hr + 7; r++) for (let c = hc - 5; c <= hc + 8; c++) {
-        if (r >= 1 && r < ROWS - 1 && c >= 1 && c < COLS - 1) {
-          if (grid[r][c] === T_ROCK || grid[r][c] === T_CLIFF || grid[r][c] === T_CHASM) grid[r][c] = T_DIRT;
+        if (r >= 1 && r < rows - 1 && c >= 1 && c < cols - 1) {
+          if (grid[r][c] === T_ROCK || grid[r][c] === T_CLIFF || grid[r][c] === T_CHASM || grid[r][c] === T_WATER) grid[r][c] = T_DIRT;
         }
       }
+      // Guarantee rich accessible crystal fields right beside every starting base!
+      addOrePatch(Math.max(3, Math.min(cols - 4, hc + cfg.dirX * 8)), Math.max(3, Math.min(rows - 4, hr - cfg.dirY * 3)), 2.9, 1250);
+      addOrePatch(Math.max(3, Math.min(cols - 4, hc - cfg.dirX * 1)), Math.max(3, Math.min(rows - 4, hr + cfg.dirY * 8)), 2.8, 1150);
     }
 
-    // Configure 2, 3 or 4 players in the corners!
+    return { grid, ore, mapDef, corners };
+  }
+
+  function createInitialState() {
+    nextId = 1;
+    const szCfg = MAP_SIZES[selectedMapSize] || MAP_SIZES.M;
+    COLS = szCfg.cols;
+    ROWS = szCfg.rows;
+    WORLD_W = COLS * TILE;
+    WORLD_H = ROWS * TILE;
+
+    const topo = generateMapTopology(selectedMapId, COLS, ROWS);
+    const { grid, ore, mapDef, corners } = topo;
+    const occupied = Array.from({ length: ROWS }, () => new Int32Array(COLS));
+    const explored = Array.from({ length: ROWS }, () => new Uint8Array(COLS));
+    const visible = Array.from({ length: ROWS }, () => new Uint8Array(COLS));
+
     const playerFactions = [];
     const playerColors = [];
     const credits = [];
@@ -1377,30 +1711,27 @@
       const pf = p === 0 ? selectedFactionId : (p % 2 === 1 ? oppFac : selectedFactionId);
       playerFactions.push(pf);
       playerColors.push(p === 0 ? FACTIONS[pf].color : (p === 1 ? FACTIONS[pf].color : TEAM_COLORS[p]));
-      credits.push(p === 0 ? 1850 : 2100);
+      credits.push(p === 0 ? selectedStartCredits : Math.round(selectedStartCredits * 1.15));
       powerGen.push(0); powerUse.push(0); lowPower.push(false);
     }
 
     const s = {
-      mapId: selectedMapId,
+      mapId: mapDef.id,
       mapSize: selectedMapSize,
       playerCount: selectedPlayerCount,
       playerFactionId: selectedFactionId,
       playerFactions, playerColors, credits, powerGen, powerUse, lowPower,
-      running: false, paused: false, upgradeOpen: false,
+      running: false, paused: false,
       speedMult: 1, fogEnabled: true, gameOver: false, winner: null, time: 0,
       grid, ore, occupied, explored, visible,
       craters: [], explosions: [], wrecks: [], debris: [], shockwaves: [], coastEdges: [], buildings: [], units: [], projectiles: [], particles: [], beams: [], markers: [],
       queues: { base: null, defense: null, units: null },
       placing: null, mode: 'normal',
-      // 1-Minute Airfield Recon Clock (West = full map satellite; Red = circular spy scan!)
       reconTimer: 0, reconMaxTime: 60, reconReady: false, reconFullMap: false, reconScans: [],
       selectedUnits: new Set(), controlGroups: { 1: new Set(), 2: new Set(), 3: new Set() },
       selectedBuildingId: null, camX: 0, camY: WORLD_H - 720, shake: 0,
       waveNum: 0, nextWaveTime: difficulty === 'hard' ? 32 : 42,
-      activeWaveIds: new Set(), waveRewardPending: false, waveFallbackRewardTime: 0,
-      pickedPerks: [],
-      perks: { energyChain: 0, airBonus: 0, navalAaBonus: 0, buildingHpBonus: 0, powerMult: 1, buildSpeedMult: 1, harvestMult: 1, tankDouble: false, clusterBombs: false, autoRepair: 0 },
+      activeWaveIds: new Set(),
       lastAttackAlert: -12, stats: { enemiesKilled: 0, buildingsBuilt: 0 }
     };
 
@@ -1425,7 +1756,6 @@
           spawnUnit(s, 0, 'abrams', (hc + 6.5) * TILE, (hr - 2.6) * TILE);
         }
       } else {
-        // Rival AI complete fortress (Ground + Airfield + AA + Naval on Bay!)
         placeBuildingDirect(s, p, 'power', hc, hr + dy * 4);
         placeBuildingDirect(s, p, 'barracks', hc + dx * 4, hr + dy * 3);
         placeBuildingDirect(s, p, 'factory', hc + dx * 2, hr + dy * 5);
@@ -1437,15 +1767,20 @@
         spawnUnit(s, p, pf === 'red_pact' ? 'apocalypse' : 'abrams', (hc + dx * 7) * TILE, (hr + dy * 6) * TILE);
         spawnUnit(s, p, pf === 'red_pact' ? 'rpg_trooper' : 'javelin_trooper', (hc + dx * 6) * TILE, (hr + dy * 6.5) * TILE);
 
-        if (selectedMapId === 'bay') {
-          let sc = cfg.shipCol, sr = cfg.shipRow;
-          for (let off = 0; off < 10; off++) {
-            const tc = sc + dx * off;
-            if (grid[sr]?.[tc] === T_WATER && grid[sr]?.[tc + 2] === T_WATER) { sc = tc; break; }
+        // On all 10 Naval maps, find nearest coastal open water to deploy AI Shipyard + Gunboat!
+        if (mapDef.naval) {
+          let best = null, bestD = 1e9;
+          for (let r = 2; r < ROWS - 4; r += 2) for (let c = 2; c < COLS - 4; c += 2) {
+            if (grid[r][c] === T_WATER && grid[r][c+1] === T_WATER && grid[r][c+2] === T_WATER && grid[r+1][c] === T_WATER && grid[r+1][c+2] === T_WATER && occupied[r][c] === 0) {
+              const d = Math.hypot(c - hc, r - hr);
+              if (d < bestD && d <= Math.max(24, COLS * 0.42)) { bestD = d; best = { c, r }; }
+            }
           }
-          const sy = placeBuildingDirect(s, p, 'shipyard', sc, sr);
-          const ws = findAdjacentWater(s, sy.x, sy.y);
-          spawnUnit(s, p, 'gunboat', ws.x, ws.y);
+          if (best) {
+            const sy = placeBuildingDirect(s, p, 'shipyard', best.c, best.r);
+            const ws = findAdjacentWater(s, sy.x, sy.y);
+            spawnUnit(s, p, 'gunboat', ws.x, ws.y);
+          }
         }
       }
     }
@@ -1460,7 +1795,7 @@
     const def = BUILDINGS[typeId];
     col = Math.max(1, Math.min(COLS - def.w - 1, col));
     row = Math.max(1, Math.min(ROWS - def.h - 1, row));
-    const maxHp = Math.round(def.hp * (faction === PLAYER ? (1 + s.perks.buildingHpBonus) : 1));
+    const maxHp = def.hp;
     const b = {
       id: nextId++, type: typeId, faction, col, row, w: def.w, h: def.h,
       x: (col + def.w / 2) * TILE, y: (row + def.h / 2) * TILE,
@@ -1476,8 +1811,7 @@
 
   function spawnUnit(s, faction, typeId, x, y, opts = {}) {
     const def = UNITS[typeId];
-    const hpMult = (faction === PLAYER && def.layer === 'air') ? (1 + s.perks.airBonus) : 1;
-    const maxHp = Math.round(def.hp * hpMult);
+    const maxHp = def.hp;
     const u = {
       id: nextId++, type: typeId, faction, x, y, vx: 0, vy: 0,
       facingLeft: faction === 1 || faction === 3,
@@ -1518,11 +1852,10 @@
   function recalcPower(s) {
     for (let f = 0; f < s.playerCount; f++) {
       let gen = 0, use = 0;
-      const pMult = f === PLAYER ? s.perks.powerMult : 1.0;
       for (const b of s.buildings) {
         if (b.faction !== f) continue;
         const p = BUILDINGS[b.type].power;
-        if (p > 0) gen += Math.round(p * (b.type === 'power' ? pMult : 1));
+        if (p > 0) gen += p;
         else use += -p;
       }
       const wasLow = s.lowPower[f];
@@ -1664,51 +1997,6 @@
     }
     // Red Pact active spy recon circular scans!
     for (const sc of s.reconScans) reveal(sc.x, sc.y, sc.r / TILE);
-  }
-
-  // =========================================================================
-  // ROGUELIKE DOCTRINE MODAL
-  // =========================================================================
-  function openUpgradeModal() {
-    const s = state; s.upgradeOpen = true; s.waveRewardPending = false; SFX.play('upgrade');
-    const pool = [...TECH_CARDS].sort(() => Math.random() - 0.5).slice(0, 3);
-    const grid = document.getElementById('upgradeCardsGrid'); grid.innerHTML = '';
-    document.getElementById('upgradeModalTitle').textContent = `OLEADA ${s.waveNum} SUPERADA — ELIGE 1 DOCTRINA`;
-
-    for (const card of pool) {
-      const div = document.createElement('div'); div.className = 'tech-card';
-      div.innerHTML = `
-        <div>
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-            <span style="font-size:26px;">${card.icon}</span>
-            <span style="font-size:10px;font-weight:900;background:rgba(245,158,11,0.16);color:#fcd34d;border:1px solid rgba(245,158,11,0.45);padding:2px 7px;border-radius:3px;">${card.tag}</span>
-          </div>
-          <div style="font-weight:900;font-size:14px;color:#fff;">${card.title}</div>
-          <p style="margin:6px 0 0;font-size:12px;color:#cbd5e1;line-height:1.45;">${card.desc}</p>
-        </div>
-        <div style="text-align:center;padding:7px;border-radius:4px;background:rgba(245,158,11,0.2);border:1px solid rgba(245,158,11,0.55);color:#fcd34d;font-weight:900;font-size:11px;letter-spacing:0.08em;">EQUIPAR DOCTRINA</div>
-      `;
-      div.onclick = () => {
-        card.apply(state);
-        state.pickedPerks.push({ icon: card.icon, title: card.title, desc: card.desc });
-        state.upgradeOpen = false;
-        document.getElementById('upgradeModal').classList.add('hidden');
-        renderPerksBar(); syncBuildGrid();
-        showRadio(`${card.icon} Doctrina activada: ${card.title}.`, 'emerald');
-        SFX.play('ready');
-      };
-      grid.appendChild(div);
-    }
-    document.getElementById('upgradeModal').classList.remove('hidden');
-  }
-
-  function renderPerksBar() {
-    const bar = document.getElementById('activePerksBar'); bar.innerHTML = '';
-    for (const p of state.pickedPerks) {
-      const sp = document.createElement('span'); sp.className = 'perk-badge';
-      sp.title = `${p.title}: ${p.desc}`; sp.textContent = `${p.icon} ${p.title}`;
-      bar.appendChild(sp);
-    }
   }
 
   // =========================================================================
@@ -1882,7 +2170,7 @@
 
   function updateGame(dt) {
     const s = state;
-    if (!s || !s.running || s.paused || s.upgradeOpen || s.gameOver) return;
+    if (!s || !s.running || s.paused || s.gameOver) return;
     const sdt = dt * s.speedMult;
     s.time += sdt;
     s.shake = Math.max(0, s.shake - dt * 28);
@@ -1919,7 +2207,7 @@
       if (s.reconScans[i].life <= 0) s.reconScans.splice(i, 1);
     }
 
-    const buildSpeed = (s.lowPower[PLAYER] ? 0.5 : 1.0) * s.perks.buildSpeedMult;
+    const buildSpeed = s.lowPower[PLAYER] ? 0.5 : 1.0;
     for (const qKey of ['base', 'defense']) {
       const q = s.queues[qKey];
       if (q && !q.ready) {
@@ -1988,12 +2276,11 @@
         b.fireCD = Math.max(0, b.fireCD - sdt);
         if (b.fireCD <= 0) {
           const highB = s.grid[b.row]?.[b.col] === T_HIGH ? 1.15 : 1.0;
-          const rngBonus = ((b.faction === PLAYER && def.targets === 'air') ? (1 + s.perks.navalAaBonus) : 1) * highB;
-          const t = findNearestEnemyUnit(s, b.x, b.y, b.faction, def.range * rngBonus, def.targets || 'ground');
+          const t = findNearestEnemyUnit(s, b.x, b.y, b.faction, def.range * highB, def.targets || 'ground');
           if (t) {
             b.angle = Math.atan2(t.y - b.y, t.x - b.x); b.muzzleFlash = 0.1;
             fireWeapon(s, b, t, 'unit', def);
-            b.fireCD = def.fireRate / ((b.faction === PLAYER && def.targets === 'air') ? (1 + s.perks.navalAaBonus) : 1);
+            b.fireCD = def.fireRate;
           }
         }
       }
@@ -2006,7 +2293,6 @@
       u.muzzleFlash = Math.max(0, u.muzzleFlash - sdt); u.stealthReveal = Math.max(0, u.stealthReveal - sdt);
       u.aimTimer = Math.max(0, (u.aimTimer || 0) - sdt);
       u.isMoving = false;
-      if (u.faction === PLAYER && s.perks.autoRepair > 0 && u.hp < u.maxHp) u.hp = Math.min(u.maxHp, u.hp + s.perks.autoRepair * sdt);
       if (def.isHarvester) { updateHarvester(s, u, def, sdt); continue; }
       if (def.layer === 'air') { updateAircraft(s, u, def, sdt); continue; }
 
@@ -2027,7 +2313,7 @@
 
       const curTile = s.grid[Math.floor(u.y / TILE)]?.[Math.floor(u.x / TILE)];
       const highBonus = (def.layer === 'ground' && curTile === T_HIGH) ? 1.15 : 1.0;
-      const effRange = def.range * highBonus * ((u.faction === PLAYER && def.layer === 'naval') ? (1 + s.perks.navalAaBonus) : 1);
+      const effRange = def.range * highBonus;
       let inRange = false;
       if (target) {
         const pad = u.targetType === 'building' ? (BUILDINGS[target.type].w * TILE * 0.45) : UNITS[target.type].radius;
@@ -2040,7 +2326,7 @@
           if (u.fireCD <= 0) {
             u.muzzleFlash = 0.12; u.stealthReveal = 4.0; u.aimTimer = 1.35;
             fireWeapon(s, u, target, u.targetType, def);
-            u.fireCD = def.fireRate / ((u.faction === PLAYER && def.layer === 'naval') ? (1 + s.perks.navalAaBonus) : 1);
+            u.fireCD = def.fireRate;
           }
         } else if (u.repathCD <= 0 && (u.path.length === 0 || u.faction !== PLAYER || !u.attackMoveDest)) {
           u.path = findPath(s, u.x, u.y, target.x, target.y, def.layer, u.faction !== PLAYER);
@@ -2211,7 +2497,6 @@
 
     cleanupDead(s);
     updateAI(s, sdt);
-    if (s.waveRewardPending && (s.activeWaveIds.size === 0 || s.time >= s.waveFallbackRewardTime)) openUpgradeModal();
     if (Math.floor(s.time * 5) !== Math.floor((s.time - sdt) * 5)) updateFog(s);
   }
 
@@ -2243,7 +2528,6 @@
   }
 
   function updateHarvester(s, u, def, dt) {
-    const hMult = u.faction === PLAYER ? s.perks.harvestMult : 1.0;
     const findOre = () => {
       let best = null, bd = 1e9;
       for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) if (s.ore[r][c] > 0) {
@@ -2270,9 +2554,8 @@
       for (let dr = -1; dr <= 1 && !mined; dr++) for (let dc = -1; dc <= 1 && !mined; dc++) {
         const nr = r + dr, nc = c + dc;
         if (nr >= 0 && nr < ROWS && nc >= 0 && nc < COLS && s.ore[nr][nc] > 0) {
-          const amt = Math.min(s.ore[nr][nc], 48 * hMult * dt, def.capacity - u.cargo);
+          const amt = Math.min(s.ore[nr][nc], 48 * dt, def.capacity - u.cargo);
           s.ore[nr][nc] -= amt; u.cargo += amt; mined = true;
-          // Golden crystal digging sparks & dust around active front bucket scoop!
           if (Math.random() < 0.35) {
             const sx = u.x + (u.facingLeft ? -16 : 16), sy = u.y + 4;
             s.particles.push({ x: sx, y: sy, vx: (Math.random()-0.5)*36, vy: -26 - Math.random()*24, gravity: 150, life: 0.42, maxLife: 0.42, size: 3.2, color: '#facc15' });
@@ -2283,15 +2566,13 @@
     } else if (u.harvestState === 'returnRef') {
       const ref = findRef(); if (!ref) return;
       if (Math.hypot(ref.x - u.x, ref.y - u.y) < 92) {
-        // Enter 1.65s hydraulic tipping dump animation right at the Refinery dock!
         u.harvestState = 'dumping';
         u.dumpTimer = 1.65;
         u.path = [];
-        u.facingLeft = ref.x > u.x; // Back dump bed facing refinery!
+        u.facingLeft = ref.x > u.x;
       } else if (u.path.length === 0 && u.repathCD <= 0) { u.path = findPath(s, u.x, u.y, ref.x, ref.y + 42, 'ground', false); u.repathCD = 1.0; }
     } else if (u.harvestState === 'dumping') {
       u.dumpTimer -= dt;
-      // Pouring stream of golden mineral chunks out the tilted dump bed!
       if (Math.random() < 0.55) {
         const bx = u.x + (u.facingLeft ? 18 : -18), by = u.y - 2;
         s.particles.push({ x: bx + (Math.random()-0.5)*8, y: by, vx: (u.facingLeft ? 22 : -22) + (Math.random()-0.5)*14, vy: -12 + Math.random()*14, gravity: 180, life: 0.38, maxLife: 0.38, size: 3.6, color: '#fbbf24' });
@@ -2311,7 +2592,7 @@
       else {
         u.angle = turnAngle(u.angle, Math.atan2(dy, dx), 7.5 * dt);
         if (Math.abs(dx) > 2) u.facingLeft = dx < 0;
-        moveUnitSafe(s, u, (dx / dist) * def.speed * hMult * dt, (dy / dist) * def.speed * hMult * dt, 'ground');
+        moveUnitSafe(s, u, (dx / dist) * def.speed * dt, (dy / dist) * def.speed * dt, 'ground');
         u.isMoving = true;
       }
     }
@@ -2427,8 +2708,7 @@
     const sx = shooter.x + (uDef ? Math.cos(ang) * barrelLen : 0);
     const sy = shooter.y - (isAirShooter ? 34 : (shooter.col !== undefined ? 26 : 6)) + (uDef ? Math.sin(ang) * barrelLen * 0.7 : 0);
     const tx = target.x, ty = target.y - (isAirTarget ? 34 : 0);
-    const dmgBoost = (shooter.faction === PLAYER && isAirShooter) ? (1 + s.perks.airBonus) : 1;
-    const baseDmg = def.dmg * dmgBoost;
+    const baseDmg = def.dmg;
 
     if (def.proj === 'tesla' || def.proj === 'prism') {
       SFX.play(def.proj);
@@ -2436,8 +2716,8 @@
       dealDamage(s, target, targetType, baseDmg, def);
       spawnSparks(tx, ty, def.proj === 'tesla' ? '#7dd3fc' : '#fef08a', 12);
 
-      // Prism innate bounce + Roguelike chain bounces!
-      const bounces = (def.proj === 'prism' ? 1 : 0) + (shooter.faction === PLAYER ? s.perks.energyChain : 0);
+      // Prism innate refraction bounce
+      const bounces = def.proj === 'prism' ? 1 : 0;
       if (bounces > 0) {
         const hit = new Set([target.id]); let px = tx, py = ty;
         for (let b = 0; b < bounces; b++) {
@@ -2462,21 +2742,17 @@
 
     SFX.play(def.proj);
     const speeds = { bullet: 600, rocket: 340, sam: 460, air_missile: 440, shell: 430, artillery: 280, bomb: 210, torpedo: 250 };
-    const shots = (shooter.faction === PLAYER && (shooter.type === 'apocalypse' || shooter.type === 'abrams') && s.perks.tankDouble) ? 2 : 1;
-    for (let k = 0; k < shots; k++) {
-      const sp = shots > 1 ? (k === 0 ? -7 : 7) : 0;
-      s.projectiles.push({
-        x: sx + sp, y: sy + sp,
-        tx: tx + (def.proj === 'artillery' ? (Math.random()-0.5)*20 : sp*0.5),
-        ty: ty + (def.proj === 'artillery' ? (Math.random()-0.5)*20 : sp*0.5),
-        targetId: target.id, targetType, faction: shooter.faction,
-        homing: ['sam', 'air_missile', 'rocket'].includes(def.proj) && isAirTarget,
-        hitAir: isAirTarget,
-        dmg: shots > 1 ? baseDmg * 0.8 : baseDmg, splash: def.splash || 0,
-        antiInf: def.antiInf || 1, antiArmor: def.antiArmor || 1,
-        type: def.proj, speed: speeds[def.proj] || 400
-      });
-    }
+    s.projectiles.push({
+      x: sx, y: sy,
+      tx: tx + (def.proj === 'artillery' ? (Math.random()-0.5)*20 : 0),
+      ty: ty + (def.proj === 'artillery' ? (Math.random()-0.5)*20 : 0),
+      targetId: target.id, targetType, faction: shooter.faction,
+      homing: ['sam', 'air_missile', 'rocket'].includes(def.proj) && isAirTarget,
+      hitAir: isAirTarget,
+      dmg: baseDmg, splash: def.splash || 0,
+      antiInf: def.antiInf || 1, antiArmor: def.antiArmor || 1,
+      type: def.proj, speed: speeds[def.proj] || 400
+    });
   }
 
   function spawnSparks(x, y, color, count) {
@@ -2494,13 +2770,6 @@
       spawnExplosion(p.tx, p.ty, big ? 1.25 : 0.72, !p.hitAir && (big || p.type === 'shell'), p.hitAir, { isAir: p.hitAir, debris: big ? 5 : 0 });
       if (big) {
         SFX.play('explosion'); s.shake = Math.max(s.shake, 5.5);
-        if (p.faction === PLAYER && s.perks.clusterBombs) {
-          for (let k = 0; k < 3; k++) {
-            const a = (Math.PI * 2 * k) / 3 + Math.random(), cx = gx + Math.cos(a) * 48, cy = gy + Math.sin(a) * 48;
-            applySplashDamage(s, cx, cy, 44, p.dmg * 0.5, p, p.faction, false);
-            spawnExplosion(cx, cy, 0.72, true, false, { delay: 0.08 * k });
-          }
-        }
       }
     } else {
       const tgt = p.targetType === 'unit' ? s.units.find(u => u.id === p.targetId) : s.buildings.find(b => b.id === p.targetId);
@@ -2677,8 +2946,6 @@
       }
     }
 
-    s.waveRewardPending = true;
-    s.waveFallbackRewardTime = s.time + 50;
     const msg = hasAir && hasNaval ? `🚨 Oleada ${wave}: ¡Ataque combinado por TIERRA, AIRE y MAR! Prepara antiaéreos.`
               : hasAir ? `✈ ¡ALERTA AÉREA! Oleada ${wave} con cazas enemigos en camino.`
               : `🚨 Oleada ${wave} enemiga detectada en el radar.`;
@@ -3368,17 +3635,19 @@
 
   function renderMinimap(s, vw, vh) {
     const mw = miniCanvas.width, mh = miniCanvas.height, sx = mw / COLS, sy = mh / ROWS;
-    miniCtx.fillStyle = '#33281d'; miniCtx.fillRect(0, 0, mw, mh);
+    const biome = BIOMES[getMapDef(s.mapId).biome] || BIOMES.temperate;
+    miniCtx.fillStyle = biome.miniLand; miniCtx.fillRect(0, 0, mw, mh);
     for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) {
       if (s.fogEnabled && !s.explored[r][c]) { miniCtx.fillStyle = '#080b0f'; miniCtx.fillRect(c * sx, r * sy, Math.ceil(sx), Math.ceil(sy)); continue; }
       const t = s.grid[r][c];
-      if (t === T_WATER) miniCtx.fillStyle = '#0c4a6e';
-      else if (t === T_FORD) miniCtx.fillStyle = '#38bdf8';
-      else if (t === T_HIGH) miniCtx.fillStyle = '#5c6648';
-      else if (t === T_RAMP) miniCtx.fillStyle = '#8b7e66';
-      else if (t === T_CLIFF) miniCtx.fillStyle = '#3b322b';
-      else if (t === T_CHASM) miniCtx.fillStyle = '#0c2924';
-      else if (t === T_BRIDGE) miniCtx.fillStyle = '#94a3b8';
+      if (t === T_WATER) miniCtx.fillStyle = biome.miniWater;
+      else if (t === T_FORD) miniCtx.fillStyle = biome.miniFord;
+      else if (t === T_HIGH) miniCtx.fillStyle = biome.miniHigh;
+      else if (t === T_RAMP) miniCtx.fillStyle = '#a3957a';
+      else if (t === T_CLIFF) miniCtx.fillStyle = biome.miniCliff;
+      else if (t === T_CHASM) miniCtx.fillStyle = '#0c1d1e';
+      else if (t === T_BRIDGE) miniCtx.fillStyle = '#cbd5e1';
+      else if (t === T_ROAD) miniCtx.fillStyle = biome.miniRoad;
       else if (t === T_ROCK) miniCtx.fillStyle = '#6e6256';
       else if (s.ore[r][c] > 0) miniCtx.fillStyle = '#eab308';
       else continue;
@@ -3639,17 +3908,18 @@
       stopBtn.classList.add('hidden');
     } else {
       const fac = FACTIONS[s.playerFactionId];
-      const mapName = s.mapId === 'bay' ? 'Bahía de Hierro' : (s.mapId === 'highway' ? 'Río y Cordillera' : 'Valle de los Riscos');
+      const mapName = getMapDef(s.mapId).name;
       selInfo.innerHTML = `<div class="truncate" style="font-weight:800;color:#f1f5f9;">${fac.name} — ${mapName} [${s.mapSize}] (${s.playerCount}J)</div><div class="truncate" style="color:#94a3b8;font-size:11px;">Arrastra Clic Izq. seleccionar • Clic Der. mover/atacar (aviones despegan al ordenar) • WASD cámara</div>`;
       stopBtn.classList.add('hidden');
     }
     updateModeButtons();
   }
 
-  function showStartMenu() {
+  function showStartMenu(step = 1) {
     if (state) state.paused = true;
-    document.getElementById('modalTitle').textContent = 'IRON VOLT: OPERACIONES TÁCTICAS';
-    document.getElementById('modalSubtitle').textContent = 'Mapas S/M/L • Costas Orgánicas • Aeródromos 4 Plazas • Reconocimiento Aéreo 1:00';
+    document.getElementById('modalTitle').textContent = 'IRON VOLT: GUERRA FRÍA';
+    document.getElementById('modalSubtitle').textContent = 'Estrategia clásica pura por Tierra, Aire y Mar • 30 Mapas Únicos • Tamaños S / M / L';
+    setWizardStep(step);
     document.getElementById('modalOverlay').classList.remove('hidden');
   }
 
@@ -3659,21 +3929,11 @@
     document.getElementById('modalTitle').textContent = victory ? '🏆 ¡VICTORIA TOTAL!' : '💀 DERROTA — BASE CAÍDA';
     document.getElementById('modalSubtitle').textContent = victory ? 'Has dominado tierra, mar y aire destruyendo todos los Centros de Mando rivales.' : 'Las fuerzas enemigas han destruido tu Centro de Mando.';
     SFX.play(victory ? 'ready' : 'explosion');
-    const savedBody = document.getElementById('modalBody').innerHTML;
-    document.getElementById('modalBody').innerHTML = `
-      <div class="grid-3">
-        <div class="stat-box"><div style="color:#94a3b8;font-size:11px;">Duración</div><div class="mono" style="font-size:20px;font-weight:900;color:#fbbf24;">${mins}:${secs}</div></div>
-        <div class="stat-box"><div style="color:#94a3b8;font-size:11px;">Enemigos abatidos</div><div class="mono" style="font-size:20px;font-weight:900;color:#34d399;">${state.stats.enemiesKilled}</div></div>
-        <div class="stat-box"><div style="color:#94a3b8;font-size:11px;">Doctrinas</div><div class="mono" style="font-size:20px;font-weight:900;color:#38bdf8;">${state.pickedPerks.length}</div></div>
-      </div>
-      <div style="display:flex;justify-content:flex-end;gap:10px;padding-top:6px;">
-        <button id="btnBackMenu" class="metal-btn" style="padding:10px 16px;">Cambiar Mapa / Bandos</button>
-        <button id="btnRestartGame" class="primary-btn">JUGAR OTRA PARTIDA ↻</button>
-      </div>
-    `;
+    document.getElementById('endStatTime').textContent = `${mins}:${secs}`;
+    document.getElementById('endStatKills').textContent = String(state.stats.enemiesKilled);
+    document.getElementById('endStatBuilt').textContent = String(state.stats.buildingsBuilt);
+    setWizardStep('end');
     document.getElementById('modalOverlay').classList.remove('hidden');
-    document.getElementById('btnRestartGame').onclick = () => { document.getElementById('modalBody').innerHTML = savedBody; wireModalButtons(); startNewGame(); };
-    document.getElementById('btnBackMenu').onclick = () => { document.getElementById('modalBody').innerHTML = savedBody; wireModalButtons(); showStartMenu(); };
   }
 
   // =========================================================================
@@ -3698,7 +3958,7 @@
     }
   });
   canvas.addEventListener('mousedown', e => {
-    if (!state || !state.running || state.gameOver || state.upgradeOpen) return;
+    if (!state || !state.running || state.gameOver) return;
     SFX.init();
     const r = canvas.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top;
     mouse.wx = mouse.x + state.camX; mouse.wy = mouse.y + state.camY;
@@ -3852,7 +4112,7 @@
 
   window.addEventListener('keydown', e => {
     keys[e.code] = true;
-    if (!state || !state.running || state.gameOver || state.upgradeOpen) return;
+    if (!state || !state.running || state.gameOver) return;
     if (e.code === 'Space') { e.preventDefault(); togglePause(); }
     else if (e.code === 'KeyH') centerOnHQ();
     else if (e.code === 'KeyE') selectAllCombatUnits();
@@ -3887,28 +4147,218 @@
     }
   }
 
+  // =========================================================================
+  // 3-SCREEN START WIZARD & 30-MAP LIVE TOPOGRAPHY PREVIEW
+  // =========================================================================
+  function setWizardStep(step) {
+    wizardStep = step;
+    const isEnd = step === 'end';
+    document.getElementById('step1Pane').classList.toggle('hidden', step !== 1);
+    document.getElementById('step2Pane').classList.toggle('hidden', step !== 2);
+    document.getElementById('step3Pane').classList.toggle('hidden', step !== 3);
+    document.getElementById('endGamePane').classList.toggle('hidden', !isEnd);
+    document.getElementById('wizardStepsBar').classList.toggle('hidden', isEnd);
+
+    // Compact or hide cover hero on Step 3 so all 30 maps & live tactical preview fit comfortably on any screen!
+    const hero = document.getElementById('coverHeroWrap');
+    if (hero) {
+      hero.classList.toggle('hidden', step === 3);
+      hero.style.height = step === 2 ? '116px' : '';
+    }
+
+    for (let i = 1; i <= 3; i++) {
+      const tab = document.getElementById(`stepTab${i}`);
+      if (!tab) continue;
+      tab.classList.toggle('active', step === i);
+      tab.classList.toggle('done', typeof step === 'number' && i < step);
+    }
+
+    if (step === 2) {
+      const sum = document.getElementById('step2FactionSummary');
+      if (sum) {
+        const isRed = selectedFactionId === 'red_pact';
+        sum.textContent = isRed ? '🔴 Pacto Rojo (Este)' : '🔵 Alianza Occidental';
+        sum.style.color = isRed ? '#f87171' : '#7dd3fc';
+      }
+    }
+    if (step === 3) {
+      renderMapList();
+      renderMapPreview(selectedMapId);
+    }
+  }
+
+  function getFilteredMaps() {
+    const q = (mapSearchQuery || '').trim().toLowerCase();
+    return MAP_CATALOG.filter(m => {
+      let catOk = true;
+      if (mapFilterCat === 'naval') catOk = !!m.naval;
+      else if (mapFilterCat === 'arctic') catOk = m.biome === 'arctic';
+      else if (mapFilterCat === 'desert') catOk = m.biome === 'desert' || m.cat === 'desert';
+      else if (mapFilterCat !== 'all') catOk = m.cat === mapFilterCat;
+      if (!catOk) return false;
+      if (!q) return true;
+      return m.name.toLowerCase().includes(q) || m.desc.toLowerCase().includes(q) || m.tags.some(t => t.toLowerCase().includes(q));
+    });
+  }
+
+  function renderMapList() {
+    const list = document.getElementById('mapListContainer');
+    if (!list) return;
+    list.innerHTML = '';
+    const maps = getFilteredMaps();
+    if (maps.length === 0) {
+      const empty = document.createElement('div');
+      empty.style.cssText = 'padding:18px;text-align:center;color:#94a3b8;font-size:12px;';
+      empty.textContent = 'No hay mapas que coincidan con ese filtro.';
+      list.appendChild(empty);
+      return;
+    }
+    for (const m of maps) {
+      const b = BIOMES[m.biome] || BIOMES.temperate;
+      const btn = document.createElement('button');
+      btn.className = 'map-item' + (m.id === selectedMapId ? ' active' : '');
+      const idx = MAP_CATALOG.indexOf(m) + 1;
+      btn.innerHTML = `
+        <div style="min-width:0;">
+          <div style="font-weight:800;font-size:12.5px;color:${m.id === selectedMapId ? '#fde68a' : '#f1f5f9'};" class="truncate">${b.icon} ${String(idx).padStart(2, '0')}. ${m.name}</div>
+          <div style="font-size:10.5px;color:#94a3b8;margin-top:2px;" class="truncate">${m.tags.join(' • ')}</div>
+        </div>
+        <span class="map-tag" style="color:${m.naval ? '#7dd3fc' : '#cbd5e1'};">${b.name}</span>
+      `;
+      btn.onclick = () => {
+        selectedMapId = m.id;
+        renderMapList();
+        renderMapPreview(m.id);
+      };
+      list.appendChild(btn);
+    }
+  }
+
+  function renderMapPreview(mapId) {
+    const m = getMapDef(mapId);
+    const b = BIOMES[m.biome] || BIOMES.temperate;
+    const nameEl = document.getElementById('previewMapName');
+    const biomeEl = document.getElementById('previewBiomeBadge');
+    const descEl = document.getElementById('previewMapDesc');
+    const tagsEl = document.getElementById('previewMapTags');
+    const sumEl = document.getElementById('previewSetupSummary');
+    if (nameEl) nameEl.textContent = `${b.icon} ${m.name}`;
+    if (biomeEl) biomeEl.textContent = `Bioma: ${b.name}`;
+    if (descEl) descEl.textContent = m.desc;
+    if (tagsEl) {
+      tagsEl.innerHTML = m.tags.map(t => `<span class="map-tag" style="color:#e2e8f0;">${t}</span>`).join('');
+    }
+    if (sumEl) {
+      const fac = FACTIONS[selectedFactionId];
+      sumEl.textContent = `${fac.short} • ${selectedPlayerCount} Bandos • Mapa ${selectedMapSize} • ${difficulty === 'hard' ? 'Veterano' : 'Normal'} • $${selectedStartCredits}`;
+    }
+
+    const prevCanvas = document.getElementById('mapPreviewCanvas');
+    if (!prevCanvas || !prevCanvas.getContext) return;
+    const pctx = prevCanvas.getContext('2d');
+    if (!pctx || !pctx.fillRect) return;
+    const pw = prevCanvas.width, ph = prevCanvas.height;
+    const pc = 60, pr = 38;
+    const topo = generateMapTopology(m.id, pc, pr);
+    const sx = pw / pc, sy = ph / pr;
+
+    pctx.fillStyle = b.miniLand;
+    pctx.fillRect(0, 0, pw, ph);
+    for (let r = 0; r < pr; r++) for (let c = 0; c < pc; c++) {
+      const t = topo.grid[r][c];
+      if (t === T_WATER) pctx.fillStyle = b.miniWater;
+      else if (t === T_FORD) pctx.fillStyle = b.miniFord;
+      else if (t === T_HIGH) pctx.fillStyle = b.miniHigh;
+      else if (t === T_RAMP) pctx.fillStyle = '#a3957a';
+      else if (t === T_CLIFF) pctx.fillStyle = b.miniCliff;
+      else if (t === T_CHASM) pctx.fillStyle = '#091416';
+      else if (t === T_BRIDGE) pctx.fillStyle = '#e2e8f0';
+      else if (t === T_ROAD) pctx.fillStyle = b.miniRoad;
+      else if (t === T_ROCK) pctx.fillStyle = '#6e6256';
+      else if (topo.ore[r][c] > 0) pctx.fillStyle = '#facc15';
+      else continue;
+      pctx.fillRect(c * sx, r * sy, Math.ceil(sx), Math.ceil(sy));
+    }
+    // Draw starting base markers for selected player count (P1..P4)
+    const oppFac = selectedFactionId === 'red_pact' ? 'west_alliance' : 'red_pact';
+    for (let p = 0; p < selectedPlayerCount; p++) {
+      const [hc, hr] = topo.corners[p].hq;
+      const pf = p === 0 ? selectedFactionId : (p % 2 === 1 ? oppFac : selectedFactionId);
+      const col = p === 0 ? FACTIONS[pf].color : (p === 1 ? FACTIONS[pf].color : TEAM_COLORS[p]);
+      const bx = (hc + 1.5) * sx, by = (hr + 1.5) * sy;
+      pctx.fillStyle = col;
+      pctx.beginPath(); pctx.arc(bx, by, 5.5, 0, Math.PI * 2); pctx.fill();
+      pctx.strokeStyle = '#fff'; pctx.lineWidth = 1.5; pctx.stroke();
+    }
+  }
+
   function wireModalButtons() {
     const pRed = document.getElementById('pickRed'), pWest = document.getElementById('pickWest');
-    const mBay = document.getElementById('pickMapBay'), mCan = document.getElementById('pickMapCanyon'), mHwy = document.getElementById('pickMapHighway');
     const szS = document.getElementById('sizeS'), szM = document.getElementById('sizeM'), szL = document.getElementById('sizeL');
     const pl2 = document.getElementById('pl2'), pl3 = document.getElementById('pl3'), pl4 = document.getElementById('pl4');
     const dNorm = document.getElementById('diffNormal'), dHard = document.getElementById('diffHard');
+    const cStd = document.getElementById('credStd'), cFast = document.getElementById('credFast'), cRich = document.getElementById('credRich');
 
     const syncPickUI = () => {
       if (pRed) { pRed.classList.toggle('sel-red', selectedFactionId === 'red_pact'); pWest.classList.toggle('sel-west', selectedFactionId === 'west_alliance'); }
-      if (mBay) { mBay.classList.toggle('sel-map', selectedMapId === 'bay'); mCan.classList.toggle('sel-map', selectedMapId === 'canyon'); mHwy.classList.toggle('sel-map', selectedMapId === 'highway'); }
       if (szS) { szS.classList.toggle('active', selectedMapSize === 'S'); szM.classList.toggle('active', selectedMapSize === 'M'); szL.classList.toggle('active', selectedMapSize === 'L'); }
       if (pl2) { pl2.classList.toggle('active', selectedPlayerCount === 2); pl3.classList.toggle('active', selectedPlayerCount === 3); pl4.classList.toggle('active', selectedPlayerCount === 4); }
       if (dNorm) { dNorm.classList.toggle('active', difficulty === 'normal'); dHard.classList.toggle('active', difficulty === 'hard'); }
+      if (cStd) { cStd.classList.toggle('active', selectedStartCredits === 2000); cFast.classList.toggle('active', selectedStartCredits === 4000); cRich.classList.toggle('active', selectedStartCredits === 8000); }
     };
+
     if (pRed) { pRed.onclick = () => { selectedFactionId = 'red_pact'; syncPickUI(); }; pWest.onclick = () => { selectedFactionId = 'west_alliance'; syncPickUI(); }; }
-    if (mBay) { mBay.onclick = () => { selectedMapId = 'bay'; syncPickUI(); }; mCan.onclick = () => { selectedMapId = 'canyon'; syncPickUI(); }; mHwy.onclick = () => { selectedMapId = 'highway'; syncPickUI(); }; }
     if (szS) { szS.onclick = () => { selectedMapSize = 'S'; syncPickUI(); }; szM.onclick = () => { selectedMapSize = 'M'; syncPickUI(); }; szL.onclick = () => { selectedMapSize = 'L'; syncPickUI(); }; }
     if (pl2) { pl2.onclick = () => { selectedPlayerCount = 2; syncPickUI(); }; pl3.onclick = () => { selectedPlayerCount = 3; syncPickUI(); }; pl4.onclick = () => { selectedPlayerCount = 4; syncPickUI(); }; }
     if (dNorm) { dNorm.onclick = () => { difficulty = 'normal'; syncPickUI(); }; dHard.onclick = () => { difficulty = 'hard'; syncPickUI(); }; }
+    if (cStd) { cStd.onclick = () => { selectedStartCredits = 2000; syncPickUI(); }; cFast.onclick = () => { selectedStartCredits = 4000; syncPickUI(); }; cRich.onclick = () => { selectedStartCredits = 8000; syncPickUI(); }; }
+
+    // Wizard navigation buttons & step tabs
+    document.getElementById('stepTab1').onclick = () => setWizardStep(1);
+    document.getElementById('stepTab2').onclick = () => setWizardStep(2);
+    document.getElementById('stepTab3').onclick = () => setWizardStep(3);
+    document.getElementById('btnToStep2').onclick = () => setWizardStep(2);
+    document.getElementById('btnChangeFactionQuick').onclick = () => setWizardStep(1);
+    document.getElementById('btnBackToStep1').onclick = () => setWizardStep(1);
+    document.getElementById('btnToStep3').onclick = () => setWizardStep(3);
+    document.getElementById('btnBackToStep2').onclick = () => setWizardStep(2);
+
+    // Map category filters, search & random button
+    document.querySelectorAll('.filter-chip[data-cat]').forEach(btn => {
+      btn.onclick = () => {
+        mapFilterCat = btn.dataset.cat;
+        document.querySelectorAll('.filter-chip[data-cat]').forEach(b => b.classList.toggle('active', b.dataset.cat === mapFilterCat));
+        const filtered = getFilteredMaps();
+        if (filtered.length > 0 && !filtered.some(m => m.id === selectedMapId)) selectedMapId = filtered[0].id;
+        renderMapList();
+        renderMapPreview(selectedMapId);
+      };
+    });
+    const searchEl = document.getElementById('mapSearchInput');
+    if (searchEl) {
+      searchEl.oninput = () => {
+        mapSearchQuery = searchEl.value || '';
+        renderMapList();
+      };
+    }
+    const randBtn = document.getElementById('btnRandomMap');
+    if (randBtn) {
+      randBtn.onclick = () => {
+        const pool = getFilteredMaps();
+        const src = pool.length > 0 ? pool : MAP_CATALOG;
+        const pick = src[Math.floor(Math.random() * src.length)];
+        selectedMapId = pick.id;
+        renderMapList();
+        renderMapPreview(selectedMapId);
+      };
+    }
+
+    document.getElementById('btnStartGame').onclick = startNewGame;
+    document.getElementById('btnRestartGame').onclick = startNewGame;
+    document.getElementById('btnBackMenu').onclick = () => showStartMenu(1);
+
     syncPickUI();
-    const startBtn = document.getElementById('btnStartGame');
-    if (startBtn) startBtn.onclick = startNewGame;
+    setWizardStep(1);
   }
 
   function startNewGame() {
@@ -3916,17 +4366,17 @@
     state = createInitialState(); state.running = true;
     document.getElementById('factionDot').style.background = FACTIONS[state.playerFactionId].color;
     document.getElementById('modalOverlay').classList.add('hidden');
-    document.getElementById('upgradeModal').classList.add('hidden');
     document.getElementById('pausedBadge').classList.add('hidden');
     document.getElementById('btnPause').textContent = '⏸ Pausa';
     document.getElementById('btnPause').classList.remove('active');
-    renderPerksBar(); resizeCanvas(); centerOnHQ(); renderBuildGrid(true); updatePlacementUI(); updateHUD();
-    showRadio(`Comandante, sector [${state.mapSize}] listo (${state.playerCount} bandos). Construye un Aeródromo para activar el reconocimiento de 1:00.`, 'amber');
+    resizeCanvas(); centerOnHQ(); renderBuildGrid(true); updatePlacementUI(); updateHUD();
+    const mDef = getMapDef(state.mapId);
+    showRadio(`Comandante, operación iniciada en ${mDef.name} [${state.mapSize}] (${state.playerCount} bandos). Construye un Aeródromo para activar el reconocimiento de 1:00.`, 'amber');
     SFX.play('ready');
   }
 
   wireModalButtons();
-  document.getElementById('btnPause').onclick = () => { if (state?.running && !state.upgradeOpen) togglePause(); };
+  document.getElementById('btnPause').onclick = () => { if (state?.running) togglePause(); };
   document.getElementById('btnSpeed').onclick = () => {
     if (!state) return; state.speedMult = state.speedMult === 1 ? 1.75 : 1;
     document.getElementById('btnSpeed').textContent = state.speedMult === 1 ? '1x' : '1.75x';
@@ -3946,7 +4396,7 @@
     if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {});
     else document.exitFullscreen?.().catch(() => {});
   };
-  document.getElementById('btnMenu').onclick = () => { if (state?.running) showStartMenu(); };
+  document.getElementById('btnMenu').onclick = () => { if (state?.running) showStartMenu(1); };
   document.getElementById('btnSelectArmy').onclick = () => { if (state) selectAllCombatUnits(); };
   document.getElementById('btnStopUnits').onclick = () => { if (state) stopSelectedUnits(); };
   document.getElementById('btnRepair').onclick = () => { if (!state) return; state.placing = null; state.mode = state.mode === 'repair' ? 'normal' : 'repair'; updatePlacementUI(); updateModeButtons(); };
@@ -3980,14 +4430,12 @@
     const dt = Math.min(0.05, (now - lastTime) / 1000);
     lastTime = now;
     if (state && state.running) {
-      if (!state.upgradeOpen) {
-        const pan = 580 * dt;
-        if (keys['KeyW'] || keys['ArrowUp']) state.camY -= pan;
-        if (keys['KeyS'] || keys['ArrowDown']) state.camY += pan;
-        if (keys['KeyA'] || keys['ArrowLeft']) state.camX -= pan;
-        if (keys['KeyD'] || keys['ArrowRight']) state.camX += pan;
-        clampCamera();
-      }
+      const pan = 580 * dt;
+      if (keys['KeyW'] || keys['ArrowUp']) state.camY -= pan;
+      if (keys['KeyS'] || keys['ArrowDown']) state.camY += pan;
+      if (keys['KeyA'] || keys['ArrowLeft']) state.camX -= pan;
+      if (keys['KeyD'] || keys['ArrowRight']) state.camX += pan;
+      clampCamera();
       updateGame(dt);
       render();
       hudTick += dt;

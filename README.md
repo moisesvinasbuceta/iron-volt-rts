@@ -1,8 +1,16 @@
-# IRON VOLT: Guerra Fría — Operaciones Tácticas (v0.8)
+# IRON VOLT: Guerra Fría — Edición Clásica (v0.9)
 
-Juego de estrategia en tiempo real (**RTS clásico + Defensa de Torres + Mejoras Roguelike**) en HTML5, inspirado en *Command & Conquer: Red Alert* con **figuras militares 3D fotorrealistas en 8 direcciones**, edificios anclados al terreno con sombra de contacto isométrica, infantería con ciclo natural de 4 fotogramas de marcha, helicópteros con hélices giratorias reales, costas orgánicas suaves y mapas **S / M / L**.
+Juego de estrategia en tiempo real (**RTS clásico puro**, inspirado en *Command & Conquer: Red Alert*) en HTML5 con **30 mapas tácticos únicos en 5 biomas**, flujo de menú por pantallas, **figuras militares 3D fotorrealistas en 8 direcciones**, edificios anclados al terreno, infantería animada en 4 fotogramas y helicópteros con hélices giratorias reales por **tierra, aire y mar** para **2 a 4 jugadores**.
 
 👉 **Jugar Demo En Vivo:** https://moisesvinasbuceta.github.io/iron-volt-rts/
+
+## Novedades de la v0.9 — *RTS Clásico y 30 Teatros de Operaciones*
+- **Modo RTS Clásico puro (sin cartas ni premios aleatorios):** eliminados por completo los avisos roguelike de mejoras entre oleadas para ofrecer partidas ininterrumpidas y fieles a *Red Alert*.
+- **Menú inicial paso a paso en 3 pantallas:**
+  1. **Civilización:** elección inmersiva entre **Pacto Rojo (Este)** y **Alianza Occidental**.
+  2. **Escaramuza:** configuración de bandos (2–4), tamaño (**S / M / L**), dificultad IA y **fondos iniciales (\$2.000 / \$4.000 / \$8.000)**.
+  3. **Teatro de Guerra (30 Mapas):** explorador con filtros por categoría/bioma, buscador, selector al azar y **previsualización topográfica en vivo** del mapa y posiciones de base antes de desplegar.
+- **30 mapas únicos en 5 biomas visuales** (*Templado, Ártico, Desierto, Volcánico y Otoñal*), incluyendo 10 escenarios navales (*Bahía de Hierro, Estrecho de Crimea, Archipiélago Báltico, Fiordo de Murmansk, Canal de Suez, Atolón del Pacífico…*), 8 de montaña/riscos (*Paso de los Cárpatos, Meseta de los Urales, Garganta de Hierro, Cráter de Tunguska…*), 6 de ríos/puentes (*Puentes del Rin, Delta del Volga, Cruce del Danubio, Vados del Dniéper…*) y 6 de desierto/llanura (*Oasis de El Alamein, Autopista de Fulda, Complejo Pripyat, Llanura de Kursk…*).
 
 ## Novedades de la v0.8 — *Acabado Realista*
 - **Edificios anclados al terreno (adiós efecto flotante):** lecho de tierra compactada/grava que funde el cemento con el terreno, sombra proyectada isométrica y sombra de contacto pegada al zócalo en rombo (y olas animadas alrededor del Astillero Naval), eliminando los recuadros planos flotantes.
