@@ -227,9 +227,11 @@
       <div class="top-bar-row">
         <div class="bar-pill">
           <span id="factionDot" class="dot" style="background:#ef4444"></span>
-          <span style="font-weight:900;color:#fbbf24;letter-spacing:0.06em;">IRON VOLT <span style="font-size:10px;color:#94a3b8">v0.5</span></span>
+          <span style="font-weight:900;color:#fbbf24;letter-spacing:0.06em;">IRON VOLT <span style="font-size:10px;color:#94a3b8">v0.7</span></span>
           <span style="color:#475569">|</span>
           <span id="waveTimerLabel" class="mono" style="color:#fda4af;font-weight:700;">Oleada 1 en 0:42</span>
+          <span style="color:#475569">|</span>
+          <span id="reconTopLabel" class="mono" style="color:#7dd3fc;font-weight:800;" title="Construye un Aeródromo para iniciar el reloj de reconocimiento de 1:00">🛰 Aeródromo: --:--</span>
         </div>
 
         <div class="bar-pill" style="gap:4px;padding:4px 6px;">
@@ -293,9 +295,9 @@
         <div class="cover-hero">
           <img id="coverHeroImg" src="assets/cover.jpg" alt="IRON VOLT Key Art" />
           <div class="cover-hero-overlay">
-            <div style="font-size:11px;font-weight:900;letter-spacing:0.14em;color:#fbbf24;text-transform:uppercase;text-shadow:0 2px 6px #000;">Edición Realismo Táctico v0.6 • Tierra, Aire y Mar</div>
+            <div style="font-size:11px;font-weight:900;letter-spacing:0.14em;color:#fbbf24;text-transform:uppercase;text-shadow:0 2px 6px #000;">Edición Operaciones Tácticas v0.7 • Mapas S / M / L</div>
             <h1 id="modalTitle" style="margin:2px 0 0;font-size:26px;font-weight:900;color:#fff;letter-spacing:0.05em;text-shadow:0 3px 12px rgba(0,0,0,0.9);">IRON VOLT: GUERRA FRÍA</h1>
-            <p id="modalSubtitle" style="margin:2px 0 0;font-size:12px;color:#e2e8f0;text-shadow:0 1px 6px #000;">Figuras 3D Realistas en 8 Direcciones • Océano Real • Explosiones Cinematográficas y Restos Ardientes</p>
+            <p id="modalSubtitle" style="margin:2px 0 0;font-size:12px;color:#e2e8f0;text-shadow:0 1px 6px #000;">Aeródromos de 4 Plazas • Infantería y Recolector Animados • Costas Orgánicas, Ríos, Riscos y Mesetas</p>
           </div>
         </div>
 
@@ -308,47 +310,53 @@
                 <img id="thumbCmdRed" class="cmd-mini" src="assets/cmd_red.jpg" alt="General Rojo" />
                 <div>
                   <div style="font-weight:900;color:#f87171;font-size:13px;">🔴 PACTO ROJO (ESTE)</div>
-                  <p style="margin:3px 0 0;font-size:11px;color:#cbd5e1;line-height:1.35;"><b>Tanque Apocalipsis</b>, <b>Bobina Tesla</b>, Flak AA, Katyusha, <b>Caza MiG</b>, <b>Dirigible Kirov</b> y <b>Submarino Tifón</b>.</p>
+                  <p style="margin:3px 0 0;font-size:11px;color:#cbd5e1;line-height:1.35;"><b>Apocalipsis</b>, <b>Tesla</b>, Flak AA, Katyusha, <b>MiG-29</b>, <b>Kirov</b>, <b>Submarino</b> • Aeródromo: <b>Escáner Circular cada 1:00</b>.</p>
                 </div>
               </div>
               <div id="pickWest" class="pick-card" style="display:flex;gap:10px;align-items:flex-start;">
                 <img id="thumbCmdWest" class="cmd-mini" src="assets/cmd_west.jpg" alt="Comandante Occidente" />
                 <div>
                   <div style="font-weight:900;color:#7dd3fc;font-size:13px;">🔵 ALIANZA OCCIDENTAL</div>
-                  <p style="margin:3px 0 0;font-size:11px;color:#cbd5e1;line-height:1.35;"><b>Tanque Abrams</b>, <b>Torre Prisma</b>, Misiles SAM, Tanque Prisma, <b>Apache</b>, <b>Caza Furtivo</b> y <b>Destructor Aegis</b>.</p>
+                  <p style="margin:3px 0 0;font-size:11px;color:#cbd5e1;line-height:1.35;"><b>Abrams</b>, <b>Prisma</b>, Misiles SAM, <b>Apache</b>, <b>Furtivo</b>, <b>Destructor Aegis</b> • Aeródromo: <b>Satélite Mapa Total en 1:00</b>.</p>
                 </div>
               </div>
             </div>
           </div>
 
-          <!-- 2. MAPS (3 MAPS INCLUDING NAVAL SEA!) -->
+          <!-- 2. MAPS (3 MAPS WITH SMOOTH COASTS, RIVERS, CLIFFS & MOUNTAINS) -->
           <div>
-            <div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.08em;color:#94a3b8;margin-bottom:6px;">2. Elige el Mapa:</div>
+            <div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.08em;color:#94a3b8;margin-bottom:6px;">2. Elige el Teatro de Operaciones:</div>
             <div class="grid-3">
               <div id="pickMapBay" class="pick-card sel-map">
                 <div style="font-weight:900;color:#38bdf8;font-size:12.5px;">🌊 Bahía de Hierro</div>
-                <p style="margin:3px 0 0;font-size:11px;color:#cbd5e1;line-height:1.3;">Mar central con <b>Astilleros, Barcos y Submarinos</b> + 2 puentes costeros + isla mineral.</p>
+                <p style="margin:3px 0 0;font-size:11px;color:#cbd5e1;line-height:1.3;">Mar central con costas naturales, <b>Astilleros y Barcos</b>, isla mineral, ríos tributarios, vados y mesetas elevadas.</p>
               </div>
               <div id="pickMapCanyon" class="pick-card">
-                <div style="font-weight:900;color:#fcd34d;font-size:12.5px;">🌉 Cañón Tóxico</div>
-                <p style="margin:3px 0 0;font-size:11px;color:#cbd5e1;line-height:1.3;">3 puentes metálicos defensivos sobre barranco radiactivo. Ideal para torres y cazas.</p>
+                <div style="font-weight:900;color:#fcd34d;font-size:12.5px;">🏔 Valle de los Riscos</div>
+                <p style="margin:3px 0 0;font-size:11px;color:#cbd5e1;line-height:1.3;">Río sinuoso con puentes y <b>vados de cruce</b>, <b>desniveles con rampas</b> (+alcance en altura) y cordilleras.</p>
               </div>
               <div id="pickMapHighway" class="pick-card">
-                <div style="font-weight:900;color:#fb923c;font-size:12.5px;">🛣 Autopista Quebrada</div>
-                <p style="margin:3px 0 0;font-size:11px;color:#cbd5e1;line-height:1.3;">Ruinas abiertas, flanqueos rápidos de blindados y gran cráter central de cristal.</p>
+                <div style="font-weight:900;color:#fb923c;font-size:12.5px;">🛤 Río y Cordillera</div>
+                <p style="margin:3px 0 0;font-size:11px;color:#cbd5e1;line-height:1.3;">Gran río central con 3 vados y puente de acero, pasos entre montañas, riscos y mesetas estratégicas.</p>
               </div>
             </div>
           </div>
 
-          <!-- 3. PLAYERS & DIFFICULTY -->
-          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;background:#0f141c;border:1px solid #2b3545;padding:9px 12px;border-radius:5px;">
-            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-              <span style="color:#94a3b8;font-weight:800;font-size:11.5px;">Jugadores:</span>
-              <button id="pl2" class="metal-btn active">2 (1v1)</button>
-              <button id="pl3" class="metal-btn">3 Bandos</button>
-              <button id="pl4" class="metal-btn">4 Guerra Total</button>
+          <!-- 3. MAP SIZE (S/M/L), PLAYERS & DIFFICULTY -->
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;background:#0f141c;border:1px solid #2b3545;padding:9px 12px;border-radius:5px;">
+            <div style="display:flex;align-items:center;gap:5px;">
+              <span style="color:#94a3b8;font-weight:800;font-size:11.5px;">Mapa:</span>
+              <button id="sizeS" class="metal-btn" title="60x38 — Escaramuza rápida">S</button>
+              <button id="sizeM" class="metal-btn active" title="84x54 — Frente táctico">M</button>
+              <button id="sizeL" class="metal-btn" title="112x72 — Guerra a gran escala">L</button>
             </div>
-            <div style="display:flex;align-items:center;gap:6px;">
+            <div style="display:flex;align-items:center;gap:5px;">
+              <span style="color:#94a3b8;font-weight:800;font-size:11.5px;">Bandos:</span>
+              <button id="pl2" class="metal-btn active">2 (1v1)</button>
+              <button id="pl3" class="metal-btn">3</button>
+              <button id="pl4" class="metal-btn">4 Total</button>
+            </div>
+            <div style="display:flex;align-items:center;gap:5px;">
               <span style="color:#94a3b8;font-weight:800;font-size:11.5px;">IA:</span>
               <button id="diffNormal" class="metal-btn active">Normal</button>
               <button id="diffHard" class="metal-btn">Veterano</button>
@@ -356,8 +364,8 @@
           </div>
 
           <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
-            <div style="font-size:11px;color:#94a3b8;max-width:440px;line-height:1.35;">
-              <b>Controles:</b> Arrastra Clic Izq. seleccionar • Clic Der. mover/atacar • <b>Ctrl+1/2/3</b> grupos • <b>WASD / Minimapa</b> cámara • <b>Espacio</b> Pausa • Construye el <b>Astillero</b> sobre el mar costero.
+            <div style="font-size:11px;color:#94a3b8;max-width:460px;line-height:1.35;">
+              <b>Claves Tácticas:</b> Cada <b>Aeródromo</b> aloja hasta <b>4 aviones</b> (despegan al atacar y regresan a recargar) y activa el <b>Reloj de Reconocimiento (1:00)</b>. Las colinas dan <b>+15 % de alcance</b>.
             </div>
             <button id="btnStartGame" class="primary-btn">DESPLEGAR BASE ▶</button>
           </div>
@@ -398,7 +406,7 @@
     <div class="side-box" style="background:#141922;display:flex;gap:5px;padding:7px 8px;">
       <button id="btnRepair" class="metal-btn" style="flex:1;" title="Reparar edificio aliado">🔧 Reparar</button>
       <button id="btnSell" class="metal-btn" style="flex:1;color:#fcd34d;" title="Vender edificio (+50%)">💰 Vender</button>
-      <button id="btnSuperweapon" disabled class="metal-btn" style="flex:1;color:#7dd3fc;" title="Requiere Laboratorio Tech: Ataque Nuclear / Pulso">☢ Pulso</button>
+      <button id="btnRecon" disabled class="metal-btn" style="flex:1.15;color:#7dd3fc;" title="Requiere Aeródromo: Reconocimiento Aéreo / Satélite (1:00)">🛰 Recon</button>
     </div>
 
     <div class="tabs-row">
@@ -420,16 +428,21 @@
 <script>
 (() => {
   // =========================================================================
-  // IRON VOLT v0.5 — Guerra Fría Total (Pacto Rojo vs Occidente)
-  // Sprites Isométricos 3/4 • Tierra + Aire + Mar • Explosiones & Cráteres Reales • 2-4 Jugadores
+  // IRON VOLT v0.7 — Operaciones Tácticas (Mapas S/M/L, Aeródromos 4 plazas, Costas Orgánicas)
   // =========================================================================
   const TILE = 40;
-  const COLS = 60;
-  const ROWS = 38;
-  const WORLD_W = COLS * TILE;
-  const WORLD_H = ROWS * TILE;
+  const MAP_SIZES = {
+    S: { cols: 60, rows: 38, label: 'S (Pequeño)' },
+    M: { cols: 84, rows: 54, label: 'M (Mediano)' },
+    L: { cols: 112, rows: 72, label: 'L (Grande)' }
+  };
+  let COLS = 84;
+  let ROWS = 54;
+  let WORLD_W = COLS * TILE;
+  let WORLD_H = ROWS * TILE;
 
   const T_DIRT = 0, T_ROAD = 1, T_CHASM = 2, T_ROCK = 3, T_BRIDGE = 4, T_WATER = 5;
+  const T_FORD = 6, T_HIGH = 7, T_CLIFF = 8, T_RAMP = 9;
   const PLAYER = 0;
 
   const TEAM_COLORS = ['#ef4444', '#38bdf8', '#facc15', '#22c55e'];
@@ -478,7 +491,6 @@
   // Resolve full 360-degree 8-way heading (E, SE, S, SW, W, NW, N, NE) from 5 pre-rendered views + horizontal mirror
   function resolveDirectionalSprite(baseName, angle) {
     const oct = ((Math.round(angle / (Math.PI / 4)) % 8) + 8) % 8;
-    // 0:E, 1:SE, 2:S, 3:SW, 4:W, 5:NW, 6:N, 7:NE
     switch (oct) {
       case 0: return { key: `${baseName}_e`, flip: false };
       case 1: return { key: `${baseName}_se`, flip: false };
@@ -510,18 +522,23 @@
       'hq', 'power', 'refinery', 'barracks', 'factory', 'tech', 'airfield', 'shipyard',
       'wall', 'pillbox', 'flak_aa', 'sam_site', 'tesla', 'prism_tower',
       'ore', 'rock', 'wreck_burn', 'crater_real',
-      'conscript', 'ranger', 'rocket',
+      'mountain_peak', 'cliff_ridge', 'crag_spires',
+      'harvester_mine', 'harvester_dump',
+      'conscript_f0', 'conscript_f1', 'conscript_f2',
+      'ranger_f0', 'ranger_f1', 'ranger_f2',
+      'rocket_f0', 'rocket_f1', 'rocket_f2',
       'fx_real_0', 'fx_real_1', 'fx_real_2', 'fx_real_3', 'fx_real_4', 'fx_real_5',
       'fx_water_0', 'fx_water_1', 'fx_flak_real'
     ];
     for (const base of DIR_BASES) {
       for (const d of DIR_KEYS) pngs.push(`${base}_${d}`);
     }
+    const terrainDeps = new Set(['rock', 'wreck_burn', 'mountain_peak', 'cliff_ridge', 'crag_spires']);
     for (const name of pngs) {
       const img = new Image();
       img.onload = () => {
         SPRITES[name] = img;
-        if ((name === 'rock' || name === 'wreck_burn') && state) { terrainCache = buildTerrainCache(state); render(); }
+        if (terrainDeps.has(name) && state) { terrainCache = buildTerrainCache(state); render(); }
       };
       img.src = assetSrc(name, 'png');
     }
@@ -543,7 +560,7 @@
       baseBuildings: ['power', 'refinery', 'barracks', 'factory', 'airfield', 'shipyard', 'tech'],
       defenses: ['wall', 'pillbox', 'flak_aa', 'tesla'],
       units: ['conscript', 'rpg_trooper', 'harvester', 'apocalypse', 'katyusha', 'mig_jet', 'kirov_blimp', 'gunboat', 'submarine'],
-      superweaponName: '☢ Bomba Táctica'
+      reconName: '🛰 Escáner Espía'
     },
     west_alliance: {
       id: 'west_alliance', name: 'Alianza Occidental', short: 'Occidente',
@@ -551,19 +568,19 @@
       baseBuildings: ['power', 'refinery', 'barracks', 'factory', 'airfield', 'shipyard', 'tech'],
       defenses: ['wall', 'pillbox', 'sam_site', 'prism_tower'],
       units: ['ranger', 'javelin_trooper', 'harvester', 'abrams', 'prism_tank', 'apache_heli', 'stealth_jet', 'gunboat', 'destroyer'],
-      superweaponName: '☢ Rayo Orbital'
+      reconName: '🛰 Satélite GPS'
     }
   };
 
   const BUILDINGS = {
     hq: { id: 'hq', name: 'Centro Mando', tab: 'base', sprite: 'hq', w: 3, h: 3, cost: 2200, time: 14, hp: 2200, power: 35, sight: 9.5, spriteScale: 1.18, yOff: -12, desc: 'Núcleo de tu civilización. Si cae, pierdes.' },
     power: { id: 'power', name: 'Reactor Energía', tab: 'base', sprite: 'power', w: 2, h: 2, cost: 300, time: 4.2, hp: 600, power: 75, sight: 5, spriteScale: 1.24, yOff: -10, desc: 'Genera +75 energía. Mantiene Tesla/Prisma y producción al 100%.' },
-    refinery: { id: 'refinery', name: 'Refinería', tab: 'base', sprite: 'refinery', w: 3, h: 2, cost: 650, time: 7.5, hp: 980, power: -15, sight: 6, spriteScale: 1.12, yOff: -16, desc: 'Refina cristal radiactivo (+1 Recolector gratis).' },
-    barracks: { id: 'barracks', name: 'Cuartel', tab: 'base', sprite: 'barracks', w: 2, h: 2, cost: 400, time: 5.0, hp: 760, power: -10, sight: 6, spriteScale: 1.24, yOff: -8, desc: 'Entrena infantería y soldados antitanque/antiaéreos.' },
+    refinery: { id: 'refinery', name: 'Refinería', tab: 'base', sprite: 'refinery', w: 3, h: 2, cost: 650, time: 7.5, hp: 980, power: -15, sight: 6, spriteScale: 1.12, yOff: -16, desc: 'Refina cristal radiactivo (+1 Recolector con volquete gratis).' },
+    barracks: { id: 'barracks', name: 'Cuartel', tab: 'base', sprite: 'barracks', w: 2, h: 2, cost: 400, time: 5.0, hp: 760, power: -10, sight: 6, spriteScale: 1.24, yOff: -8, desc: 'Entrena soldados individuales animados y antitanque/antiaéreos.' },
     factory: { id: 'factory', name: 'Fábrica Guerra', tab: 'base', sprite: 'factory', w: 3, h: 2, cost: 800, time: 8.5, hp: 1200, power: -20, sight: 6, req: 'refinery', spriteScale: 1.16, yOff: -12, desc: 'Produce tanques pesados, artillería y recolectores.' },
-    airfield: { id: 'airfield', name: 'Aeródromo', tab: 'base', sprite: 'airfield', w: 3, h: 2, cost: 850, time: 8.5, hp: 980, power: -25, sight: 9, req: 'factory', spriteScale: 1.18, yOff: -12, desc: 'Despliega Cazas MiG, Kirovs, Helicópteros Apache y Cazas Furtivos.' },
+    airfield: { id: 'airfield', name: 'Aeródromo (4 plazas)', tab: 'base', sprite: 'airfield', w: 4, h: 3, cost: 850, time: 8.5, hp: 1080, power: -25, sight: 9.5, req: 'factory', maxSlots: 4, spriteScale: 1.26, yOff: -8, desc: '4 plazas visibles para aviones (despegan al atacar y regresan a recargar). Activa el reloj de Reconocimiento (1:00).' },
     shipyard: { id: 'shipyard', name: 'Astillero Naval', tab: 'base', sprite: 'shipyard', w: 3, h: 2, cost: 750, time: 7.5, hp: 1100, power: -15, sight: 8, req: 'refinery', navalOnly: true, spriteScale: 1.16, yOff: -12, desc: '¡Se coloca en el MAR costero! Construye Lanchas, Destructores y Submarinos.' },
-    tech: { id: 'tech', name: 'Centro Tech', tab: 'base', sprite: 'tech', w: 2, h: 2, cost: 780, time: 9.0, hp: 820, power: -25, sight: 10.5, req: 'factory', spriteScale: 1.22, yOff: -14, desc: 'Desbloquea Tesla/Prisma, Artillería, Kirov/Furtivo y Superarma.' },
+    tech: { id: 'tech', name: 'Centro Tech', tab: 'base', sprite: 'tech', w: 2, h: 2, cost: 780, time: 9.0, hp: 820, power: -25, sight: 10.5, req: 'factory', spriteScale: 1.22, yOff: -14, desc: 'Desbloquea Tesla/Prisma, Artillería, Kirov/Furtivo y buques pesados.' },
     wall: { id: 'wall', name: 'Muro Acero', tab: 'defense', sprite: 'wall', w: 1, h: 1, cost: 45, time: 1.0, hp: 480, power: 0, sight: 2, spriteScale: 1.22, yOff: -4, desc: 'Frena blindados enemigos y canaliza oleadas.' },
     pillbox: { id: 'pillbox', name: 'Búnker MG', tab: 'defense', sprite: 'pillbox', w: 1, h: 1, cost: 240, time: 3.2, hp: 520, power: -5, sight: 7, range: 235, dmg: 16, fireRate: 0.27, proj: 'bullet', targets: 'ground', antiInf: 1.5, spriteScale: 1.35, yOff: -5, desc: 'Defensa terrestre rápida contra infantería y blindados ligeros.' },
     flak_aa: { id: 'flak_aa', name: 'Cañón Flak AA', tab: 'defense', sprite: 'flak_aa', w: 1, h: 1, cost: 340, time: 4.0, hp: 580, power: -10, sight: 9.5, req: 'barracks', range: 350, dmg: 44, fireRate: 0.58, proj: 'flak', targets: 'air', splash: 55, spriteScale: 1.44, yOff: -10, desc: 'Artillería antiaérea explosiva del Pacto Rojo. Destroza cazas y Apaches.' },
@@ -573,20 +590,20 @@
   };
 
   const UNITS = {
-    conscript: { id: 'conscript', name: 'Conscripto', sprite: 'conscript', producer: 'barracks', layer: 'ground', targets: 'ground', cost: 75, time: 2.0, hp: 90, speed: 70, range: 150, dmg: 12, fireRate: 0.42, radius: 11, sight: 6.5, armor: 'infantry', proj: 'bullet', drawW: 44, desc: 'Escuadrón realista de infantería del Pacto Rojo.' },
-    ranger: { id: 'ranger', name: 'Ranger OTAN', sprite: 'ranger', producer: 'barracks', layer: 'ground', targets: 'ground', cost: 85, time: 2.1, hp: 95, speed: 76, range: 162, dmg: 14, fireRate: 0.4, radius: 11, sight: 7, armor: 'infantry', proj: 'bullet', drawW: 44, desc: 'Escuadrón táctico occidental rápido y preciso.' },
-    rpg_trooper: { id: 'rpg_trooper', name: 'Antitanque RPG', sprite: 'rocket', producer: 'barracks', layer: 'ground', targets: 'both', cost: 145, time: 2.8, hp: 105, speed: 62, range: 220, dmg: 36, fireRate: 1.3, radius: 11, sight: 7.5, armor: 'infantry', proj: 'rocket', antiArmor: 1.4, drawW: 44, desc: 'Equipo lanzacohetes antitanque y antiaéreo (dispara a aviones!).' },
-    javelin_trooper: { id: 'javelin_trooper', name: 'Misil Javelin', sprite: 'rocket', producer: 'barracks', layer: 'ground', targets: 'both', cost: 155, time: 2.8, hp: 100, speed: 66, range: 235, dmg: 40, fireRate: 1.3, radius: 11, sight: 8, armor: 'infantry', proj: 'rocket', antiArmor: 1.4, drawW: 44, desc: 'Equipo guiado antitanque y antiaéreo occidental.' },
-    harvester: { id: 'harvester', name: 'Recolector', sprite: 'harvester_iso', directional: true, producer: 'factory', layer: 'ground', targets: 'none', cost: 550, time: 6.0, hp: 580, speed: 68, range: 0, dmg: 0, fireRate: 1, radius: 17, sight: 6.5, armor: 'heavy', isHarvester: true, capacity: 240, drawW: 62, desc: 'Extrae cristal radiactivo automáticamente.' },
+    conscript: { id: 'conscript', name: 'Conscripto', sprite: 'conscript', walkAnim: true, producer: 'barracks', layer: 'ground', targets: 'ground', cost: 65, time: 1.8, hp: 90, speed: 72, range: 150, dmg: 12, fireRate: 0.42, radius: 10, sight: 6.5, armor: 'infantry', proj: 'bullet', drawW: 36, desc: 'Soldado de infantería del Pacto Rojo.' },
+    ranger: { id: 'ranger', name: 'Ranger OTAN', sprite: 'ranger', walkAnim: true, producer: 'barracks', layer: 'ground', targets: 'ground', cost: 75, time: 1.9, hp: 95, speed: 78, range: 162, dmg: 14, fireRate: 0.4, radius: 10, sight: 7, armor: 'infantry', proj: 'bullet', drawW: 36, desc: 'Soldado táctico occidental rápido y preciso.' },
+    rpg_trooper: { id: 'rpg_trooper', name: 'Antitanque RPG', sprite: 'rocket', walkAnim: true, producer: 'barracks', layer: 'ground', targets: 'both', cost: 135, time: 2.6, hp: 105, speed: 64, range: 220, dmg: 36, fireRate: 1.3, radius: 10, sight: 7.5, armor: 'infantry', proj: 'rocket', antiArmor: 1.4, drawW: 37, desc: 'Soldado lanzacohetes antitanque y antiaéreo.' },
+    javelin_trooper: { id: 'javelin_trooper', name: 'Misil Javelin', sprite: 'rocket', walkAnim: true, producer: 'barracks', layer: 'ground', targets: 'both', cost: 145, time: 2.6, hp: 100, speed: 68, range: 235, dmg: 40, fireRate: 1.3, radius: 10, sight: 8, armor: 'infantry', proj: 'rocket', antiArmor: 1.4, drawW: 37, desc: 'Especialista guiado antitanque y antiaéreo occidental.' },
+    harvester: { id: 'harvester', name: 'Recolector', sprite: 'harvester_iso', directional: true, producer: 'factory', layer: 'ground', targets: 'none', cost: 550, time: 6.0, hp: 580, speed: 68, range: 0, dmg: 0, fireRate: 1, radius: 17, sight: 6.5, armor: 'heavy', isHarvester: true, capacity: 240, drawW: 62, desc: 'Excava cristal con su pala y levanta el volquete en la Refinería.' },
     apocalypse: { id: 'apocalypse', name: 'Tanque Apocalipsis', sprite: 'apocalypse', directional: true, producer: 'factory', layer: 'ground', targets: 'ground', cost: 540, time: 6.8, hp: 620, speed: 58, range: 215, dmg: 68, fireRate: 1.48, radius: 18, sight: 7.5, armor: 'heavy', proj: 'shell', splash: 26, drawW: 68, desc: 'Coloso soviético doble cañón. Imparable en línea frontal.' },
     abrams: { id: 'abrams', name: 'Tanque Abrams', sprite: 'abrams', directional: true, producer: 'factory', layer: 'ground', targets: 'ground', cost: 450, time: 5.8, hp: 460, speed: 84, range: 225, dmg: 52, fireRate: 1.22, radius: 17, sight: 8, armor: 'heavy', proj: 'shell', splash: 22, drawW: 66, desc: 'Tanque occidental ágil y preciso para ataques rápidos.' },
     katyusha: { id: 'katyusha', name: 'Artillería Katyusha', sprite: 'katyusha', directional: true, producer: 'factory', req: 'tech', layer: 'ground', targets: 'ground', cost: 560, time: 7.2, hp: 260, speed: 58, range: 365, dmg: 96, fireRate: 2.7, radius: 16, sight: 8, armor: 'light', proj: 'artillery', splash: 62, drawW: 62, desc: 'Lanzacohetes de largo alcance. Deja cráteres en torres enemigas.' },
     prism_tank: { id: 'prism_tank', name: 'Tanque Prisma', sprite: 'prism_tank', directional: true, producer: 'factory', req: 'tech', layer: 'ground', targets: 'ground', cost: 620, time: 7.4, hp: 310, speed: 74, range: 300, dmg: 92, fireRate: 1.75, radius: 17, sight: 8.5, armor: 'light', proj: 'prism', drawW: 64, desc: 'Cañón láser móvil de largo alcance que refracta a objetivos cercanos.' },
-    // AIRCRAFT (8-way directional)
-    mig_jet: { id: 'mig_jet', name: 'Caza MiG-29', sprite: 'mig_jet', directional: true, producer: 'airfield', layer: 'air', targets: 'both', cost: 580, time: 6.2, hp: 250, speed: 175, range: 235, dmg: 56, fireRate: 1.25, radius: 17, sight: 11, armor: 'air', proj: 'air_missile', splash: 36, drawW: 72, desc: 'Caza supersónico del Pacto Rojo. Vuela sobre mar y muros.' },
-    kirov_blimp: { id: 'kirov_blimp', name: 'Dirigible Kirov', sprite: 'kirov_blimp', directional: true, producer: 'airfield', req: 'tech', layer: 'air', targets: 'ground', cost: 920, time: 9.8, hp: 1150, speed: 54, range: 110, dmg: 175, fireRate: 2.2, radius: 24, sight: 9.5, armor: 'air', proj: 'bomb', splash: 78, drawW: 92, desc: '¡Kirov reportando! Fortaleza aérea acorazada que arrasa bases enteras.' },
-    apache_heli: { id: 'apache_heli', name: 'Helicóptero Apache', sprite: 'apache_heli', directional: true, producer: 'airfield', layer: 'air', targets: 'both', cost: 540, time: 5.8, hp: 295, speed: 138, range: 225, dmg: 36, fireRate: 0.62, radius: 17, sight: 10.5, armor: 'air', proj: 'rocket', splash: 26, drawW: 70, desc: 'Helicóptero occidental artillado. Caza tanques y helicópteros.' },
-    stealth_jet: { id: 'stealth_jet', name: 'Caza Furtivo', sprite: 'stealth_jet', directional: true, producer: 'airfield', req: 'tech', layer: 'air', targets: 'both', cost: 740, time: 7.4, hp: 275, speed: 195, range: 265, dmg: 88, fireRate: 1.5, radius: 18, sight: 12, armor: 'air', proj: 'air_missile', splash: 48, drawW: 74, desc: 'Ataque aéreo quirúrgico de altísima velocidad.' },
+    // AIRCRAFT (occupy 1 of 4 visible Airfield pads; takeoff on attack, return to rearm!)
+    mig_jet: { id: 'mig_jet', name: 'Caza MiG-29', sprite: 'mig_jet', directional: true, producer: 'airfield', layer: 'air', targets: 'both', cost: 580, time: 6.2, hp: 265, speed: 185, range: 240, dmg: 64, fireRate: 0.72, maxAmmo: 4, radius: 17, sight: 11, armor: 'air', proj: 'air_missile', splash: 38, drawW: 64, desc: 'Despega desde tu Aeródromo (4 misiles). Regresa a aterrizar para recargar.' },
+    kirov_blimp: { id: 'kirov_blimp', name: 'Dirigible Kirov', sprite: 'kirov_blimp', directional: true, producer: 'airfield', req: 'tech', layer: 'air', targets: 'ground', cost: 920, time: 9.8, hp: 1200, speed: 58, range: 115, dmg: 185, fireRate: 1.8, maxAmmo: 6, radius: 24, sight: 9.5, armor: 'air', proj: 'bomb', splash: 82, drawW: 84, desc: '¡Kirov reportando! Bombardero acorazado de 6 bombas pesadas.' },
+    apache_heli: { id: 'apache_heli', name: 'Helicóptero Apache', sprite: 'apache_heli', directional: true, producer: 'airfield', layer: 'air', targets: 'both', cost: 540, time: 5.8, hp: 310, speed: 145, range: 230, dmg: 38, fireRate: 0.52, maxAmmo: 8, radius: 17, sight: 10.5, armor: 'air', proj: 'rocket', splash: 26, drawW: 62, desc: 'Despega desde tu Aeródromo (8 cohetes Hellfire). Regresa a recargar.' },
+    stealth_jet: { id: 'stealth_jet', name: 'Caza Furtivo', sprite: 'stealth_jet', directional: true, producer: 'airfield', req: 'tech', layer: 'air', targets: 'both', cost: 740, time: 7.4, hp: 290, speed: 205, range: 265, dmg: 110, fireRate: 0.85, maxAmmo: 3, radius: 18, sight: 12, armor: 'air', proj: 'air_missile', splash: 52, drawW: 66, desc: 'Ataque quirúrgico furtivo de 3 misiles pesados desde el Aeródromo.' },
     // NAVAL WARSHIPS (8-way directional)
     gunboat: { id: 'gunboat', name: 'Lancha Misilera', sprite: 'gunboat', directional: true, producer: 'shipyard', layer: 'naval', targets: 'both', cost: 380, time: 4.8, hp: 360, speed: 92, range: 250, dmg: 34, fireRate: 0.9, radius: 19, sight: 9.5, armor: 'heavy', proj: 'rocket', splash: 24, drawW: 74, desc: 'Buque rápido costero. Ataca barcos, costas y aeronaves.' },
     destroyer: { id: 'destroyer', name: 'Destructor Aegis', sprite: 'destroyer', directional: true, producer: 'shipyard', req: 'tech', layer: 'naval', targets: 'both', cost: 740, time: 7.8, hp: 820, speed: 68, range: 355, dmg: 78, fireRate: 1.55, radius: 24, sight: 11, armor: 'heavy', proj: 'artillery', splash: 54, drawW: 94, desc: 'Buque de guerra occidental con artillería naval pesada y misiles AA.' },
@@ -693,12 +710,11 @@
       } else if (type === 'flak') { this.noise(0.16, 480, 0.11); }
       else if (type === 'rocket' || type === 'sam' || type === 'air_missile' || type === 'torpedo') { this.noise(0.20, 950, 0.075); }
       else if (type === 'explosion') { this.noise(0.42, 220, 0.19); }
-      else if (type === 'superweapon') {
-        this.noise(1.0, 170, 0.28);
+      else if (type === 'recon') {
         const o = ctx.createOscillator(), g = ctx.createGain();
-        o.type = 'sawtooth'; o.frequency.setValueAtTime(480, now); o.frequency.exponentialRampToValueAtTime(28, now + 0.92);
-        g.gain.setValueAtTime(0.2, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.96);
-        o.connect(g); g.connect(ctx.destination); o.start(now); o.stop(now + 0.98);
+        o.type = 'sine'; o.frequency.setValueAtTime(880, now); o.frequency.exponentialRampToValueAtTime(1320, now + 0.16);
+        g.gain.setValueAtTime(0.11, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.34);
+        o.connect(g); g.connect(ctx.destination); o.start(now); o.stop(now + 0.36);
       } else if (type === 'ready' || type === 'place' || type === 'upgrade') {
         const o = ctx.createOscillator(), g = ctx.createGain();
         o.type = 'sine'; o.frequency.setValueAtTime(type === 'upgrade' ? 440 : type === 'ready' ? 520 : 280, now);
@@ -775,10 +791,28 @@
   const miniCtx = miniCanvas.getContext('2d');
 
   let terrainCache = null, state = null;
-  let selectedFactionId = 'red_pact', selectedMapId = 'bay', selectedPlayerCount = 2, difficulty = 'normal';
+  let selectedFactionId = 'red_pact', selectedMapId = 'bay', selectedMapSize = 'M', selectedPlayerCount = 2, difficulty = 'normal';
   let activeTab = 'base', builtTabKey = null, keys = {};
   let mouse = { x: 0, y: 0, wx: 0, wy: 0, down: false, dragStartX: 0, dragStartY: 0, dragging: false };
   let radioTimeout = null, lastTime = performance.now(), minimapDragging = false, nextId = 1;
+
+  // Deterministic 2D smooth value noise for truly organic coastlines (zero blocky tiles!)
+  function hash2D(ix, iy) {
+    let n = Math.imul(ix, 374761393) + Math.imul(iy, 668265263);
+    n = (n ^ (n >>> 13)) * 1274126177;
+    return ((n ^ (n >>> 16)) >>> 0) / 4294967295;
+  }
+  function valueNoise2D(x, y) {
+    const ix = Math.floor(x), iy = Math.floor(y);
+    const fx = x - ix, fy = y - iy;
+    const ux = fx * fx * (3 - 2 * fx), uy = fy * fy * (3 - 2 * fy);
+    const a = hash2D(ix, iy), b = hash2D(ix + 1, iy);
+    const c = hash2D(ix, iy + 1), d = hash2D(ix + 1, iy + 1);
+    return a + (b - a) * ux + (c - a) * uy + (a - b - c + d) * ux * uy;
+  }
+  function fbm2D(x, y) {
+    return valueNoise2D(x, y) * 0.62 + valueNoise2D(x * 2.13 + 7.1, y * 2.13 + 3.4) * 0.28 + valueNoise2D(x * 4.3 + 19.2, y * 4.3 + 11.7) * 0.10;
+  }
 
   function buildTerrainCache(s) {
     if (typeof document.createElement !== 'function') return null;
@@ -787,103 +821,224 @@
     const octx = off.getContext('2d');
     if (!octx || !octx.fillRect) return null;
 
-    // 1. Realistic war-torn European battlefield terrain
+    // 1. Realistic war-torn European battlefield ground base
     if (SPRITES.terrain) {
       const tileSz = 320;
       for (let ty = 0; ty < WORLD_H; ty += tileSz)
         for (let tx = 0; tx < WORLD_W; tx += tileSz)
           octx.drawImage(SPRITES.terrain, tx, ty, tileSz, tileSz);
-      octx.fillStyle = s.mapId === 'bay' ? 'rgba(14, 18, 20, 0.14)' : 'rgba(18, 14, 10, 0.18)';
+      octx.fillStyle = s.mapId === 'bay' ? 'rgba(14, 18, 20, 0.12)' : 'rgba(18, 15, 11, 0.15)';
       octx.fillRect(0, 0, WORLD_W, WORLD_H);
     } else {
       octx.fillStyle = '#473c30'; octx.fillRect(0, 0, WORLD_W, WORLD_H);
     }
 
-    let seed = 2026;
+    let seed = 2027;
     const rand = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
-    const isWaterOrBridge = (r, c) => { const t = s.grid[r]?.[c]; return t === T_WATER || t === T_BRIDGE; };
 
-    // 2. Photorealistic Atlantic ocean texture (world-space seamless UVs) + depth shading
-    const coastEdges = [];
+    // 2. Elevated Highland Plateaus (T_HIGH), Steep Cliff Escarpments (T_CLIFF) & Sloped Ramps (T_RAMP)
     for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) {
       const x = c * TILE, y = r * TILE, t = s.grid[r][c];
-      if (t === T_WATER || (t === T_BRIDGE && s.mapId === 'bay')) {
-        if (SPRITES.water_real && SPRITES.water_real.width) {
-          const wt = SPRITES.water_real;
-          const tw = wt.naturalWidth || wt.width, th = wt.naturalHeight || wt.height;
-          const scale = 320;
-          const u = ((x % scale) / scale) * tw;
-          const v = ((y % scale) / scale) * th;
-          const sw = (TILE / scale) * tw;
-          const sh = (TILE / scale) * th;
-          octx.drawImage(wt, u, v, sw, sh, x, y, TILE, TILE);
-        } else {
-          octx.fillStyle = '#123142';
-          octx.fillRect(x, y, TILE, TILE);
-        }
-        // Depth tint: shallow coastal turquoise-teal near land vs deep dark Atlantic center
-        let near1 = false, near2 = false;
-        for (let dr = -1; dr <= 1 && !near1; dr++) for (let dc = -1; dc <= 1 && !near1; dc++) {
-          if (s.grid[r + dr]?.[c + dc] !== undefined && !isWaterOrBridge(r + dr, c + dc)) near1 = true;
-        }
-        if (!near1) {
-          for (let dr = -2; dr <= 2 && !near2; dr++) for (let dc = -2; dc <= 2 && !near2; dc++) {
-            if (s.grid[r + dr]?.[c + dc] !== undefined && !isWaterOrBridge(r + dr, c + dc)) near2 = true;
-          }
-        }
-        if (near1) {
-          octx.fillStyle = 'rgba(42, 138, 154, 0.22)';
-          octx.fillRect(x, y, TILE, TILE);
-        } else if (!near2) {
-          octx.fillStyle = 'rgba(5, 16, 28, 0.26)';
-          octx.fillRect(x, y, TILE, TILE);
-        }
-      }
-    }
-
-    // 3. Organic contoured sandy/rocky shoreline & wet beach transition (breaks up square tiles!)
-    for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) {
-      if (s.grid[r][c] !== T_WATER) continue;
-      const x = c * TILE, y = r * TILE;
-      const dirs = [
-        { dr: -1, dc: 0, ex: x + TILE * 0.5, ey: y, nx: 0, ny: 1 },
-        { dr: 1, dc: 0, ex: x + TILE * 0.5, ey: y + TILE, nx: 0, ny: -1 },
-        { dr: 0, dc: -1, ex: x, ey: y + TILE * 0.5, nx: 1, ny: 0 },
-        { dr: 0, dc: 1, ex: x + TILE, ey: y + TILE * 0.5, nx: -1, ny: 0 }
-      ];
-      for (const d of dirs) {
-        const nt = s.grid[r + d.dr]?.[c + d.dc];
-        if (nt !== undefined && !isWaterOrBridge(r + d.dr, c + d.dc)) {
-          coastEdges.push({ x: d.ex, y: d.ey, nx: d.nx, ny: d.ny, phase: rand() * Math.PI * 2 });
-          // Soft wet dark shore embankment + pebble beach lobes overlapping boundary
-          for (let k = -1; k <= 1; k++) {
-            const px = d.ex + (d.ny !== 0 ? k * 14 : 0) - d.nx * (4 + rand() * 3);
-            const py = d.ey + (d.nx !== 0 ? k * 14 : 0) - d.ny * (4 + rand() * 3);
-            const rad = 12 + rand() * 6;
-            // Subtle shadow into shallow water
-            octx.fillStyle = 'rgba(8, 22, 30, 0.36)';
-            octx.beginPath(); octx.arc(px + d.nx * 8, py + d.ny * 8, rad * 1.05, 0, Math.PI * 2); octx.fill();
-            // Wet sand / dark gravel bank
-            octx.fillStyle = rand() < 0.5 ? 'rgba(98, 86, 68, 0.88)' : 'rgba(84, 74, 58, 0.88)';
-            octx.beginPath(); octx.arc(px, py, rad, 0, Math.PI * 2); octx.fill();
-            // Dry beach edge highlight
-            octx.fillStyle = 'rgba(132, 118, 94, 0.55)';
-            octx.beginPath(); octx.arc(px - d.nx * 5, py - d.ny * 5, rad * 0.72, 0, Math.PI * 2); octx.fill();
-          }
-        }
-      }
-    }
-    s.coastEdges = coastEdges;
-
-    // 4. Roads, Chasms & Heavy Steel Military Bridges (with water shadow!)
-    for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) {
-      const x = c * TILE, y = r * TILE, t = s.grid[r][c];
-      if (t === T_ROAD) {
-        octx.fillStyle = ((r + c) & 1) ? 'rgba(38,42,48,0.82)' : 'rgba(34,38,44,0.82)';
+      if (t === T_HIGH) {
+        // Sunlit elevated highland meadow/olive plateau tint
+        octx.fillStyle = 'rgba(130, 148, 102, 0.24)';
         octx.fillRect(x, y, TILE, TILE);
-        octx.fillStyle = 'rgba(20,22,26,0.35)';
-        octx.fillRect(x, y, TILE, 2); octx.fillRect(x, y + TILE - 2, TILE, 2);
-        if ((r + c) % 2 === 0) { octx.fillStyle = 'rgba(217,175,46,0.36)'; octx.fillRect(x + 15, y + 18, 10, 3); }
+        // Crisp northern sunlit highland rim where high ground meets cliff
+        if (s.grid[r - 1]?.[c] === T_CLIFF) {
+          octx.fillStyle = 'rgba(218, 210, 178, 0.26)';
+          octx.fillRect(x, y, TILE, 5);
+        }
+      } else if (t === T_RAMP) {
+        // Sloped stone/gravel highland ramp with clear tactical chevron tread lines
+        octx.fillStyle = 'rgba(128, 116, 94, 0.72)';
+        octx.fillRect(x, y, TILE, TILE);
+        octx.fillStyle = 'rgba(72, 62, 48, 0.55)';
+        for (let k = 4; k < TILE; k += 8) octx.fillRect(x + 3, y + k, TILE - 6, 3);
+        octx.strokeStyle = 'rgba(215, 198, 160, 0.42)';
+        octx.lineWidth = 1.5;
+        octx.strokeRect(x + 2, y + 2, TILE - 4, TILE - 4);
+      } else if (t === T_CLIFF) {
+        // Dark rocky cliff escarpment base + shadow onto lowland below
+        octx.fillStyle = 'rgba(34, 30, 26, 0.85)';
+        octx.fillRect(x, y, TILE, TILE);
+        if (s.grid[r + 1]?.[c] !== T_CLIFF && s.grid[r + 1]?.[c] !== T_HIGH) {
+          octx.fillStyle = 'rgba(0, 0, 0, 0.34)';
+          octx.fillRect(x, y + TILE - 2, TILE, 11);
+        }
+      }
+    }
+
+    // 3. SMOOTH ORGANIC COASTLINE & RIVER WATER MASK (pixel-level smooth distance + FBM noise — ZERO square tiles!)
+    const coastFoamPts = [];
+    const STEP = 4; // 1/4 res mask -> super smooth bilinear upscale, <65ms even on Large maps!
+    const mw = Math.ceil(WORLD_W / STEP), mh = Math.ceil(WORLD_H / STEP);
+    const hasWater = s.grid.some(row => row.some(v => v === T_WATER || v === T_FORD));
+
+    if (hasWater) {
+      // Precompute smooth wet grid (box-blurred twice so corners round naturally!)
+      const wet0 = new Float32Array(COLS * ROWS);
+      const deep0 = new Float32Array(COLS * ROWS);
+      for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) {
+        const t = s.grid[r][c];
+        const isWet = (t === T_WATER || t === T_FORD || (t === T_BRIDGE && (s.mapId === 'bay' || s.grid[r - 1]?.[c] === T_WATER || s.grid[r + 1]?.[c] === T_WATER || s.grid[r]?.[c - 1] === T_WATER || s.grid[r]?.[c + 1] === T_WATER)));
+        wet0[r * COLS + c] = isWet ? 1.0 : 0.0;
+        deep0[r * COLS + c] = t === T_WATER ? 1.0 : 0.0;
+      }
+      const blurGrid = (src) => {
+        const dst = new Float32Array(COLS * ROWS);
+        for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) {
+          let sum = 0, cnt = 0;
+          for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) {
+            const rr = Math.max(0, Math.min(ROWS - 1, r + dr));
+            const cc = Math.max(0, Math.min(COLS - 1, c + dc));
+            const w = (dr === 0 && dc === 0) ? 2.2 : ((dr === 0 || dc === 0) ? 1.15 : 0.65);
+            sum += src[rr * COLS + cc] * w; cnt += w;
+          }
+          dst[r * COLS + c] = sum / cnt;
+        }
+        return dst;
+      };
+      const wetSmooth = blurGrid(blurGrid(wet0));
+      const deepSmooth = blurGrid(blurGrid(blurGrid(deep0)));
+      const sampleGrid = (arr, gx, gy) => {
+        const fx = Math.max(0, Math.min(COLS - 1.001, gx - 0.5));
+        const fy = Math.max(0, Math.min(ROWS - 1.001, gy - 0.5));
+        const x0 = fx | 0, y0 = fy | 0, tx = fx - x0, ty = fy - y0;
+        const i00 = y0 * COLS + x0;
+        const a = arr[i00] + (arr[i00 + 1] - arr[i00]) * tx;
+        const b = arr[i00 + COLS] + (arr[i00 + COLS + 1] - arr[i00 + COLS]) * tx;
+        return a + (b - a) * ty;
+      };
+
+      const beachCanvas = document.createElement('canvas');
+      beachCanvas.width = mw; beachCanvas.height = mh;
+      const bctx = beachCanvas.getContext('2d');
+      const maskCanvas = document.createElement('canvas');
+      maskCanvas.width = mw; maskCanvas.height = mh;
+      const mctx = maskCanvas.getContext('2d');
+
+      if (bctx && bctx.createImageData && bctx.putImageData && mctx && mctx.createImageData) {
+        const bImg = bctx.createImageData(mw, mh);
+        const mImg = mctx.createImageData(mw, mh);
+        const bd = bImg.data, md = mImg.data;
+
+        for (let py = 0; py < mh; py++) {
+          const gy = (py * STEP) / TILE;
+          for (let px = 0; px < mw; px++) {
+            const gx = (px * STEP) / TILE;
+            const n = (fbm2D(gx * 0.42, gy * 0.42) - 0.5) * 0.24;
+            const wv = sampleGrid(wetSmooth, gx, gy) + n;
+            const dv = sampleGrid(deepSmooth, gx, gy);
+            const idx = (py * mw + px) * 4;
+
+            // Organic sandy/pebble shore band transitioning smoothly from land -> wet sand -> water
+            if (wv > 0.26 && wv < 0.68) {
+              const pebble = (hash2D(px, py) - 0.5) * 18;
+              if (wv < 0.43) {
+                // Dry coastal sand & fine gravel blending smoothly into European earth
+                const a = Math.min(1, (wv - 0.26) / 0.14);
+                bd[idx] = 148 + pebble; bd[idx + 1] = 134 + pebble; bd[idx + 2] = 104 + pebble;
+                bd[idx + 3] = Math.round(a * 215);
+              } else if (wv < 0.51) {
+                // Dark damp wet shoreline right at water's edge
+                const t = (wv - 0.43) / 0.08;
+                bd[idx] = Math.round(142 - t * 56 + pebble * 0.7);
+                bd[idx + 1] = Math.round(128 - t * 50 + pebble * 0.7);
+                bd[idx + 2] = Math.round(98 - t * 36 + pebble * 0.7);
+                bd[idx + 3] = 242;
+              } else {
+                // Submerged shallow sandy-teal shelf under translucent water
+                const a = Math.max(0, 1 - (wv - 0.51) / 0.17);
+                bd[idx] = 52; bd[idx + 1] = 132; bd[idx + 2] = 138;
+                bd[idx + 3] = Math.round(a * 175);
+              }
+            }
+
+            // Smooth ocean photograph alpha mask (feathered edge along wv = 0.48..0.55)
+            if (wv > 0.47) {
+              const wa = Math.min(1, (wv - 0.47) / 0.08);
+              md[idx] = 255; md[idx + 1] = 255; md[idx + 2] = 255;
+              md[idx + 3] = Math.round(wa * 255);
+              // Collect organic curved foam points along exact shoreline contour!
+              if (wv > 0.495 && wv < 0.535 && ((px + py * 3) % 11 === 0)) {
+                coastFoamPts.push({ x: px * STEP, y: py * STEP, phase: hash2D(px, py) * Math.PI * 2 });
+              }
+              // Shallow coastal turquoise highlight vs deep Atlantic blue tint overlaid later
+              if (wv > 0.50 && dv < 0.72) {
+                const sh = (1 - dv / 0.72) * wa;
+                bd[idx] = 46; bd[idx + 1] = 152; bd[idx + 2] = 166;
+                bd[idx + 3] = Math.max(bd[idx + 3], Math.round(sh * 130));
+              }
+            }
+          }
+        }
+        bctx.putImageData(bImg, 0, 0);
+        mctx.putImageData(mImg, 0, 0);
+
+        // Composite organic beach onto land first
+        octx.save();
+        octx.imageSmoothingEnabled = true;
+        octx.drawImage(beachCanvas, 0, 0, WORLD_W, WORLD_H);
+
+        // Prepare tiled real Atlantic ocean photo masked by the smooth organic shoreline!
+        const oceanLayer = document.createElement('canvas');
+        oceanLayer.width = WORLD_W; oceanLayer.height = WORLD_H;
+        const wctx = oceanLayer.getContext('2d');
+        if (wctx) {
+          if (SPRITES.water_real) {
+            const wt = 320;
+            for (let ty = 0; ty < WORLD_H; ty += wt)
+              for (let tx = 0; tx < WORLD_W; tx += wt)
+                wctx.drawImage(SPRITES.water_real, tx, ty, wt, wt);
+          } else {
+            wctx.fillStyle = '#0e3447'; wctx.fillRect(0, 0, WORLD_W, WORLD_H);
+          }
+          // Apply organic curved coastline mask
+          wctx.globalCompositeOperation = 'destination-in';
+          wctx.imageSmoothingEnabled = true;
+          wctx.drawImage(maskCanvas, 0, 0, WORLD_W, WORLD_H);
+          octx.drawImage(oceanLayer, 0, 0);
+        }
+
+        // Subtle shallow coastal turquoise sheen on top of water edge
+        octx.globalAlpha = 0.48;
+        octx.drawImage(beachCanvas, 0, 0, WORLD_W, WORLD_H);
+        octx.globalAlpha = 1;
+        octx.restore();
+      } else {
+        // Fallback for headless Node test context without ImageData
+        for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) {
+          if (s.grid[r][c] === T_WATER || s.grid[r][c] === T_FORD) {
+            octx.fillStyle = s.grid[r][c] === T_FORD ? '#29798a' : '#0e3447';
+            octx.fillRect(c * TILE, r * TILE, TILE, TILE);
+            if (s.grid[r][c] === T_WATER && (s.grid[r - 1]?.[c] === T_DIRT || s.grid[r + 1]?.[c] === T_DIRT)) {
+              coastFoamPts.push({ x: c * TILE + 20, y: r * TILE + 20, phase: 0 });
+            }
+          }
+        }
+      }
+    }
+    s.coastEdges = coastFoamPts;
+
+    // 4. Shallow River Crossing Fords (T_FORD), Roads, Chasms & Steel Military Bridges
+    for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) {
+      const x = c * TILE, y = r * TILE, t = s.grid[r][c];
+      if (t === T_FORD) {
+        // Translucent sunlit shallow river ford with submerged stepping pebbles & foam ripples!
+        octx.fillStyle = 'rgba(138, 128, 102, 0.46)';
+        octx.beginPath(); octx.ellipse(x + 20, y + 20, 22, 18, 0, 0, Math.PI * 2); octx.fill();
+        octx.fillStyle = 'rgba(125, 211, 252, 0.28)';
+        octx.fillRect(x, y, TILE, TILE);
+        for (let k = 0; k < 5; k++) {
+          octx.fillStyle = k % 2 === 0 ? 'rgba(168, 162, 148, 0.62)' : 'rgba(224, 242, 254, 0.45)';
+          octx.beginPath();
+          octx.ellipse(x + 6 + rand() * 28, y + 6 + rand() * 28, 3 + rand() * 4, 2 + rand() * 2, rand(), 0, Math.PI * 2);
+          octx.fill();
+        }
+      } else if (t === T_ROAD) {
+        octx.fillStyle = ((r + c) & 1) ? 'rgba(40,44,50,0.80)' : 'rgba(35,39,45,0.80)';
+        octx.fillRect(x, y, TILE, TILE);
+        if ((r + c) % 2 === 0) { octx.fillStyle = 'rgba(217,175,46,0.34)'; octx.fillRect(x + 15, y + 18, 10, 3); }
       } else if (t === T_CHASM) {
         octx.fillStyle = '#071314'; octx.fillRect(x, y, TILE, TILE);
         octx.fillStyle = '#0c2924'; octx.fillRect(x + 3, y + 3, TILE - 6, TILE - 6);
@@ -891,12 +1046,9 @@
           octx.fillStyle = '#4c3222'; octx.fillRect(x, y, TILE, 9);
           octx.fillStyle = '#291a12'; octx.fillRect(x, y + 9, TILE, 6);
         }
-        if (rand() < 0.45) { octx.fillStyle = 'rgba(74,222,128,0.28)'; octx.fillRect(x + 6 + Math.floor(rand()*18), y + 14 + Math.floor(rand()*16), 10, 4); }
       } else if (t === T_BRIDGE) {
-        // Drop shadow into the ocean/chasm below
-        octx.fillStyle = 'rgba(0,0,0,0.42)';
-        octx.fillRect(x, y + TILE, TILE, 10);
-        // Heavy riveted steel military bridge deck
+        octx.fillStyle = 'rgba(0,0,0,0.40)';
+        octx.fillRect(x, y + TILE, TILE, 9);
         octx.fillStyle = '#3b4552'; octx.fillRect(x, y, TILE, TILE);
         octx.fillStyle = '#2b3440'; octx.fillRect(x, y + 6, TILE, TILE - 12);
         octx.fillStyle = '#5c6978'; octx.fillRect(x, y, TILE, 5); octx.fillRect(x, y + TILE - 5, TILE, 5);
@@ -905,42 +1057,125 @@
       }
     }
 
-    // 5. Realistic battlefield destroyed tank wrecks & granite rocks
+    // 5. Realistic Cliffs (T_CLIFF), Alpine Mountain Peaks & Crag Spires (T_ROCK)
+    for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) {
+      const t = s.grid[r][c], x = c * TILE, y = r * TILE;
+      if (t === T_CLIFF) {
+        const sp = SPRITES.cliff_ridge || SPRITES.rock;
+        if (sp) {
+          octx.fillStyle = 'rgba(0,0,0,0.36)';
+          octx.beginPath(); octx.ellipse(x + 20, y + 32, 26, 12, 0, 0, Math.PI * 2); octx.fill();
+          octx.drawImage(sp, x - 14, y - 16, 68, 56);
+        }
+      } else if (t === T_ROCK) {
+        // Choose dramatic mountain peak, crag spire, or coastal granite boulder based on cluster & hash
+        const h = hash2D(c, r);
+        const isCluster = (s.grid[r - 1]?.[c] === T_ROCK || s.grid[r + 1]?.[c] === T_ROCK) && (s.grid[r]?.[c - 1] === T_ROCK || s.grid[r]?.[c + 1] === T_ROCK);
+        const sp = isCluster && SPRITES.mountain_peak ? SPRITES.mountain_peak : (h < 0.45 && SPRITES.crag_spires ? SPRITES.crag_spires : (SPRITES.rock || SPRITES.crag_spires));
+        if (sp) {
+          const sz = isCluster ? 94 : (h < 0.45 ? 74 : 60);
+          octx.fillStyle = 'rgba(0,0,0,0.38)';
+          octx.beginPath(); octx.ellipse(x + 20, y + 32, sz * 0.42, sz * 0.21, 0, 0, Math.PI * 2); octx.fill();
+          octx.drawImage(sp, x + 20 - sz * 0.5, y + 26 - sz * 0.68, sz, sz * 0.86);
+        } else { octx.fillStyle = '#6b655e'; octx.fillRect(x + 4, y + 4, TILE - 8, TILE - 8); }
+      }
+    }
+
+    // 6. Scattered realistic charred tank wrecks on open battlefields
     if (SPRITES.wreck_burn) {
-      const wrecks = s.mapId === 'bay' ? [[12, 24], [46, 12], [29, 18]] : [[19, 19], [33, 14], [14, 11], [41, 25]];
+      const wrecks = [
+        [Math.round(COLS * 0.22), Math.round(ROWS * 0.62)],
+        [Math.round(COLS * 0.78), Math.round(ROWS * 0.34)],
+        [Math.round(COLS * 0.50), Math.round(ROWS * 0.50)]
+      ];
       for (const [wc, wr] of wrecks) {
-        if (s.grid[wr]?.[wc] !== T_WATER) {
+        const tt = s.grid[wr]?.[wc];
+        if (tt === T_DIRT || tt === T_HIGH) {
           octx.fillStyle = 'rgba(0,0,0,0.34)';
-          octx.beginPath(); octx.ellipse(wc * TILE + 20, wr * TILE + 22, 34, 18, 0, 0, Math.PI * 2); octx.fill();
-          octx.globalAlpha = 0.92;
-          octx.drawImage(SPRITES.wreck_burn, wc * TILE - 16, wr * TILE - 12, 74, 54);
+          octx.beginPath(); octx.ellipse(wc * TILE + 20, wr * TILE + 22, 32, 16, 0, 0, Math.PI * 2); octx.fill();
+          octx.globalAlpha = 0.9;
+          octx.drawImage(SPRITES.wreck_burn, wc * TILE - 16, wr * TILE - 12, 72, 52);
           octx.globalAlpha = 1;
         }
       }
     }
 
-    for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) {
-      if (s.grid[r][c] === T_ROCK) {
-        const x = c * TILE, y = r * TILE;
-        if (SPRITES.rock) {
-          octx.fillStyle = 'rgba(0,0,0,0.40)'; octx.beginPath(); octx.ellipse(x + 22, y + 32, 23, 12, 0, 0, Math.PI * 2); octx.fill();
-          octx.drawImage(SPRITES.rock, x - 9, y - 16, 58, 52);
-        } else { octx.fillStyle = '#78716c'; octx.fillRect(x + 4, y + 4, TILE - 8, TILE - 8); }
+    return off;
+  }
+
+  // =========================================================================
+  // 4-SLOT AIRFIELD PARKING PAD HELPERS
+  // =========================================================================
+  function getAirfieldPadPos(b, slotIdx) {
+    // Matches the 4 yellow-striped parking bays on the 4x3 tarmac airfield sprite
+    const offsets = [
+      { dx: -32, dy: -4 },
+      { dx: 18,  dy: 8  },
+      { dx: -18, dy: 24 },
+      { dx: 30,  dy: 34 }
+    ];
+    const o = offsets[slotIdx % 4];
+    return { x: b.x + o.dx, y: b.y + o.dy };
+  }
+
+  function getAirCapacity(s, faction) {
+    let total = 0, used = 0;
+    for (const b of s.buildings) {
+      if (b.faction === faction && b.type === 'airfield') {
+        total += 4;
+        if (!b.slots) b.slots = [null, null, null, null];
+        for (let k = 0; k < 4; k++) {
+          if (b.slots[k] && !s.units.some(u => u.id === b.slots[k] && u.hp > 0)) b.slots[k] = null;
+          if (b.slots[k]) used++;
+        }
       }
     }
-    return off;
+    return { used, total };
+  }
+
+  function assignFreeAirPad(s, faction, unitId) {
+    for (const b of s.buildings) {
+      if (b.faction === faction && b.type === 'airfield') {
+        if (!b.slots) b.slots = [null, null, null, null];
+        for (let k = 0; k < 4; k++) {
+          if (b.slots[k] && !s.units.some(u => u.id === b.slots[k] && u.hp > 0)) b.slots[k] = null;
+          if (!b.slots[k]) {
+            b.slots[k] = unitId;
+            return { af: b, slotIdx: k };
+          }
+        }
+      }
+    }
+    return null;
+  }
+
+  function releaseAirPad(s, unitId) {
+    for (const b of s.buildings) {
+      if (b.type === 'airfield' && b.slots) {
+        for (let k = 0; k < 4; k++) if (b.slots[k] === unitId) b.slots[k] = null;
+      }
+    }
   }
 
   function createInitialState() {
     nextId = 1;
+    const szCfg = MAP_SIZES[selectedMapSize] || MAP_SIZES.M;
+    COLS = szCfg.cols;
+    ROWS = szCfg.rows;
+    WORLD_W = COLS * TILE;
+    WORLD_H = ROWS * TILE;
+
     const grid = Array.from({ length: ROWS }, () => new Uint8Array(COLS));
     const ore = Array.from({ length: ROWS }, () => new Uint16Array(COLS));
     const occupied = Array.from({ length: ROWS }, () => new Int32Array(COLS));
     const explored = Array.from({ length: ROWS }, () => new Uint8Array(COLS));
     const visible = Array.from({ length: ROWS }, () => new Uint8Array(COLS));
 
+    const fx = (f) => Math.round(f * (COLS - 1));
+    const fy = (f) => Math.round(f * (ROWS - 1));
+
     const paintRoad = (x0, y0, x1, y1) => {
-      const steps = Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0)) * 2;
+      const steps = Math.max(1, Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0)) * 2);
       for (let i = 0; i <= steps; i++) {
         const c = Math.round(x0 + (x1 - x0) * (i / steps)), r = Math.round(y0 + (y1 - y0) * (i / steps));
         for (let dr = 0; dr <= 1; dr++) for (let dc = 0; dc <= 1; dc++) {
@@ -949,65 +1184,186 @@
         }
       }
     };
+
     const addOrePatch = (cx, cy, radius, amount) => {
       const ri = Math.ceil(radius);
       for (let r = cy - ri; r <= cy + ri; r++) for (let c = cx - ri; c <= cx + ri; c++) {
         if (r >= 1 && r < ROWS - 1 && c >= 1 && c < COLS - 1) {
           const d = Math.hypot(c - cx, r - cy);
-          if (d <= radius + (Math.random() * 0.35 - 0.15) && grid[r][c] === T_DIRT) {
+          const tt = grid[r][c];
+          if (d <= radius + (Math.random() * 0.35 - 0.15) && (tt === T_DIRT || tt === T_HIGH)) {
             ore[r][c] = Math.round(amount * (1 - d / (radius + 2.2)));
           }
         }
       }
     };
 
+    // Carve an elevated highland plateau surrounded by cliffs + 2 ramps for tactical high-ground control!
+    const addPlateau = (cx, cy, rx, ry, rampDirs = ['s', 'n']) => {
+      const rxi = Math.ceil(rx) + 1, ryi = Math.ceil(ry) + 1;
+      for (let r = cy - ryi; r <= cy + ryi; r++) for (let c = cx - rxi; c <= cx + rxi; c++) {
+        if (r < 2 || r >= ROWS - 2 || c < 2 || c >= COLS - 2) continue;
+        if (grid[r][c] === T_WATER || grid[r][c] === T_FORD || grid[r][c] === T_BRIDGE) continue;
+        const d = Math.hypot((c - cx) / rx, (r - cy) / ry);
+        if (d <= 0.78) grid[r][c] = T_HIGH;
+        else if (d <= 1.06) grid[r][c] = T_CLIFF;
+      }
+      for (const dir of rampDirs) {
+        const rc = dir === 'e' ? Math.round(cx + rx * 0.9) : (dir === 'w' ? Math.round(cx - rx * 0.9) : cx);
+        const rr = dir === 's' ? Math.round(cy + ry * 0.9) : (dir === 'n' ? Math.round(cy - ry * 0.9) : cy);
+        for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) {
+          const nr = rr + dr, nc = rc + dc;
+          if (nr >= 2 && nr < ROWS - 2 && nc >= 2 && nc < COLS - 2 && grid[nr][nc] === T_CLIFF) grid[nr][nc] = T_RAMP;
+        }
+      }
+    };
+
+    // Paint an impassable mountain/crag cluster
+    const addMountain = (cx, cy, rad) => {
+      const ri = Math.ceil(rad);
+      for (let r = cy - ri; r <= cy + ri; r++) for (let c = cx - ri; c <= cx + ri; c++) {
+        if (r >= 2 && r < ROWS - 2 && c >= 2 && c < COLS - 2) {
+          if (Math.hypot(c - cx, r - cy) <= rad && (grid[r][c] === T_DIRT || grid[r][c] === T_HIGH)) grid[r][c] = T_ROCK;
+        }
+      }
+    };
+
+    // Carve a winding river with shallow crossing fords & steel bridges!
+    const carveRiver = (fnCenterX, halfWidth, fordRows = [], bridgeRows = []) => {
+      for (let r = 0; r < ROWS; r++) {
+        const center = fnCenterX(r);
+        for (let c = 0; c < COLS; c++) {
+          if (Math.abs(c - center) <= halfWidth) {
+            if (grid[r][c] !== T_WATER) grid[r][c] = T_WATER;
+          }
+        }
+      }
+      for (const fr of fordRows) {
+        for (let dr = -1; dr <= 1; dr++) {
+          const rr = fr + dr; if (rr < 2 || rr >= ROWS - 2) continue;
+          for (let c = 1; c < COLS - 1; c++) if (grid[rr][c] === T_WATER) grid[rr][c] = T_FORD;
+        }
+      }
+      for (const br of bridgeRows) {
+        for (let dr = -1; dr <= 1; dr++) {
+          const rr = br + dr; if (rr < 2 || rr >= ROWS - 2) continue;
+          for (let c = 1; c < COLS - 1; c++) if (grid[rr][c] === T_WATER) grid[rr][c] = T_BRIDGE;
+        }
+      }
+    };
+
     if (selectedMapId === 'bay') {
-      // MAPA 1: BAHÍA DE HIERRO (MAR CENTRAL NAVEGABLE + 2 PUENTES LATERALES + ISLA MINERAL!)
+      // MAPA 1: BAHÍA DE HIERRO — Mar orgánico navegable + Isla mineral + Ríos con vados + Mesetas costeras + Montañas
       for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) {
-        // Wide sea bay across the center (cols 20..39 with wavy coastline)
-        const westCoast = 19 + Math.sin(r * 0.25) * 2.2;
-        const eastCoast = 40 + Math.cos(r * 0.22) * 2.2;
+        const westCoast = COLS * 0.30 + Math.sin(r * 0.19) * (COLS * 0.042) + Math.cos(r * 0.09) * (COLS * 0.02);
+        const eastCoast = COLS * 0.70 + Math.cos(r * 0.17) * (COLS * 0.042) - Math.sin(r * 0.11) * (COLS * 0.02);
         if (c >= westCoast && c <= eastCoast) grid[r][c] = T_WATER;
       }
       // Central mineral island inside the bay
-      for (let r = 15; r <= 22; r++) for (let c = 27; c <= 32; c++) {
-        if (Math.hypot(c - 29.5, r - 18.5) <= 3.6) grid[r][c] = T_DIRT;
-      }
-      // 2 wide coastal land bridges (North & South edges) so ground tanks can attack too!
-      for (let r = 3; r <= 5; r++) for (let c = 17; c <= 43; c++) if (grid[r][c] === T_WATER) grid[r][c] = T_BRIDGE;
-      for (let r = 32; r <= 34; r++) for (let c = 17; c <= 43; c++) if (grid[r][c] === T_WATER) grid[r][c] = T_BRIDGE;
-
-      paintRoad(8, 29, 17, 33); paintRoad(43, 33, 51, 29);
-      paintRoad(8, 7, 17, 4);   paintRoad(43, 4, 51, 7);
-      paintRoad(8, 29, 8, 7);   paintRoad(51, 29, 51, 7);
-
-      addOrePatch(5, 22, 2.8, 1100); addOrePatch(14, 34, 2.6, 1000);
-      addOrePatch(54, 15, 2.8, 1100); addOrePatch(44, 4, 2.6, 1000);
-      addOrePatch(6, 14, 2.6, 1050);  addOrePatch(53, 24, 2.6, 1050);
-      addOrePatch(29, 18, 2.6, 2000); // Super rich central island!
-    } else if (selectedMapId === 'canyon') {
+      const icx = COLS * 0.5, icy = ROWS * 0.5, irad = Math.max(3.8, Math.min(COLS, ROWS) * 0.105);
       for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) {
-        if (Math.abs(c - (15 + (r / ROWS) * 30 + Math.sin(r * 0.3) * 2.0)) < 1.9) grid[r][c] = T_CHASM;
+        if (Math.hypot(c - icx, r - icy) <= irad) grid[r][c] = T_DIRT;
       }
-      for (const br of [{ a: 5, b: 7 }, { a: 17, b: 20 }, { a: 30, b: 32 }])
-        for (let r = br.a; r <= br.b; r++) for (let c = 0; c < COLS; c++) if (grid[r][c] === T_CHASM) grid[r][c] = T_BRIDGE;
-      paintRoad(9, 30, 30, 18); paintRoad(30, 18, 50, 7);
-      paintRoad(9, 30, 40, 31); paintRoad(40, 31, 50, 7);
-      paintRoad(9, 30, 20, 6);  paintRoad(20, 6, 50, 7);
-      for (const [c, r] of [[15,22],[16,22],[37,11],[38,11],[45,22],[26,27]]) if (grid[r]?.[c] === T_DIRT) grid[r][c] = T_ROCK;
-      addOrePatch(5, 21, 3, 1100); addOrePatch(16, 34, 3, 1000);
-      addOrePatch(23, 15, 2.6, 1500); addOrePatch(35, 23, 2.6, 1500);
-      addOrePatch(53, 15, 3, 1100); addOrePatch(41, 4, 2.8, 1050);
-      addOrePatch(6, 13, 2.6, 1000); addOrePatch(52, 26, 2.6, 1000);
+      // 2 wide coastal steel bridges (North & South) for armored land crossings
+      for (const bf of [0.10, 0.89]) {
+        const br = fy(bf);
+        for (let r = br - 1; r <= br + 1; r++) for (let c = fx(0.24); c <= fx(0.76); c++) {
+          if (grid[r]?.[c] === T_WATER) grid[r][c] = T_BRIDGE;
+        }
+      }
+      // Winding Western & Eastern tributary rivers with shallow pebble fords!
+      for (let c = 0; c < fx(0.32); c++) {
+        const rr = Math.round(ROWS * 0.50 + Math.sin(c * 0.22) * 2.2);
+        for (let dr = -1; dr <= 1; dr++) if (grid[rr + dr]?.[c] === T_DIRT) grid[rr + dr][c] = (c >= fx(0.11) && c <= fx(0.16)) ? T_FORD : T_WATER;
+      }
+      for (let c = fx(0.68); c < COLS; c++) {
+        const rr = Math.round(ROWS * 0.50 + Math.cos(c * 0.22) * 2.2);
+        for (let dr = -1; dr <= 1; dr++) if (grid[rr + dr]?.[c] === T_DIRT) grid[rr + dr][c] = (c >= fx(0.84) && c <= fx(0.89)) ? T_FORD : T_WATER;
+      }
+
+      // Coastal highland plateaus with ramps overlooking the bay + mountain crags
+      addPlateau(fx(0.21), fy(0.30), Math.max(3.5, COLS * 0.055), Math.max(3.2, ROWS * 0.075), ['w', 's']);
+      addPlateau(fx(0.79), fy(0.70), Math.max(3.5, COLS * 0.055), Math.max(3.2, ROWS * 0.075), ['e', 'n']);
+      addMountain(fx(0.05), fy(0.45), 2.2);
+      addMountain(fx(0.95), fy(0.55), 2.2);
+      addMountain(fx(0.23), fy(0.70), 1.7);
+      addMountain(fx(0.77), fy(0.28), 1.7);
+
+      paintRoad(fx(0.13), fy(0.78), fx(0.28), fy(0.89)); paintRoad(fx(0.72), fy(0.89), fx(0.87), fy(0.78));
+      paintRoad(fx(0.13), fy(0.20), fx(0.28), fy(0.10)); paintRoad(fx(0.72), fy(0.10), fx(0.87), fy(0.20));
+      paintRoad(fx(0.13), fy(0.78), fx(0.13), fy(0.20)); paintRoad(fx(0.87), fy(0.78), fx(0.87), fy(0.20));
+
+      addOrePatch(fx(0.08), fy(0.62), 3.0, 1150); addOrePatch(fx(0.22), fy(0.90), 2.8, 1050);
+      addOrePatch(fx(0.91), fy(0.38), 3.0, 1150); addOrePatch(fx(0.76), fy(0.10), 2.8, 1050);
+      addOrePatch(fx(0.10), fy(0.36), 2.8, 1100); addOrePatch(fx(0.90), fy(0.64), 2.8, 1100);
+      addOrePatch(fx(0.50), fy(0.50), Math.max(2.6, irad * 0.65), 2200);
+    } else if (selectedMapId === 'canyon') {
+      // MAPA 2: VALLE DE LOS RISCOS — Río sinuoso con puentes y vados + Mesetas con rampas + Cordilleras
+      carveRiver(
+        (r) => COLS * 0.28 + (r / ROWS) * (COLS * 0.44) + Math.sin(r * 0.18) * (COLS * 0.05),
+        Math.max(1.8, COLS * 0.026),
+        [fy(0.34), fy(0.68)],
+        [fy(0.16), fy(0.50), fy(0.84)]
+      );
+      addPlateau(fx(0.24), fy(0.46), Math.max(4.5, COLS * 0.07), Math.max(4.0, ROWS * 0.095), ['w', 's', 'e']);
+      addPlateau(fx(0.76), fy(0.54), Math.max(4.5, COLS * 0.07), Math.max(4.0, ROWS * 0.095), ['e', 'n', 'w']);
+      addPlateau(fx(0.50), fy(0.18), Math.max(4.0, COLS * 0.065), Math.max(3.2, ROWS * 0.075), ['w', 'e']);
+      addPlateau(fx(0.50), fy(0.82), Math.max(4.0, COLS * 0.065), Math.max(3.2, ROWS * 0.075), ['w', 'e']);
+
+      addMountain(fx(0.38), fy(0.26), 2.4); addMountain(fx(0.62), fy(0.74), 2.4);
+      addMountain(fx(0.28), fy(0.72), 2.1); addMountain(fx(0.72), fy(0.28), 2.1);
+      addMountain(fx(0.49), fy(0.36), 1.8); addMountain(fx(0.51), fy(0.64), 1.8);
+
+      paintRoad(fx(0.13), fy(0.78), fx(0.50), fy(0.50)); paintRoad(fx(0.50), fy(0.50), fx(0.87), fy(0.20));
+      paintRoad(fx(0.13), fy(0.78), fx(0.66), fy(0.84)); paintRoad(fx(0.66), fy(0.84), fx(0.87), fy(0.20));
+      paintRoad(fx(0.13), fy(0.78), fx(0.34), fy(0.16)); paintRoad(fx(0.34), fy(0.16), fx(0.87), fy(0.20));
+
+      addOrePatch(fx(0.08), fy(0.60), 3.0, 1150); addOrePatch(fx(0.24), fy(0.90), 3.0, 1050);
+      addOrePatch(fx(0.24), fy(0.46), 2.6, 1650); addOrePatch(fx(0.76), fy(0.54), 2.6, 1650);
+      addOrePatch(fx(0.91), fy(0.40), 3.0, 1150); addOrePatch(fx(0.74), fy(0.10), 2.8, 1050);
+      addOrePatch(fx(0.10), fy(0.34), 2.6, 1050); addOrePatch(fx(0.88), fy(0.68), 2.6, 1050);
     } else {
-      paintRoad(8, 29, 30, 19); paintRoad(30, 19, 51, 7);
-      paintRoad(8, 29, 9, 6);   paintRoad(9, 6, 51, 7);
-      paintRoad(8, 29, 49, 30); paintRoad(49, 30, 51, 7);
-      for (const [c, r] of [[21,9],[22,9],[24,14],[35,22],[36,27],[16,19],[43,16],[29,6],[29,31]]) if (grid[r]?.[c] !== undefined) grid[r][c] = T_ROCK;
-      addOrePatch(5, 21, 2.8, 1050); addOrePatch(15, 34, 2.8, 1000);
-      addOrePatch(30, 18, 3.8, 1900);
-      addOrePatch(11, 7, 2.6, 1100); addOrePatch(48, 29, 2.6, 1100);
-      addOrePatch(54, 15, 3, 1100); addOrePatch(41, 4, 2.8, 1050);
+      // MAPA 3: RÍO Y CORDILLERA — Gran río central con 3 vados + puente + pasos de montaña y mesetas
+      carveRiver(
+        (r) => COLS * 0.50 + Math.sin(r * 0.14) * (COLS * 0.08),
+        Math.max(2.0, COLS * 0.03),
+        [fy(0.18), fy(0.50), fy(0.82)],
+        [fy(0.35), fy(0.65)]
+      );
+      addPlateau(fx(0.30), fy(0.24), Math.max(4.2, COLS * 0.068), Math.max(3.6, ROWS * 0.085), ['s', 'w']);
+      addPlateau(fx(0.70), fy(0.76), Math.max(4.2, COLS * 0.068), Math.max(3.6, ROWS * 0.085), ['n', 'e']);
+      addPlateau(fx(0.30), fy(0.72), Math.max(3.8, COLS * 0.06), Math.max(3.2, ROWS * 0.075), ['n', 'e']);
+      addPlateau(fx(0.70), fy(0.28), Math.max(3.8, COLS * 0.06), Math.max(3.2, ROWS * 0.075), ['s', 'w']);
+
+      // Mountain ranges flanking the valley passes
+      addMountain(fx(0.34), fy(0.48), 2.6); addMountain(fx(0.66), fy(0.52), 2.6);
+      addMountain(fx(0.50), fy(0.06), 2.5); addMountain(fx(0.50), fy(0.94), 2.5);
+      addMountain(fx(0.20), fy(0.45), 2.0); addMountain(fx(0.80), fy(0.55), 2.0);
+
+      paintRoad(fx(0.12), fy(0.78), fx(0.50), fy(0.65)); paintRoad(fx(0.50), fy(0.65), fx(0.87), fy(0.20));
+      paintRoad(fx(0.12), fy(0.78), fx(0.14), fy(0.20)); paintRoad(fx(0.14), fy(0.20), fx(0.87), fy(0.20));
+      paintRoad(fx(0.12), fy(0.78), fx(0.86), fy(0.78)); paintRoad(fx(0.86), fy(0.78), fx(0.87), fy(0.20));
+
+      addOrePatch(fx(0.08), fy(0.58), 3.0, 1100); addOrePatch(fx(0.22), fy(0.90), 2.8, 1050);
+      addOrePatch(fx(0.30), fy(0.24), 2.8, 1650); addOrePatch(fx(0.70), fy(0.76), 2.8, 1650);
+      addOrePatch(fx(0.50), fy(0.50), 3.2, 2000);
+      addOrePatch(fx(0.91), fy(0.40), 3.0, 1150); addOrePatch(fx(0.74), fy(0.10), 2.8, 1050);
+    }
+
+    // Ensure clean flat ground around all 4 player starting corners
+    const corners = [
+      { hq: [6, ROWS - 10],         dirX: 1,  dirY: -1, shipCol: Math.round(COLS * 0.34), shipRow: ROWS - 10 }, // P0: SW
+      { hq: [COLS - 10, 6],         dirX: -1, dirY: 1,  shipCol: Math.round(COLS * 0.64), shipRow: 8         }, // P1: NE
+      { hq: [6, 6],                 dirX: 1,  dirY: 1,  shipCol: Math.round(COLS * 0.34), shipRow: 8         }, // P2: NW
+      { hq: [COLS - 10, ROWS - 10], dirX: -1, dirY: -1, shipCol: Math.round(COLS * 0.64), shipRow: ROWS - 10 }  // P3: SE
+    ];
+    for (const cfg of corners) {
+      const [hc, hr] = cfg.hq;
+      for (let r = hr - 5; r <= hr + 7; r++) for (let c = hc - 5; c <= hc + 8; c++) {
+        if (r >= 1 && r < ROWS - 1 && c >= 1 && c < COLS - 1) {
+          if (grid[r][c] === T_ROCK || grid[r][c] === T_CLIFF || grid[r][c] === T_CHASM) grid[r][c] = T_DIRT;
+        }
+      }
     }
 
     // Configure 2, 3 or 4 players in the corners!
@@ -1027,6 +1383,7 @@
 
     const s = {
       mapId: selectedMapId,
+      mapSize: selectedMapSize,
       playerCount: selectedPlayerCount,
       playerFactionId: selectedFactionId,
       playerFactions, playerColors, credits, powerGen, powerUse, lowPower,
@@ -1036,23 +1393,16 @@
       craters: [], explosions: [], wrecks: [], debris: [], shockwaves: [], coastEdges: [], buildings: [], units: [], projectiles: [], particles: [], beams: [], markers: [],
       queues: { base: null, defense: null, units: null },
       placing: null, mode: 'normal',
-      superweaponCD: 0, superweaponMaxCD: 70,
+      // 1-Minute Airfield Recon Clock (West = full map satellite; Red = circular spy scan!)
+      reconTimer: 0, reconMaxTime: 60, reconReady: false, reconFullMap: false, reconScans: [],
       selectedUnits: new Set(), controlGroups: { 1: new Set(), 2: new Set(), 3: new Set() },
       selectedBuildingId: null, camX: 0, camY: WORLD_H - 720, shake: 0,
-      waveNum: 0, nextWaveTime: difficulty === 'hard' ? 32 : 40,
+      waveNum: 0, nextWaveTime: difficulty === 'hard' ? 32 : 42,
       activeWaveIds: new Set(), waveRewardPending: false, waveFallbackRewardTime: 0,
       pickedPerks: [],
       perks: { energyChain: 0, airBonus: 0, navalAaBonus: 0, buildingHpBonus: 0, powerMult: 1, buildSpeedMult: 1, harvestMult: 1, tankDouble: false, clusterBombs: false, autoRepair: 0 },
       lastAttackAlert: -12, stats: { enemiesKilled: 0, buildingsBuilt: 0 }
     };
-
-    // Spawn 2..4 asymmetric bases in the 4 corners!
-    const corners = [
-      { hq: [6, 28],  dirX: 1,  dirY: -1, shipCol: 21, shipRow: 28 }, // P0: SW
-      { hq: [50, 6],  dirX: -1, dirY: 1,  shipCol: 36, shipRow: 8  }, // P1: NE
-      { hq: [6, 6],   dirX: 1,  dirY: 1,  shipCol: 21, shipRow: 8  }, // P2: NW
-      { hq: [50, 28], dirX: -1, dirY: -1, shipCol: 36, shipRow: 28 }  // P3: SE
-    ];
 
     for (let p = 0; p < selectedPlayerCount; p++) {
       const cfg = corners[p], pf = playerFactions[p];
@@ -1064,20 +1414,22 @@
 
       if (p === PLAYER) {
         if (pf === 'red_pact') {
-          spawnUnit(s, 0, 'conscript', (hc + 5) * TILE, (hr - 2) * TILE);
+          spawnUnit(s, 0, 'conscript', (hc + 4.5) * TILE, (hr - 2) * TILE);
+          spawnUnit(s, 0, 'conscript', (hc + 5.2) * TILE, (hr - 1.6) * TILE);
           spawnUnit(s, 0, 'rpg_trooper', (hc + 6) * TILE, (hr - 1) * TILE);
-          spawnUnit(s, 0, 'apocalypse', (hc + 6.5) * TILE, (hr - 2.5) * TILE);
+          spawnUnit(s, 0, 'apocalypse', (hc + 6.5) * TILE, (hr - 2.6) * TILE);
         } else {
-          spawnUnit(s, 0, 'ranger', (hc + 5) * TILE, (hr - 2) * TILE);
+          spawnUnit(s, 0, 'ranger', (hc + 4.5) * TILE, (hr - 2) * TILE);
+          spawnUnit(s, 0, 'ranger', (hc + 5.2) * TILE, (hr - 1.6) * TILE);
           spawnUnit(s, 0, 'javelin_trooper', (hc + 6) * TILE, (hr - 1) * TILE);
-          spawnUnit(s, 0, 'abrams', (hc + 6.5) * TILE, (hr - 2.5) * TILE);
+          spawnUnit(s, 0, 'abrams', (hc + 6.5) * TILE, (hr - 2.6) * TILE);
         }
       } else {
-        // Rival AI complete fortress (Ground + Air + AA + Naval on Bay!)
+        // Rival AI complete fortress (Ground + Airfield + AA + Naval on Bay!)
         placeBuildingDirect(s, p, 'power', hc, hr + dy * 4);
         placeBuildingDirect(s, p, 'barracks', hc + dx * 4, hr + dy * 3);
         placeBuildingDirect(s, p, 'factory', hc + dx * 2, hr + dy * 5);
-        placeBuildingDirect(s, p, 'airfield', hc - dx * 3, hr + dy * 3);
+        placeBuildingDirect(s, p, 'airfield', hc - dx * 4, hr + dy * 3);
         placeBuildingDirect(s, p, 'tech', hc - dx * 3, hr);
         placeBuildingDirect(s, p, 'pillbox', hc + dx * 7, hr + dy * 2);
         placeBuildingDirect(s, p, pf === 'red_pact' ? 'flak_aa' : 'sam_site', hc + dx * 6, hr + dy * 5);
@@ -1086,8 +1438,14 @@
         spawnUnit(s, p, pf === 'red_pact' ? 'rpg_trooper' : 'javelin_trooper', (hc + dx * 6) * TILE, (hr + dy * 6.5) * TILE);
 
         if (selectedMapId === 'bay') {
-          const sy = placeBuildingDirect(s, p, 'shipyard', cfg.shipCol, cfg.shipRow);
-          spawnUnit(s, p, 'gunboat', sy.x + dx * 55, sy.y);
+          let sc = cfg.shipCol, sr = cfg.shipRow;
+          for (let off = 0; off < 10; off++) {
+            const tc = sc + dx * off;
+            if (grid[sr]?.[tc] === T_WATER && grid[sr]?.[tc + 2] === T_WATER) { sc = tc; break; }
+          }
+          const sy = placeBuildingDirect(s, p, 'shipyard', sc, sr);
+          const ws = findAdjacentWater(s, sy.x, sy.y);
+          spawnUnit(s, p, 'gunboat', ws.x, ws.y);
         }
       }
     }
@@ -1106,7 +1464,8 @@
     const b = {
       id: nextId++, type: typeId, faction, col, row, w: def.w, h: def.h,
       x: (col + def.w / 2) * TILE, y: (row + def.h / 2) * TILE,
-      hp: maxHp, maxHp, fireCD: 0, muzzleFlash: 0, angle: 0, repairing: false
+      hp: maxHp, maxHp, fireCD: 0, muzzleFlash: 0, angle: 0, repairing: false,
+      slots: typeId === 'airfield' ? [null, null, null, null] : null
     };
     s.buildings.push(b);
     for (let r = row; r < row + def.h; r++) for (let c = col; c < col + def.w; c++) {
@@ -1115,18 +1474,38 @@
     return b;
   }
 
-  function spawnUnit(s, faction, typeId, x, y) {
+  function spawnUnit(s, faction, typeId, x, y, opts = {}) {
     const def = UNITS[typeId];
     const hpMult = (faction === PLAYER && def.layer === 'air') ? (1 + s.perks.airBonus) : 1;
     const maxHp = Math.round(def.hp * hpMult);
     const u = {
       id: nextId++, type: typeId, faction, x, y, vx: 0, vy: 0,
       facingLeft: faction === 1 || faction === 3,
-      angle: 0, hp: maxHp, maxHp, fireCD: Math.random() * 0.25, muzzleFlash: 0,
+      angle: faction === 1 || faction === 3 ? Math.PI : 0,
+      hp: maxHp, maxHp, fireCD: Math.random() * 0.25, muzzleFlash: 0,
       path: [], targetId: null, targetType: null, attackMoveDest: null,
-      cargo: 0, harvestState: def.isHarvester ? 'seekOre' : null,
+      cargo: 0, harvestState: def.isHarvester ? 'seekOre' : null, dumpTimer: 0,
+      walkPhase: Math.random() * 4, isMoving: false,
+      // Aircraft realistic airfield cycle (parked -> takingOff -> flying -> returning -> landing)
+      airfieldId: null, padIdx: -1,
+      airState: def.layer === 'air' ? (opts.airborne ? 'flying' : 'parked') : null,
+      alt: def.layer === 'air' ? (opts.airborne ? 38 : 0) : 0,
+      ammo: def.maxAmmo || 0, maxAmmo: def.maxAmmo || 0, reloadTimer: 0,
       aiRole: faction !== PLAYER ? 'guard' : null, repathCD: 0, stealthReveal: 0
     };
+    if (def.layer === 'air' && !opts.noPad) {
+      const assigned = assignFreeAirPad(s, faction, u.id);
+      if (assigned) {
+        u.airfieldId = assigned.af.id;
+        u.padIdx = assigned.slotIdx;
+        const pad = getAirfieldPadPos(assigned.af, assigned.slotIdx);
+        u.x = pad.x; u.y = pad.y;
+        u.angle = -Math.PI / 4;
+      } else {
+        u.airState = 'flying';
+        u.alt = 38;
+      }
+    }
     s.units.push(u);
     return u;
   }
@@ -1157,7 +1536,7 @@
     if (col < 0 || row < 0 || col + def.w > COLS || row + def.h > ROWS) return false;
     let nearBase = false;
     const cx = col + def.w / 2, cy = row + def.h / 2;
-    const maxRange = def.navalOnly ? 16 : 9.5;
+    const maxRange = def.navalOnly ? Math.max(20, Math.round(COLS * 0.30)) : 10.5;
     for (const b of s.buildings) {
       if (b.faction !== faction || b.type === 'wall') continue;
       if (Math.hypot(cx - (b.col + b.w / 2), cy - (b.row + b.h / 2)) <= maxRange) { nearBase = true; break; }
@@ -1170,14 +1549,14 @@
       if (def.navalOnly) {
         if (t !== T_WATER) return false;
       } else {
-        if (t === T_CHASM || t === T_ROCK || t === T_BRIDGE || t === T_WATER) return false;
+        if (t === T_CHASM || t === T_ROCK || t === T_BRIDGE || t === T_WATER || t === T_FORD || t === T_CLIFF || t === T_RAMP) return false;
       }
     }
     return true;
   }
 
   // =========================================================================
-  // LAYER-AWARE A* PATHFINDING (GROUND vs NAVAL; AIR FLIES DIRECTLY!)
+  // LAYER-AWARE A* PATHFINDING (GROUND + FORDS + RAMPS vs NAVAL vs AIR)
   // =========================================================================
   function findPath(s, startX, startY, endX, endY, layer, isEnemy = false) {
     if (layer === 'air') return [{ x: endX, y: endY }];
@@ -1193,7 +1572,7 @@
         if (t !== T_WATER) return false;
         return s.occupied[r][c] === 0;
       }
-      if (t === T_CHASM || t === T_ROCK || t === T_WATER) return false;
+      if (t === T_CHASM || t === T_ROCK || t === T_WATER || t === T_CLIFF) return false;
       const occ = s.occupied[r][c];
       if (occ === 0) return true;
       if (isEnemy) { const b = s.buildings.find(x => x.id === occ); if (b && b.type === 'wall') return true; }
@@ -1202,7 +1581,7 @@
 
     if (!isWalkable(ec, er)) {
       let best = null, bestD = 999;
-      for (let rad = 1; rad <= 6 && !best; rad++) {
+      for (let rad = 1; rad <= 7 && !best; rad++) {
         for (let dr = -rad; dr <= rad; dr++) for (let dc = -rad; dc <= rad; dc++) {
           const nc = ec + dc, nr = er + dr;
           if (isWalkable(nc, nr) && dc*dc + dr*dr < bestD) { bestD = dc*dc + dr*dr; best = [nc, nr]; }
@@ -1220,9 +1599,10 @@
     gScore[startIdx] = 0; fScore[startIdx] = Math.hypot(ec - sc, er - sr);
     const open = [startIdx]; inOpen[startIdx] = 1;
     const dirs = [[1,0,1],[-1,0,1],[0,1,1],[0,-1,1],[1,1,1.414],[1,-1,1.414],[-1,1,1.414],[-1,-1,1.414]];
+    const maxIter = Math.min(2800, Math.round(size * 0.55));
     let it = 0, bestIdx = startIdx, bestH = Math.hypot(ec - sc, er - sr);
 
-    while (open.length > 0 && it < 1300) {
+    while (open.length > 0 && it < maxIter) {
       it++;
       let bp = 0, cur = open[0], bf = fScore[cur];
       for (let i = 1; i < open.length; i++) if (fScore[open[i]] < bf) { bf = fScore[open[i]]; cur = open[i]; bp = i; }
@@ -1238,7 +1618,9 @@
         const nIdx = nr * COLS + nc;
         if (closed[nIdx]) continue;
         let cost = dirs[d][2];
-        if (s.grid[nr][nc] === T_ROAD) cost *= 0.88;
+        const nt = s.grid[nr][nc];
+        if (nt === T_ROAD) cost *= 0.88;
+        else if (nt === T_FORD) cost *= 1.18;
         if (s.occupied[nr][nc] !== 0) cost += 28;
         const tg = gScore[cur] + cost;
         if (tg < gScore[nIdx]) {
@@ -1258,6 +1640,10 @@
   }
 
   function updateFog(s) {
+    if (s.reconFullMap) {
+      for (let r = 0; r < ROWS; r++) { s.visible[r].fill(1); s.explored[r].fill(1); }
+      return;
+    }
     for (let r = 0; r < ROWS; r++) s.visible[r].fill(0);
     const reveal = (wx, wy, rad) => {
       const cx = Math.floor(wx / TILE), cy = Math.floor(wy / TILE), ri = Math.ceil(rad), r2 = rad * rad;
@@ -1265,8 +1651,16 @@
         for (let c = Math.max(0, cx - ri); c <= Math.min(COLS - 1, cx + ri); c++)
           if ((c - cx) * (c - cx) + (r - cy) * (r - cy) <= r2) { s.visible[r][c] = 1; s.explored[r][c] = 1; }
     };
-    for (const b of s.buildings) if (b.faction === PLAYER) reveal(b.x, b.y, BUILDINGS[b.type].sight);
-    for (const u of s.units) if (u.faction === PLAYER) reveal(u.x, u.y, UNITS[u.type].sight);
+    for (const b of s.buildings) if (b.faction === PLAYER) {
+      const elevB = s.grid[b.row]?.[b.col] === T_HIGH ? 2 : 0;
+      reveal(b.x, b.y, BUILDINGS[b.type].sight + elevB);
+    }
+    for (const u of s.units) if (u.faction === PLAYER) {
+      const elevB = s.grid[Math.floor(u.y / TILE)]?.[Math.floor(u.x / TILE)] === T_HIGH ? 2 : 0;
+      reveal(u.x, u.y, UNITS[u.type].sight + elevB);
+    }
+    // Red Pact active spy recon circular scans!
+    for (const sc of s.reconScans) reveal(sc.x, sc.y, sc.r / TILE);
   }
 
   // =========================================================================
@@ -1317,6 +1711,160 @@
   // =========================================================================
   // GAME UPDATE LOOP
   // =========================================================================
+  function updateAircraft(s, u, def, sdt) {
+    // Re-validate home airfield pad
+    let af = u.airfieldId ? s.buildings.find(b => b.id === u.airfieldId && b.hp > 0) : null;
+    if (!af && u.airfieldId) { u.airfieldId = null; u.padIdx = -1; }
+
+    // AI wave aircraft fly straight to target and engage until dead or out of ammo
+    if (u.faction !== PLAYER && u.aiRole === 'attack' && u.airState === 'parked') {
+      u.airState = 'takingOff';
+    }
+
+    if (u.airState === 'parked') {
+      u.isMoving = false;
+      u.alt = 0;
+      if (af && u.padIdx >= 0) {
+        const pad = getAirfieldPadPos(af, u.padIdx);
+        u.x = pad.x; u.y = pad.y;
+      }
+      // Rapidly repair & rearm while parked on tarmac pad!
+      if (u.hp < u.maxHp) u.hp = Math.min(u.maxHp, u.hp + 34 * sdt);
+      if (u.ammo < u.maxAmmo) {
+        u.reloadTimer += sdt;
+        if (u.reloadTimer >= 1.05) { u.reloadTimer = 0; u.ammo = Math.min(u.maxAmmo, u.ammo + 1); }
+      }
+      // Take off ONLY when given an order/target, or when base is directly threatened and armed!
+      if (u.targetId || u.path.length > 0 || u.attackMoveDest) {
+        if (u.ammo > 0 || u.maxAmmo === 0) u.airState = 'takingOff';
+        else { u.targetId = null; u.path = []; u.attackMoveDest = null; }
+      } else if (u.ammo >= u.maxAmmo) {
+        const threat = findNearestEnemyUnit(s, u.x, u.y, u.faction, 340, def.targets);
+        if (threat) { u.targetId = threat.id; u.targetType = 'unit'; u.airState = 'takingOff'; }
+      }
+      return;
+    }
+
+    if (u.airState === 'takingOff') {
+      u.alt = Math.min(38, u.alt + 48 * sdt);
+      if (Math.random() < 0.35) {
+        s.particles.push({ x: u.x, y: u.y + 6, vx: (Math.random()-0.5)*18, vy: (Math.random()-0.5)*14, life: 0.42, maxLife: 0.42, size: 8, smoke: true, color: 'rgba(180,190,200,0.42)' });
+      }
+      if (u.alt >= 38) u.airState = 'flying';
+      return;
+    }
+
+    if (u.airState === 'landing') {
+      u.alt = Math.max(0, u.alt - 44 * sdt);
+      if (af && u.padIdx >= 0) {
+        const pad = getAirfieldPadPos(af, u.padIdx);
+        u.x += (pad.x - u.x) * Math.min(1, 6 * sdt);
+        u.y += (pad.y - u.y) * Math.min(1, 6 * sdt);
+        u.angle = turnAngle(u.angle, -Math.PI / 4, 6 * sdt);
+      }
+      if (u.alt <= 0.5) { u.alt = 0; u.airState = 'parked'; u.path = []; u.targetId = null; u.attackMoveDest = null; }
+      return;
+    }
+
+    if (u.airState === 'returning') {
+      u.alt = 38;
+      if (!af) {
+        const assigned = assignFreeAirPad(s, u.faction, u.id);
+        if (assigned) { u.airfieldId = assigned.af.id; u.padIdx = assigned.slotIdx; af = assigned.af; }
+      }
+      if (!af) {
+        // No friendly airfield left: stay airborne and reload slowly
+        u.airState = 'flying';
+        return;
+      }
+      const pad = getAirfieldPadPos(af, u.padIdx);
+      const dx = pad.x - u.x, dy = pad.y - u.y, dist = Math.hypot(dx, dy);
+      if (dist < 16) {
+        u.airState = 'landing';
+      } else {
+        u.angle = turnAngle(u.angle, Math.atan2(dy, dx), 8.5 * sdt);
+        if (Math.abs(dx) > 2) u.facingLeft = dx < 0;
+        u.x += (dx / dist) * def.speed * sdt;
+        u.y += (dy / dist) * def.speed * sdt;
+        u.isMoving = true;
+      }
+      return;
+    }
+
+    // AIRBORNE COMBAT ('flying')
+    u.alt = 38;
+    // Out of ammo -> return to airfield to rearm!
+    if (u.maxAmmo > 0 && u.ammo <= 0) {
+      if (!af) {
+        const assigned = assignFreeAirPad(s, u.faction, u.id);
+        if (assigned) { u.airfieldId = assigned.af.id; u.padIdx = assigned.slotIdx; af = assigned.af; }
+      }
+      if (af) {
+        u.targetId = null; u.path = []; u.attackMoveDest = null;
+        u.airState = 'returning';
+        return;
+      } else {
+        // Emergency slow midair reload only if all airfields destroyed
+        u.reloadTimer += sdt;
+        if (u.reloadTimer >= 3.5) { u.reloadTimer = 0; u.ammo = 1; }
+      }
+    }
+
+    let target = null;
+    if (u.targetId) {
+      target = u.targetType === 'unit' ? s.units.find(x => x.id === u.targetId) : s.buildings.find(x => x.id === u.targetId);
+      if (!target || target.hp <= 0) { u.targetId = null; u.targetType = null; }
+    }
+    if (!target && (u.attackMoveDest || u.faction !== PLAYER || u.path.length === 0)) {
+      const aggro = u.faction === PLAYER ? 260 : 420;
+      const nu = findNearestEnemyUnit(s, u.x, u.y, u.faction, aggro, def.targets);
+      if (nu) { target = nu; u.targetId = nu.id; u.targetType = 'unit'; }
+      else if (def.targets !== 'air') {
+        const nb = findNearestEnemyBuilding(s, u.x, u.y, u.faction, u.faction === PLAYER ? 240 : 480);
+        if (nb) { target = nb; u.targetId = nb.id; u.targetType = 'building'; }
+      }
+    }
+
+    let inRange = false;
+    if (target) {
+      const pad = u.targetType === 'building' ? (BUILDINGS[target.type].w * TILE * 0.45) : UNITS[target.type].radius;
+      const distT = Math.hypot(target.x - u.x, target.y - u.y) - pad;
+      if (distT <= def.range) {
+        inRange = true;
+        u.angle = turnAngle(u.angle, Math.atan2(target.y - u.y, target.x - u.x), 9.5 * sdt);
+        if (Math.abs(target.x - u.x) > 4) u.facingLeft = target.x < u.x;
+        if (u.fireCD <= 0 && (u.maxAmmo === 0 || u.ammo > 0)) {
+          u.muzzleFlash = 0.12; u.stealthReveal = 4.0;
+          fireWeapon(s, u, target, u.targetType, def);
+          if (u.maxAmmo > 0) u.ammo--;
+          u.fireCD = def.fireRate;
+          if (u.maxAmmo > 0 && u.ammo <= 0) { u.airState = 'returning'; u.targetId = null; u.path = []; return; }
+        }
+      } else {
+        // Fly directly toward target
+        const dx = target.x - u.x, dy = target.y - u.y, d = Math.hypot(dx, dy);
+        u.angle = turnAngle(u.angle, Math.atan2(dy, dx), 9.0 * sdt);
+        if (Math.abs(dx) > 2) u.facingLeft = dx < 0;
+        u.x = Math.max(20, Math.min(WORLD_W - 20, u.x + (dx / d) * def.speed * sdt));
+        u.y = Math.max(20, Math.min(WORLD_H - 20, u.y + (dy / d) * def.speed * sdt));
+        u.isMoving = true;
+      }
+    } else if (u.path.length > 0) {
+      const wp = u.path[0], dx = wp.x - u.x, dy = wp.y - u.y, d = Math.hypot(dx, dy);
+      if (d < 18) { u.path.shift(); if (u.path.length === 0) u.attackMoveDest = null; }
+      else {
+        u.angle = turnAngle(u.angle, Math.atan2(dy, dx), 9.0 * sdt);
+        if (Math.abs(dx) > 2) u.facingLeft = dx < 0;
+        u.x = Math.max(20, Math.min(WORLD_W - 20, u.x + (dx / d) * def.speed * sdt));
+        u.y = Math.max(20, Math.min(WORLD_H - 20, u.y + (dy / d) * def.speed * sdt));
+        u.isMoving = true;
+      }
+    } else if (u.faction === PLAYER && af) {
+      // Mission complete & no targets nearby -> return home and land on airfield pad!
+      u.airState = 'returning';
+    }
+  }
+
   function updateGame(dt) {
     const s = state;
     if (!s || !s.running || s.paused || s.upgradeOpen || s.gameOver) return;
@@ -1324,8 +1872,36 @@
     s.time += sdt;
     s.shake = Math.max(0, s.shake - dt * 28);
 
-    if (hasBuilding(s, PLAYER, 'tech') && !s.lowPower[PLAYER]) {
-      s.superweaponCD = Math.min(s.superweaponMaxCD, s.superweaponCD + sdt);
+    // 1-MINUTE AIRFIELD RECONNAISSANCE CLOCK (Asymmetric: West = Full Map Satellite, Red = Circular Spy Scan!)
+    const hasAirfield = hasBuilding(s, PLAYER, 'airfield');
+    if (hasAirfield) {
+      if (s.playerFactionId === 'west_alliance') {
+        if (!s.reconFullMap) {
+          s.reconTimer = Math.min(s.reconMaxTime, s.reconTimer + sdt);
+          if (s.reconTimer >= s.reconMaxTime) {
+            s.reconFullMap = true; s.reconReady = true;
+            updateFog(s); SFX.play('ready');
+            showRadio('🛰 ¡SATÉLITE GPS ACTIVO! Todo el mapa ha sido revelado permanentemente.', 'sky');
+          }
+        }
+      } else {
+        if (!s.reconReady) {
+          s.reconTimer = Math.min(s.reconMaxTime, s.reconTimer + sdt);
+          if (s.reconTimer >= s.reconMaxTime) {
+            s.reconReady = true;
+            SFX.play('ready');
+            showRadio('🛰 ¡ESCÁNER ESPÍA LISTO! Pulsa [🛰 Recon] y marca una zona circular para revelarla.', 'amber');
+          }
+        }
+      }
+    } else {
+      if (s.reconFullMap) { s.reconFullMap = false; showRadio('⚠ Aeródromo perdido: enlace satelital desconectado.', 'rose'); }
+      s.reconTimer = 0; s.reconReady = false;
+      if (s.mode === 'recon') s.mode = 'normal';
+    }
+    for (let i = s.reconScans.length - 1; i >= 0; i--) {
+      s.reconScans[i].life -= sdt;
+      if (s.reconScans[i].life <= 0) s.reconScans.splice(i, 1);
     }
 
     const buildSpeed = (s.lowPower[PLAYER] ? 0.5 : 1.0) * s.perks.buildSpeedMult;
@@ -1342,7 +1918,7 @@
     }
     if (s.queues.units) {
       const q = s.queues.units, def = UNITS[q.id];
-      if (!hasBuilding(s, PLAYER, def.producer)) { s.credits[PLAYER] += def.cost; s.queues.units = null; }
+      if (!hasBuilding(s, PLAYER, def.producer)) { s.credits[PLAYER] += def.cost * q.count; s.queues.units = null; }
       else {
         q.progress += sdt * buildSpeed;
         if (q.progress >= q.total) {
@@ -1351,28 +1927,39 @@
             let sx = prod.x + (Math.random() - 0.5) * 32;
             let sy = Math.min(WORLD_H - 25, prod.y + (prod.h / 2) * TILE + 26);
             if (def.layer === 'naval') {
-              // Spawn in adjacent open water next to shipyard
               const waterSpot = findAdjacentWater(s, prod.x, prod.y);
               sx = waterSpot.x; sy = waterSpot.y;
             }
-            const u = spawnUnit(s, PLAYER, q.id, sx, sy);
-            if (!def.isHarvester && def.layer === 'ground') u.path = [{ x: sx + 34, y: Math.max(40, sy - 38) }];
-            SFX.play('ready');
+            if (def.layer === 'air') {
+              const cap = getAirCapacity(s, PLAYER);
+              if (cap.used >= cap.total) {
+                s.credits[PLAYER] += def.cost * q.count;
+                s.queues.units = null;
+                showRadio('✈ Aeródromos llenos (4/4 plazas). Construye otro Aeródromo.', 'rose');
+                SFX.play('alert');
+              } else {
+                spawnUnit(s, PLAYER, q.id, prod.x, prod.y);
+                SFX.play('ready');
+              }
+            } else {
+              const u = spawnUnit(s, PLAYER, q.id, sx, sy);
+              if (!def.isHarvester && def.layer === 'ground') u.path = [{ x: sx + 34, y: Math.max(40, sy - 38) }];
+              SFX.play('ready');
+            }
           }
-          q.count--;
-          if (q.count > 0 && s.credits[PLAYER] >= def.cost) { s.credits[PLAYER] -= def.cost; q.progress = 0; }
-          else s.queues.units = null;
+          if (s.queues.units) {
+            q.count--;
+            if (q.count > 0) q.progress = 0;
+            else s.queues.units = null;
+          }
         }
       }
     }
 
-    // Buildings (Smoke, Repair, Ground & Anti-Air Turrets)
+    // Buildings (Repair, Ground & Anti-Air Turrets with High-Ground +15% range!)
     for (const b of s.buildings) {
       const def = BUILDINGS[b.type];
       b.muzzleFlash = Math.max(0, b.muzzleFlash - sdt);
-      if (b.hp < b.maxHp * 0.55 && Math.random() < 0.16) {
-        s.particles.push({ x: b.x + (Math.random()-0.5)*b.w*24, y: b.y - 10, vx: (Math.random()-0.5)*10, vy: -26 - Math.random()*14, life: 0.9, maxLife: 0.9, size: 12, smoke: true, color: Math.random()<0.2 ? 'rgba(249,115,22,0.55)' : 'rgba(28,32,38,0.62)' });
-      }
       if (b.repairing) {
         if (b.hp >= b.maxHp) { b.hp = b.maxHp; b.repairing = false; }
         else {
@@ -1385,7 +1972,8 @@
         if (def.needsPower && s.lowPower[b.faction]) continue;
         b.fireCD = Math.max(0, b.fireCD - sdt);
         if (b.fireCD <= 0) {
-          const rngBonus = (b.faction === PLAYER && def.targets === 'air') ? (1 + s.perks.navalAaBonus) : 1;
+          const highB = s.grid[b.row]?.[b.col] === T_HIGH ? 1.15 : 1.0;
+          const rngBonus = ((b.faction === PLAYER && def.targets === 'air') ? (1 + s.perks.navalAaBonus) : 1) * highB;
           const t = findNearestEnemyUnit(s, b.x, b.y, b.faction, def.range * rngBonus, def.targets || 'ground');
           if (t) {
             b.angle = Math.atan2(t.y - b.y, t.x - b.x); b.muzzleFlash = 0.1;
@@ -1396,13 +1984,15 @@
       }
     }
 
-    // Units (Ground, Air, Naval)
+    // Units (Ground, Air with 4-slot cycle, Naval)
     for (const u of s.units) {
       const def = UNITS[u.type];
       u.fireCD = Math.max(0, u.fireCD - sdt); u.repathCD = Math.max(0, u.repathCD - sdt);
       u.muzzleFlash = Math.max(0, u.muzzleFlash - sdt); u.stealthReveal = Math.max(0, u.stealthReveal - sdt);
+      u.isMoving = false;
       if (u.faction === PLAYER && s.perks.autoRepair > 0 && u.hp < u.maxHp) u.hp = Math.min(u.maxHp, u.hp + s.perks.autoRepair * sdt);
       if (def.isHarvester) { updateHarvester(s, u, def, sdt); continue; }
+      if (def.layer === 'air') { updateAircraft(s, u, def, sdt); continue; }
 
       let target = null;
       if (u.targetId) {
@@ -1419,7 +2009,9 @@
         }
       }
 
-      const effRange = def.range * ((u.faction === PLAYER && def.layer === 'naval') ? (1 + s.perks.navalAaBonus) : 1);
+      const curTile = s.grid[Math.floor(u.y / TILE)]?.[Math.floor(u.x / TILE)];
+      const highBonus = (def.layer === 'ground' && curTile === T_HIGH) ? 1.15 : 1.0;
+      const effRange = def.range * highBonus * ((u.faction === PLAYER && def.layer === 'naval') ? (1 + s.perks.navalAaBonus) : 1);
       let inRange = false;
       if (target) {
         const pad = u.targetType === 'building' ? (BUILDINGS[target.type].w * TILE * 0.45) : UNITS[target.type].radius;
@@ -1450,13 +2042,15 @@
         }
         if (dist < 14) { u.path.shift(); if (u.path.length === 0) u.attackMoveDest = null; }
         else {
-          const roadB = (def.layer === 'ground' && s.grid[Math.floor(u.y / TILE)]?.[Math.floor(u.x / TILE)] === T_ROAD) ? 1.15 : 1.0;
+          const roadB = (def.layer === 'ground' && curTile === T_ROAD) ? 1.15 : (curTile === T_FORD ? 0.82 : 1.0);
           const spd = def.speed * roadB;
           const moveAng = Math.atan2(dy, dx);
           u.angle = turnAngle(u.angle, moveAng, (def.layer === 'naval' ? 4.2 : 9.5) * sdt);
           if (Math.abs(dx) > 2) u.facingLeft = dx < 0;
           moveUnitSafe(s, u, (dx / dist) * spd * sdt, (dy / dist) * spd * sdt, def.layer);
-          // Realistic naval V-wake bow foam & propeller trail or dusty tank treads!
+          u.isMoving = true;
+          if (def.walkAnim) u.walkPhase += spd * sdt * 0.14;
+          // Realistic naval V-wake bow foam, river ford splashes, or tank dust!
           if (def.layer === 'naval' && Math.random() < 0.55) {
             const bx = dx / dist, by = dy / dist;
             const px = -by, py = bx;
@@ -1466,6 +2060,9 @@
               const side = Math.random() < 0.5 ? 1 : -1;
               s.particles.push({ x: u.x + bx * 6 + px * side * 7, y: u.y + by * 6 + py * side * 7, vx: px * side * 14 - bx * 6, vy: py * side * 14 - by * 6, life: 0.72, maxLife: 0.72, size: 5.5, smoke: true, wake: true, color: 'rgba(235,248,255,0.34)' });
             }
+          } else if (def.layer === 'ground' && curTile === T_FORD && Math.random() < 0.35) {
+            // Sparkling shallow water splashes while crossing river fords!
+            s.particles.push({ x: u.x + (Math.random()-0.5)*10, y: u.y + 6, vx: (Math.random()-0.5)*18, vy: -12, gravity: 90, life: 0.36, maxLife: 0.36, size: 4.5, smoke: true, wake: true, color: 'rgba(224,242,254,0.68)' });
           } else if (def.layer === 'ground' && def.armor !== 'infantry' && Math.random() < 0.16) {
             s.particles.push({ x: u.x - (dx/dist)*14, y: u.y + 6, vx: (Math.random()-0.5)*8, vy: -4, life: 0.45, maxLife: 0.45, size: 8, smoke: true, color: 'rgba(110,94,76,0.36)' });
           }
@@ -1474,14 +2071,13 @@
         u.path = findPath(s, u.x, u.y, u.attackMoveDest.x, u.attackMoveDest.y, def.layer, u.faction !== PLAYER); u.repathCD = 1.0;
       }
 
-      // Active damage dark smoke & fire embers on heavily damaged vehicles/aircraft/ships!
+      // Active damage dark smoke & fire embers on heavily damaged vehicles/ships!
       if (def.armor !== 'infantry' && u.hp < u.maxHp * 0.52) {
         const dmgRate = u.hp < u.maxHp * 0.28 ? 0.28 : 0.11;
         if (Math.random() < dmgRate) {
-          const altOff = def.layer === 'air' ? 34 : 4;
-          s.particles.push({ x: u.x + (Math.random()-0.5)*10, y: u.y - altOff, vx: (Math.random()-0.5)*10, vy: -22 - Math.random()*14, life: 0.85, maxLife: 0.85, size: 10, smoke: true, color: 'rgba(22,24,28,0.58)' });
+          s.particles.push({ x: u.x + (Math.random()-0.5)*10, y: u.y - 4, vx: (Math.random()-0.5)*10, vy: -22 - Math.random()*14, life: 0.85, maxLife: 0.85, size: 10, smoke: true, color: 'rgba(22,24,28,0.58)' });
           if (u.hp < u.maxHp * 0.28 && Math.random() < 0.45) {
-            s.particles.push({ x: u.x + (Math.random()-0.5)*8, y: u.y - altOff, vx: (Math.random()-0.5)*14, vy: -26 - Math.random()*14, life: 0.32, maxLife: 0.32, size: 5, smoke: true, color: 'rgba(251,146,60,0.85)' });
+            s.particles.push({ x: u.x + (Math.random()-0.5)*8, y: u.y - 4, vx: (Math.random()-0.5)*14, vy: -26 - Math.random()*14, life: 0.32, maxLife: 0.32, size: 5, smoke: true, color: 'rgba(251,146,60,0.85)' });
           }
         }
       }
@@ -1499,12 +2095,14 @@
       }
     }
 
-    // Soft separation within same movement layer
+    // Soft separation within same movement layer (ignore parked aircraft on exact pads!)
     for (let i = 0; i < s.units.length; i++) {
       const a = s.units[i], da = UNITS[a.type];
+      if (da.layer === 'air' && (a.airState === 'parked' || a.airState === 'landing' || a.airState === 'takingOff')) continue;
       for (let j = i + 1; j < s.units.length; j++) {
         const b = s.units[j], db = UNITS[b.type];
         if (da.layer !== db.layer) continue;
+        if (db.layer === 'air' && (b.airState === 'parked' || b.airState === 'landing' || b.airState === 'takingOff')) continue;
         const minD = da.radius + db.radius + 4, dx = b.x - a.x, dy = b.y - a.y, d2 = dx*dx + dy*dy;
         if (d2 > 0.01 && d2 < minD * minD) {
           const d = Math.sqrt(d2), push = (minD - d) * 0.32;
@@ -1519,7 +2117,7 @@
       const p = s.projectiles[i];
       if (p.homing) {
         const t = s.units.find(u => u.id === p.targetId);
-        if (t && t.hp > 0) { p.tx = t.x; p.ty = t.y - (UNITS[t.type].layer === 'air' ? 34 : 0); }
+        if (t && t.hp > 0) { p.tx = t.x; p.ty = t.y - (UNITS[t.type].layer === 'air' ? (t.alt || 34) : 0); }
       }
       const dx = p.tx - p.x, dy = p.ty - p.y, dist = Math.hypot(dx, dy), step = p.speed * sdt;
       if (['rocket', 'sam', 'air_missile', 'artillery', 'torpedo'].includes(p.type) && Math.random() < 0.72) {
@@ -1593,7 +2191,7 @@
 
   function findAdjacentWater(s, wx, wy) {
     const sc = Math.floor(wx / TILE), sr = Math.floor(wy / TILE);
-    for (let rad = 2; rad <= 5; rad++) {
+    for (let rad = 2; rad <= 6; rad++) {
       for (let dr = -rad; dr <= rad; dr++) for (let dc = -rad; dc <= rad; dc++) {
         const nc = sc + dc, nr = sr + dr;
         if (nr >= 1 && nr < ROWS - 1 && nc >= 1 && nc < COLS - 1 && s.grid[nr][nc] === T_WATER && s.occupied[nr][nc] === 0) {
@@ -1611,7 +2209,7 @@
       const c = Math.floor(px / TILE), r = Math.floor(py / TILE);
       const t = s.grid[r]?.[c];
       if (layer === 'naval') return t === T_WATER && s.occupied[r]?.[c] === 0;
-      return t !== undefined && t !== T_CHASM && t !== T_ROCK && t !== T_WATER && s.occupied[r]?.[c] === 0;
+      return t !== undefined && t !== T_CHASM && t !== T_ROCK && t !== T_WATER && t !== T_CLIFF && s.occupied[r]?.[c] === 0;
     };
     if (ok(nx, ny)) { u.x = nx; u.y = ny; }
     else if (ok(nx, u.y)) u.x = nx;
@@ -1639,7 +2237,7 @@
       if (u.cargo >= def.capacity) { u.harvestState = 'returnRef'; u.path = []; return; }
       if (u.path.length === 0 && u.repathCD <= 0) {
         const p = findOre();
-        if (p) { if (Math.hypot(p.x - u.x, p.y - u.y) < 38) u.harvestState = 'mining'; else { u.path = findPath(s, u.x, u.y, p.x, p.y, 'ground', false); u.repathCD = 1.0; } }
+        if (p) { if (Math.hypot(p.x - u.x, p.y - u.y) < 42) u.harvestState = 'mining'; else { u.path = findPath(s, u.x, u.y, p.x, p.y, 'ground', false); u.repathCD = 1.0; } }
       }
     } else if (u.harvestState === 'mining') {
       const c = Math.floor(u.x / TILE), r = Math.floor(u.y / TILE); let mined = false;
@@ -1648,23 +2246,47 @@
         if (nr >= 0 && nr < ROWS && nc >= 0 && nc < COLS && s.ore[nr][nc] > 0) {
           const amt = Math.min(s.ore[nr][nc], 48 * hMult * dt, def.capacity - u.cargo);
           s.ore[nr][nc] -= amt; u.cargo += amt; mined = true;
+          // Golden crystal digging sparks & dust around active front bucket scoop!
+          if (Math.random() < 0.35) {
+            const sx = u.x + (u.facingLeft ? -16 : 16), sy = u.y + 4;
+            s.particles.push({ x: sx, y: sy, vx: (Math.random()-0.5)*36, vy: -26 - Math.random()*24, gravity: 150, life: 0.42, maxLife: 0.42, size: 3.2, color: '#facc15' });
+          }
         }
       }
       if (u.cargo >= def.capacity - 1 || !mined) { u.harvestState = u.cargo > 15 ? 'returnRef' : 'seekOre'; u.path = []; }
     } else if (u.harvestState === 'returnRef') {
       const ref = findRef(); if (!ref) return;
       if (Math.hypot(ref.x - u.x, ref.y - u.y) < 92) {
-        const pay = Math.round(u.cargo); s.credits[u.faction] += pay; u.cargo = 0; u.harvestState = 'seekOre'; u.path = [];
-        if (u.faction === PLAYER && pay > 0) { SFX.play('cash'); s.markers.push({ x: ref.x, y: ref.y - 26, text: `+$${pay}`, color: '#facc15', life: 1.4, maxLife: 1.4 }); }
+        // Enter 1.65s hydraulic tipping dump animation right at the Refinery dock!
+        u.harvestState = 'dumping';
+        u.dumpTimer = 1.65;
+        u.path = [];
+        u.facingLeft = ref.x > u.x; // Back dump bed facing refinery!
       } else if (u.path.length === 0 && u.repathCD <= 0) { u.path = findPath(s, u.x, u.y, ref.x, ref.y + 42, 'ground', false); u.repathCD = 1.0; }
+    } else if (u.harvestState === 'dumping') {
+      u.dumpTimer -= dt;
+      // Pouring stream of golden mineral chunks out the tilted dump bed!
+      if (Math.random() < 0.55) {
+        const bx = u.x + (u.facingLeft ? 18 : -18), by = u.y - 2;
+        s.particles.push({ x: bx + (Math.random()-0.5)*8, y: by, vx: (u.facingLeft ? 22 : -22) + (Math.random()-0.5)*14, vy: -12 + Math.random()*14, gravity: 180, life: 0.38, maxLife: 0.38, size: 3.6, color: '#fbbf24' });
+      }
+      if (u.dumpTimer <= 0) {
+        const ref = findRef();
+        const pay = Math.round(u.cargo); s.credits[u.faction] += pay; u.cargo = 0; u.harvestState = 'seekOre'; u.path = [];
+        if (u.faction === PLAYER && pay > 0 && ref) {
+          SFX.play('cash');
+          s.markers.push({ x: ref.x, y: ref.y - 26, text: `+$${pay}`, color: '#facc15', life: 1.4, maxLife: 1.4 });
+        }
+      }
     }
-    if (u.path.length > 0 && u.harvestState !== 'mining') {
+    if (u.path.length > 0 && u.harvestState !== 'mining' && u.harvestState !== 'dumping') {
       const wp = u.path[0], dx = wp.x - u.x, dy = wp.y - u.y, dist = Math.hypot(dx, dy);
       if (dist < 14) u.path.shift();
       else {
         u.angle = turnAngle(u.angle, Math.atan2(dy, dx), 7.5 * dt);
         if (Math.abs(dx) > 2) u.facingLeft = dx < 0;
         moveUnitSafe(s, u, (dx / dist) * def.speed * hMult * dt, (dy / dist) * def.speed * hMult * dt, 'ground');
+        u.isMoving = true;
       }
     }
   }
@@ -1906,7 +2528,8 @@
           const dirInfo = resolveDirectionalSprite(def.sprite, u.angle || 0);
           s.wrecks.push({ x: u.x, y: u.y, sprite: dirInfo.key, flip: dirInfo.flip, drawW: def.drawW, sinking: true, life: 5.5, maxLife: 5.5 });
         } else if (isAir) {
-          spawnExplosion(u.x, u.y - 34, def.id === 'kirov_blimp' ? 1.8 : 1.15, false, false, { isAir: true, debris: 10 });
+          releaseAirPad(s, u.id);
+          spawnExplosion(u.x, u.y - (u.alt || 34), def.id === 'kirov_blimp' ? 1.8 : 1.15, false, false, { isAir: true, debris: 10 });
           if (def.id === 'kirov_blimp') {
             spawnExplosion(u.x - 18, u.y - 26, 1.25, false, false, { isAir: true, delay: 0.16 });
             spawnExplosion(u.x + 16, u.y - 38, 1.35, false, false, { isAir: true, delay: 0.30 });
@@ -1973,7 +2596,6 @@
   }
 
   function findEnemyHQFor(s, myFaction) {
-    // 70% focus player, 30% attack other AI rivals in 3-4 player matches!
     const candidates = s.buildings.filter(b => b.type === 'hq' && b.faction !== myFaction);
     if (candidates.length === 0) return null;
     const pHQ = candidates.find(b => b.faction === PLAYER);
@@ -2022,7 +2644,7 @@
         let sx = item.b.x + (Math.random() - 0.5) * 60;
         let sy = item.b.y + 42 + (Math.random() - 0.5) * 20;
         if (uDef.layer === 'naval') { const wp = findAdjacentWater(s, item.b.x, item.b.y); sx = wp.x; sy = wp.y; }
-        const u = spawnUnit(s, p, item.t, Math.max(30, Math.min(WORLD_W - 30, sx)), Math.max(30, Math.min(WORLD_H - 30, sy)));
+        const u = spawnUnit(s, p, item.t, Math.max(30, Math.min(WORLD_W - 30, sx)), Math.max(30, Math.min(WORLD_H - 30, sy)), uDef.layer === 'air' ? { airborne: true, noPad: true } : {});
         u.aiRole = 'attack';
         if (tgtHQ.faction === PLAYER) s.activeWaveIds.add(u.id);
         u.path = findPath(s, u.x, u.y, tgtHQ.x, tgtHQ.y, uDef.layer, true);
@@ -2038,13 +2660,15 @@
     SFX.play('alert');
   }
 
-  function triggerSuperweapon(wx, wy) {
-    const s = state; s.superweaponCD = 0; s.mode = 'normal'; SFX.play('superweapon'); s.shake = 14;
-    showRadio('☢ ¡Impacto nuclear/orbital confirmado sobre el objetivo!', 'sky');
-    s.beams.push({ x1: wx, y1: wy - 520, x2: wx, y2: wy, kind: 'orbital', life: 0.72, maxLife: 0.72 });
-    spawnExplosion(wx, wy, 2.1, true, false);
-    applySplashDamage(s, wx, wy, 175, 560, { antiArmor: 1.3 }, PLAYER, false);
-    applySplashDamage(s, wx, wy, 175, 420, { antiArmor: 1.3 }, PLAYER, true);
+  function triggerReconScan(wx, wy) {
+    const s = state;
+    if (!s.reconReady || s.playerFactionId !== 'red_pact') return;
+    s.reconTimer = 0; s.reconReady = false; s.mode = 'normal';
+    s.reconScans.push({ x: wx, y: wy, r: 340, life: 45, maxLife: 45 });
+    s.shockwaves.push({ x: wx, y: wy, t: 0, dur: 0.85, maxR: 340, color: 'rgba(56, 189, 248, 0.8)', width: 3.5 });
+    updateFog(s);
+    SFX.play('recon');
+    showRadio('🛰 ¡Reconocimiento aéreo completado! Zona circular revelada durante 45 segundos.', 'sky');
     updateModeButtons();
   }
 
@@ -2067,37 +2691,29 @@
     const c0 = Math.max(0, Math.floor(s.camX / TILE)), c1 = Math.min(COLS - 1, Math.ceil((s.camX + vw) / TILE));
     const r0 = Math.max(0, Math.floor(s.camY / TILE)), r1 = Math.min(ROWS - 1, Math.ceil((s.camY + vh) / TILE));
 
-    // 0. Animated realistic ocean sun-glints & gentle white coastal surf lapping onto the beach
-    if (s.mapId === 'bay') {
-      // Soft rolling sun-glint swells across open water
+    // 0. Animated organic water sun-glints & gentle curved shoreline foam ripples
+    if (s.coastEdges && s.coastEdges.length > 0) {
       ctx.save();
       for (let r = r0; r <= r1; r++) for (let c = c0; c <= c1; c++) {
-        if (s.grid[r][c] === T_WATER && ((r * 11 + c * 17) % 7 === 0)) {
+        if ((s.grid[r][c] === T_WATER || s.grid[r][c] === T_FORD) && ((r * 11 + c * 17) % 7 === 0)) {
           const ph = s.time * 1.45 + r * 0.9 + c * 0.6;
           const al = 0.05 + (Math.sin(ph) * 0.5 + 0.5) * 0.11;
-          const ox = Math.cos(ph * 0.7) * 8;
+          const ox = Math.cos(ph * 0.7) * 7;
           ctx.fillStyle = `rgba(210, 238, 250, ${al.toFixed(3)})`;
           ctx.beginPath();
-          ctx.ellipse(c * TILE + 20 + ox, r * TILE + 20 + Math.sin(ph) * 3, 14, 2.6, -0.18, 0, Math.PI * 2);
+          ctx.ellipse(c * TILE + 20 + ox, r * TILE + 20 + Math.sin(ph) * 2.5, 13, 2.4, -0.18, 0, Math.PI * 2);
           ctx.fill();
         }
       }
-      // Animated coastal white surf foam breathing onto the rocky/sandy beach
-      if (s.coastEdges && s.coastEdges.length > 0) {
-        for (const ce of s.coastEdges) {
-          if (ce.x < s.camX - 40 || ce.x > s.camX + vw + 40 || ce.y < s.camY - 40 || ce.y > s.camY + vh + 40) continue;
-          const wave = Math.sin(s.time * 1.9 + ce.phase);
-          const push = 4.5 + (wave * 0.5 + 0.5) * 6.5;
-          const alpha = 0.14 + (wave * 0.5 + 0.5) * 0.24;
-          ctx.strokeStyle = `rgba(226, 245, 255, ${alpha.toFixed(3)})`;
-          ctx.lineWidth = 2.6;
-          ctx.beginPath();
-          const tx = -ce.ny, ty = ce.nx;
-          const fx = ce.x + ce.nx * push, fy = ce.y + ce.ny * push;
-          ctx.moveTo(fx - tx * 15, fy - ty * 15);
-          ctx.lineTo(fx + tx * 15, fy + ty * 15);
-          ctx.stroke();
-        }
+      for (const ce of s.coastEdges) {
+        if (ce.x < s.camX - 30 || ce.x > s.camX + vw + 30 || ce.y < s.camY - 30 || ce.y > s.camY + vh + 30) continue;
+        const wave = Math.sin(s.time * 1.85 + ce.phase);
+        const alpha = 0.08 + (wave * 0.5 + 0.5) * 0.22;
+        const rad = 4.5 + (wave * 0.5 + 0.5) * 4.5;
+        ctx.fillStyle = `rgba(230, 246, 255, ${alpha.toFixed(3)})`;
+        ctx.beginPath();
+        ctx.ellipse(ce.x, ce.y, rad, rad * 0.58, ce.phase * 0.4, 0, Math.PI * 2);
+        ctx.fill();
       }
       ctx.restore();
     }
@@ -2147,7 +2763,7 @@
       if (SPRITES.ore) { const sz = 44 * sc; ctx.drawImage(SPRITES.ore, x + 20 - sz / 2, y + 20 - sz / 2 - 3, sz, sz); }
     }
 
-    // 3. Placement Ghost & Superweapon Reticle
+    // 3. Placement Ghost & Active Spy Recon Radar Rings
     if (s.placing) {
       const def = BUILDINGS[s.placing.id];
       const gc = Math.floor(mouse.wx / TILE - def.w / 2 + 0.5), gr = Math.floor(mouse.wy / TILE - def.h / 2 + 0.5);
@@ -2167,13 +2783,19 @@
         ctx.setLineDash([6, 4]); ctx.stroke(); ctx.setLineDash([]);
       }
     }
-    if (s.mode === 'superweapon') {
-      ctx.beginPath(); ctx.arc(mouse.wx, mouse.wy, 175, 0, Math.PI * 2);
-      ctx.fillStyle = 'rgba(56,189,248,0.18)'; ctx.fill();
-      ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2; ctx.setLineDash([8, 5]); ctx.stroke(); ctx.setLineDash([]);
+    for (const sc of s.reconScans) {
+      const pulse = 0.45 + Math.sin(s.time * 4) * 0.2;
+      ctx.save();
+      ctx.strokeStyle = `rgba(56, 189, 248, ${pulse.toFixed(2)})`;
+      ctx.lineWidth = 2; ctx.setLineDash([10, 6]);
+      ctx.beginPath(); ctx.arc(sc.x, sc.y, sc.r, 0, Math.PI * 2); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = 'rgba(56, 189, 248, 0.05)';
+      ctx.fill();
+      ctx.restore();
     }
 
-    // 3b. Naval Wakes underneath ships!
+    // 3b. Naval Wakes & Ford Splashes underneath ships!
     for (const pt of s.particles) {
       if (!pt.wake) continue;
       const a = Math.max(0, pt.life / pt.maxLife);
@@ -2184,12 +2806,12 @@
     }
     ctx.globalAlpha = 1;
 
-    // 4. Depth-sorted Ground Buildings + Ground & Naval Units
+    // 4. Depth-sorted Ground Buildings + Ground & Naval Units (and Parked Aircraft on top of Airfields!)
     const groundDraw = [];
     const airDraw = [];
     for (const b of s.buildings) {
       if (s.fogEnabled && b.faction !== PLAYER && !s.explored[b.row]?.[b.col]) continue;
-      groundDraw.push({ kind: 'b', y: (b.row + b.h) * TILE, obj: b });
+      groundDraw.push({ kind: 'b', y: (b.row + b.h) * TILE - (b.type === 'airfield' ? 28 : 0), obj: b });
     }
     for (const u of s.units) {
       if (s.fogEnabled && u.faction !== PLAYER && !s.visible[Math.floor(u.y / TILE)]?.[Math.floor(u.x / TILE)]) continue;
@@ -2202,21 +2824,16 @@
       else drawUnitIsoSprite(ctx, item.obj, s, s.selectedUnits.has(item.obj.id), false);
     }
 
-    // 5. Flying Aircraft Layer (above buildings & ground, with ground shadow below!)
-    airDraw.sort((a, b) => a.y - b.y);
+    // 5. Aircraft Layer (parked jets sit neatly ON TOP of the 4 yellow Airfield pads; airborne jets soar high above!)
+    airDraw.sort((a, b) => (a.alt - b.alt) || (a.y - b.y));
     for (const u of airDraw) drawUnitIsoSprite(ctx, u, s, s.selectedUnits.has(u.id), true);
 
-    // 6. High-Craft Electric Tesla Bolts, Prism Lasers & Orbital Beam
+    // 6. High-Craft Electric Tesla Bolts & Prism Lasers
     for (const bm of s.beams) {
       const a = bm.life / bm.maxLife;
       ctx.save();
       ctx.globalCompositeOperation = 'lighter';
-      if (bm.kind === 'orbital') {
-        ctx.strokeStyle = `rgba(56,189,248,${a})`; ctx.lineWidth = 34 * a;
-        ctx.beginPath(); ctx.moveTo(bm.x1, bm.y1); ctx.lineTo(bm.x2, bm.y2); ctx.stroke();
-        ctx.strokeStyle = `rgba(255,255,255,${a})`; ctx.lineWidth = 12 * a;
-        ctx.beginPath(); ctx.moveTo(bm.x1, bm.y1); ctx.lineTo(bm.x2, bm.y2); ctx.stroke();
-      } else if (bm.kind === 'prism') {
+      if (bm.kind === 'prism') {
         ctx.shadowColor = '#38bdf8'; ctx.shadowBlur = 14;
         ctx.strokeStyle = `rgba(56,189,248,${a * 0.9})`; ctx.lineWidth = 8 * a;
         ctx.beginPath(); ctx.moveTo(bm.x1, bm.y1); ctx.lineTo(bm.x2, bm.y2); ctx.stroke();
@@ -2317,7 +2934,6 @@
           ctx.drawImage(sp, ex.x - sz / 2, ex.y - sz / 2, sz, sz);
         }
       } else {
-        // Dynamic warm ground illumination flash during detonation frames
         if (prog < 0.32) {
           const fl = (1 - prog / 0.32) * 0.52;
           const grad = ctx.createRadialGradient(ex.x, ex.y, 4, ex.x, ex.y, 92 * ex.scale);
@@ -2329,7 +2945,6 @@
           ctx.beginPath(); ctx.arc(ex.x, ex.y, 92 * ex.scale, 0, Math.PI * 2); ctx.fill();
           ctx.globalCompositeOperation = 'source-over';
         }
-        // Select exact frame in 6-frame cinematic sequence (fx_real_0 -> fx_real_5)
         let fIdx = 0;
         if (prog < 0.11) fIdx = 0;
         else if (prog < 0.25) fIdx = 1;
@@ -2364,6 +2979,17 @@
         if (!s.explored[r][c]) { ctx.fillStyle = 'rgba(8,11,15,0.93)'; ctx.fillRect(c * TILE, r * TILE, TILE, TILE); }
         else if (!s.visible[r][c]) { ctx.fillStyle = 'rgba(8,11,15,0.40)'; ctx.fillRect(c * TILE, r * TILE, TILE, TILE); }
       }
+    }
+
+    // 12. Red Pact Circular Spy Recon Targeting Reticle (drawn ABOVE fog so you can scan black unexplored areas!)
+    if (s.mode === 'recon') {
+      ctx.save();
+      ctx.beginPath(); ctx.arc(mouse.wx, mouse.wy, 340, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(56, 189, 248, 0.14)'; ctx.fill();
+      ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.5; ctx.setLineDash([10, 6]); ctx.stroke(); ctx.setLineDash([]);
+      ctx.fillStyle = '#bae6fd'; ctx.font = 'bold 12px monospace'; ctx.textAlign = 'center';
+      ctx.fillText('🛰 CLIC PARA ESCANEAR ZONA', mouse.wx, mouse.wy - 8);
+      ctx.restore();
     }
     ctx.restore();
 
@@ -2400,6 +3026,20 @@
 
     if (isGhost) return;
 
+    // Live 4-slot parking indicator badge on every Airfield!
+    if (b.type === 'airfield' && b.slots) {
+      let used = 0;
+      for (let k = 0; k < 4; k++) if (b.slots[k]) used++;
+      ctx.fillStyle = 'rgba(11, 16, 23, 0.85)';
+      ctx.fillRect(x + w - 46, y + 4, 42, 16);
+      ctx.strokeStyle = used >= 4 ? '#f59e0b' : '#38bdf8';
+      ctx.lineWidth = 1;
+      ctx.strokeRect(x + w - 46, y + 4, 42, 16);
+      ctx.fillStyle = used >= 4 ? '#fcd34d' : '#bae6fd';
+      ctx.font = 'bold 10px monospace'; ctx.textAlign = 'center';
+      ctx.fillText(`✈${used}/4`, x + w - 25, y + 15);
+    }
+
     if (b.type === 'tesla' || b.type === 'prism_tower') {
       const powered = !s.lowPower[b.faction];
       if (powered) {
@@ -2428,24 +3068,38 @@
   function drawUnitIsoSprite(ctx, u, s, selected, isAir) {
     const def = UNITS[u.type];
     const teamColor = s.playerColors[u.faction] || '#ef4444';
-    const alt = isAir ? 36 + Math.sin(s.time * 3.5 + u.id) * 3.5 : 0;
+    const alt = isAir ? (u.alt > 2 ? u.alt + Math.sin(s.time * 3.5 + u.id) * 2.5 : u.alt) : 0;
+    const isParked = isAir && u.airState === 'parked';
 
-    // Ground/water contact shadow
-    ctx.fillStyle = isAir ? 'rgba(0,0,0,0.26)' : (def.layer === 'naval' ? 'rgba(4,16,28,0.44)' : 'rgba(0,0,0,0.42)');
+    // Ground/water contact shadow (close when parked/ground, far below when flying!)
+    ctx.fillStyle = (isAir && alt > 8) ? 'rgba(0,0,0,0.24)' : (def.layer === 'naval' ? 'rgba(4,16,28,0.44)' : 'rgba(0,0,0,0.42)');
     ctx.beginPath();
-    ctx.ellipse(u.x + (isAir ? 12 : 2), u.y + (isAir ? 16 : 6), def.radius * (isAir ? 1.05 : 1.18), def.radius * 0.62, 0, 0, Math.PI * 2);
+    const shOff = isAir ? (alt / 38) * 12 : 2;
+    ctx.ellipse(u.x + shOff, u.y + (isAir ? (alt / 38) * 14 + 4 : 6), def.radius * (isParked ? 0.85 : 1.08), def.radius * 0.56, 0, 0, Math.PI * 2);
     ctx.fill();
 
     // Tactical team/selection ring
     ctx.strokeStyle = selected ? '#4ade80' : teamColor;
-    ctx.globalAlpha = selected ? 1.0 : 0.56;
+    ctx.globalAlpha = selected ? 1.0 : (isParked ? 0.35 : 0.56);
     ctx.lineWidth = selected ? 2.4 : 1.4;
-    ctx.beginPath(); ctx.ellipse(u.x, u.y + 3 - alt * 0.15, def.radius + (selected ? 6 : 2), (def.radius + (selected ? 4 : 1)) * 0.65, 0, 0, Math.PI * 2); ctx.stroke();
+    ctx.beginPath(); ctx.ellipse(u.x, u.y + 3 - alt * 0.15, def.radius + (selected ? 6 : 1), (def.radius + (selected ? 4 : 1)) * 0.62, 0, 0, Math.PI * 2); ctx.stroke();
     ctx.globalAlpha = 1;
 
-    // True 8-direction sprite selection (N, NE, E, SE, S + mirrored NW, W, SW) for vehicles/ships/aircraft!
-    let spriteKey = def.sprite, flipX = !!u.facingLeft;
-    if (def.directional) {
+    // Resolve sprite: Animated Infantry walk cycle / Animated Harvester scoop & tipping bed / 8-direction Vehicles & Aircraft!
+    let spriteKey = def.sprite, flipX = !!u.facingLeft, stepBob = 0;
+    if (def.walkAnim) {
+      const cycle = [0, 1, 2, 1];
+      const fIdx = u.isMoving ? cycle[Math.floor(u.walkPhase) % 4] : 1;
+      spriteKey = `${def.sprite}_f${fIdx}`;
+      if (u.isMoving) stepBob = (fIdx === 1 ? -1.8 : 0.4);
+    } else if (def.isHarvester && u.harvestState === 'dumping') {
+      spriteKey = 'harvester_dump';
+      flipX = !!u.facingLeft;
+    } else if (def.isHarvester && u.harvestState === 'mining') {
+      spriteKey = (Math.floor(s.time * 3.2) % 2 === 0) ? 'harvester_mine' : 'harvester_iso_se';
+      flipX = !!u.facingLeft;
+      stepBob = Math.sin(s.time * 10) * 1.2;
+    } else if (def.directional) {
       const dirInfo = resolveDirectionalSprite(def.sprite, u.angle || 0);
       spriteKey = dirInfo.key;
       flipX = dirInfo.flip;
@@ -2453,17 +3107,17 @@
 
     const sp = getTeamSprite(spriteKey, u.faction, teamColor);
     ctx.save();
-    ctx.translate(u.x, u.y - alt);
+    ctx.translate(u.x, u.y - alt + stepBob);
     if (def.stealth && u.stealthReveal <= 0) ctx.globalAlpha = u.faction === PLAYER ? 0.55 : 0.32;
 
     if (sp) {
       ctx.save();
       if (flipX) ctx.scale(-1, 1);
       const sw = sp.naturalWidth || sp.width, sh = sp.naturalHeight || sp.height;
-      // Normalize by max(sw, sh) so N/S vertical ships & tanks stay identical physical size to E/W!
-      const sc = (def.drawW || 60) / Math.max(sw, sh);
+      const baseDraw = isParked ? (def.drawW || 62) * 0.80 : (def.drawW || 60);
+      const sc = baseDraw / Math.max(sw, sh);
       const dw = sw * sc, dh = sh * sc;
-      ctx.drawImage(sp, -dw / 2, -dh * 0.54, dw, dh);
+      ctx.drawImage(sp, -dw / 2, -dh * (def.walkAnim ? 0.72 : 0.54), dw, dh);
       ctx.restore();
     } else {
       ctx.fillStyle = teamColor; ctx.fillRect(-12, -8, 24, 16);
@@ -2483,6 +3137,16 @@
     ctx.restore();
 
     if (selected || u.hp < u.maxHp) drawHealthBar(ctx, u.x - 16, u.y - alt - def.radius - 14, 32, 4, u.hp / u.maxHp);
+    // Aircraft ammo indicator pips (shows how many missiles/bombs remain before returning to base!)
+    if (isAir && u.maxAmmo > 0 && (selected || u.ammo < u.maxAmmo || isParked)) {
+      const pipW = Math.min(5, Math.floor(28 / u.maxAmmo));
+      const totalW = u.maxAmmo * (pipW + 1);
+      const px0 = u.x - totalW / 2, py0 = u.y - alt - def.radius - 8;
+      for (let k = 0; k < u.maxAmmo; k++) {
+        ctx.fillStyle = k < u.ammo ? '#38bdf8' : 'rgba(30,41,59,0.85)';
+        ctx.fillRect(px0 + k * (pipW + 1), py0, pipW, 3);
+      }
+    }
   }
 
   function drawHealthBar(ctx, x, y, w, h, ratio) {
@@ -2494,17 +3158,25 @@
 
   function renderMinimap(s, vw, vh) {
     const mw = miniCanvas.width, mh = miniCanvas.height, sx = mw / COLS, sy = mh / ROWS;
-    miniCtx.fillStyle = '#332419'; miniCtx.fillRect(0, 0, mw, mh);
+    miniCtx.fillStyle = '#33281d'; miniCtx.fillRect(0, 0, mw, mh);
     for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) {
       if (s.fogEnabled && !s.explored[r][c]) { miniCtx.fillStyle = '#080b0f'; miniCtx.fillRect(c * sx, r * sy, Math.ceil(sx), Math.ceil(sy)); continue; }
       const t = s.grid[r][c];
       if (t === T_WATER) miniCtx.fillStyle = '#0c4a6e';
+      else if (t === T_FORD) miniCtx.fillStyle = '#38bdf8';
+      else if (t === T_HIGH) miniCtx.fillStyle = '#5c6648';
+      else if (t === T_RAMP) miniCtx.fillStyle = '#8b7e66';
+      else if (t === T_CLIFF) miniCtx.fillStyle = '#3b322b';
       else if (t === T_CHASM) miniCtx.fillStyle = '#0c2924';
       else if (t === T_BRIDGE) miniCtx.fillStyle = '#94a3b8';
-      else if (t === T_ROCK) miniCtx.fillStyle = '#7c533c';
+      else if (t === T_ROCK) miniCtx.fillStyle = '#6e6256';
       else if (s.ore[r][c] > 0) miniCtx.fillStyle = '#eab308';
       else continue;
       miniCtx.fillRect(c * sx, r * sy, Math.ceil(sx), Math.ceil(sy));
+    }
+    for (const sc of s.reconScans) {
+      miniCtx.strokeStyle = '#38bdf8'; miniCtx.lineWidth = 1.2;
+      miniCtx.beginPath(); miniCtx.arc((sc.x / WORLD_W) * mw, (sc.y / WORLD_H) * mh, (sc.r / WORLD_W) * mw, 0, Math.PI * 2); miniCtx.stroke();
     }
     for (const b of s.buildings) {
       if (s.fogEnabled && b.faction !== PLAYER && !s.explored[b.row]?.[b.col]) continue;
@@ -2598,9 +3270,10 @@
           btn.dataset.kind = 'unit'; btn.dataset.id = u.id;
           btn.className = 'metal-btn build-card';
           const tag = u.layer === 'air' ? '<span class="layer-tag">✈ Aire</span>' : (u.layer === 'naval' ? '<span class="layer-tag">⚓ Mar</span>' : (u.targets === 'both' ? '<span class="layer-tag">🎯 AA</span>' : ''));
+          const thumbSprite = u.walkAnim ? `${u.sprite}_f1` : (u.directional ? `${u.sprite}_se` : u.sprite);
           btn.innerHTML = `
             <div class="progress-bar" style="background:rgba(56,189,248,0.22);"></div>
-            <div class="card-thumb-wrap"><img src="${assetSrc(u.directional ? u.sprite + '_se' : u.sprite, 'png')}" alt="${u.name}" />${tag}<span class="count-badge hidden">x1</span></div>
+            <div class="card-thumb-wrap"><img src="${assetSrc(thumbSprite, 'png')}" alt="${u.name}" />${tag}<span class="count-badge hidden">x1</span></div>
             <div class="card-top"><span class="truncate" style="font-weight:800;font-size:11px;color:#f1f5f9;">${u.name}</span></div>
             <div class="card-mid mono"><span class="cost-lbl">$${u.cost}</span><span style="color:#94a3b8;">HP ${u.hp}</span></div>
             <div class="status-lbl card-bot">${u.time}s</div>
@@ -2610,6 +3283,15 @@
             SFX.init();
             if (!hasBuilding(state, PLAYER, u.producer) || (u.req && !hasBuilding(state, PLAYER, u.req)) || state.credits[PLAYER] < u.cost) return;
             const q = state.queues.units;
+            if (u.layer === 'air') {
+              const cap = getAirCapacity(state, PLAYER);
+              const queuedAir = (q && UNITS[q.id].layer === 'air') ? q.count : 0;
+              if (cap.used + queuedAir >= cap.total) {
+                showRadio(`✈ Aeródromos llenos (${cap.used}/${cap.total}). Construye otro Aeródromo para más aviones.`, 'rose');
+                SFX.play('alert');
+                return;
+              }
+            }
             if (!q) { state.credits[PLAYER] -= u.cost; state.queues.units = { id: u.id, progress: 0, total: u.time, count: 1 }; syncBuildGrid(); }
             else if (q.id === u.id && q.count < 9) { state.credits[PLAYER] -= u.cost; q.count++; syncBuildGrid(); }
           };
@@ -2646,15 +3328,22 @@
         const prodMet = hasBuilding(s, PLAYER, u.producer), techMet = !u.req || hasBuilding(s, PLAYER, u.req);
         const reqMet = prodMet && techMet, isQ = q && q.id === u.id, afford = s.credits[PLAYER] >= u.cost;
         const busyOther = q && q.id !== u.id, badge = btn.querySelector('.count-badge');
-        btn.disabled = !reqMet || busyOther || (!isQ && !afford) || (isQ && (!afford || q.count >= 9));
+        let airFull = false, airCapText = '';
+        if (u.layer === 'air' && reqMet) {
+          const cap = getAirCapacity(s, PLAYER);
+          const queuedAir = (q && UNITS[q.id].layer === 'air') ? q.count : 0;
+          airFull = (cap.used + queuedAir) >= cap.total;
+          airCapText = `${cap.used}/${cap.total}`;
+        }
+        btn.disabled = !reqMet || busyOther || airFull || (!isQ && !afford) || (isQ && (!afford || q.count >= 9));
         btn.classList.toggle('active', !!isQ);
         const pct = isQ ? Math.floor((q.progress / q.total) * 100) : 0;
         bar.style.width = isQ ? `${pct}%` : '0%';
         badge.classList.toggle('hidden', !isQ); if (isQ) badge.textContent = `x${q.count}`;
         costLbl.style.color = afford ? '#fbbf24' : '#fb7185';
         const miss = !prodMet ? BUILDINGS[u.producer].name : (u.req && !techMet ? BUILDINGS[u.req].name : '');
-        statusLbl.style.color = !reqMet ? '#fb7185' : isQ ? '#7dd3fc' : '#94a3b8';
-        statusLbl.textContent = isQ ? `Entrenando ${pct}%` : !reqMet ? `Req: ${miss}` : `${u.time}s`;
+        statusLbl.style.color = (!reqMet || airFull) ? '#fb7185' : isQ ? '#7dd3fc' : '#94a3b8';
+        statusLbl.textContent = isQ ? `Entrenando ${pct}%` : !reqMet ? `Req: ${miss}` : airFull ? `Lleno (${airCapText})` : (u.layer === 'air' ? `${u.time}s • ✈${airCapText}` : `${u.time}s`);
       }
     }
   }
@@ -2672,10 +3361,41 @@
     const s = state; if (!s) return;
     document.getElementById('btnRepair').classList.toggle('active', s.mode === 'repair');
     document.getElementById('btnSell').classList.toggle('active', s.mode === 'sell');
-    const sw = document.getElementById('btnSuperweapon'), hasTech = hasBuilding(s, PLAYER, 'tech');
-    const ready = hasTech && s.superweaponCD >= s.superweaponMaxCD && !s.lowPower[PLAYER];
-    sw.disabled = !ready; sw.classList.toggle('ready', ready); sw.classList.toggle('active', s.mode === 'superweapon');
-    sw.textContent = !hasTech ? FACTIONS[s.playerFactionId].superweaponName : ready ? '☢ ¡LISTO!' : `☢ ${Math.ceil(s.superweaponMaxCD - s.superweaponCD)}s`;
+    const rb = document.getElementById('btnRecon');
+    const topLbl = document.getElementById('reconTopLabel');
+    const hasAf = hasBuilding(s, PLAYER, 'airfield');
+    const isWest = s.playerFactionId === 'west_alliance';
+    const rem = Math.max(0, Math.ceil(s.reconMaxTime - s.reconTimer));
+    const mmss = `${Math.floor(rem / 60)}:${String(rem % 60).padStart(2, '0')}`;
+
+    if (topLbl) {
+      if (!hasAf) {
+        topLbl.textContent = '🛰 Sin Aeródromo';
+        topLbl.style.color = '#94a3b8';
+      } else if (isWest) {
+        topLbl.textContent = s.reconFullMap ? '🛰 SATÉLITE: MAPA TOTAL ✓' : `🛰 Satélite GPS: ${mmss}`;
+        topLbl.style.color = s.reconFullMap ? '#34d399' : '#38bdf8';
+      } else {
+        topLbl.textContent = s.reconReady ? '🛰 ESCÁNER ESPÍA: ¡LISTO!' : `🛰 Escáner Espía: ${mmss}`;
+        topLbl.style.color = s.reconReady ? '#fbbf24' : '#fb923c';
+      }
+    }
+    if (rb) {
+      if (!hasAf) {
+        rb.disabled = true; rb.classList.remove('ready', 'active');
+        rb.textContent = isWest ? '🛰 Satélite (1:00)' : '🛰 Espía (1:00)';
+      } else if (isWest) {
+        rb.disabled = !s.reconFullMap;
+        rb.classList.toggle('ready', s.reconFullMap);
+        rb.classList.remove('active');
+        rb.textContent = s.reconFullMap ? '🛰 MAPA TOTAL ✓' : `🛰 Satélite ${mmss}`;
+      } else {
+        rb.disabled = !s.reconReady;
+        rb.classList.toggle('ready', s.reconReady);
+        rb.classList.toggle('active', s.mode === 'recon');
+        rb.textContent = s.mode === 'recon' ? '🎯 MARCAR ZONA' : (s.reconReady ? '🛰 ¡ESCANEAR!' : `🛰 Espía ${mmss}`);
+      }
+    }
   }
 
   function updateHUD() {
@@ -2702,12 +3422,15 @@
       stopBtn.classList.remove('hidden');
     } else if (s.selectedBuildingId) {
       const b = s.buildings.find(x => x.id === s.selectedBuildingId);
-      if (b) selInfo.innerHTML = `<div class="truncate" style="font-weight:800;color:#7dd3fc;">${BUILDINGS[b.type].name} (${Math.ceil(b.hp)}/${b.maxHp} HP)</div><div class="truncate" style="color:#94a3b8;font-size:11px;">${BUILDINGS[b.type].desc}</div>`;
+      if (b) {
+        const extra = b.type === 'airfield' && b.slots ? ` • ✈ ${b.slots.filter(Boolean).length}/4 plazas` : '';
+        selInfo.innerHTML = `<div class="truncate" style="font-weight:800;color:#7dd3fc;">${BUILDINGS[b.type].name} (${Math.ceil(b.hp)}/${b.maxHp} HP${extra})</div><div class="truncate" style="color:#94a3b8;font-size:11px;">${BUILDINGS[b.type].desc}</div>`;
+      }
       stopBtn.classList.add('hidden');
     } else {
       const fac = FACTIONS[s.playerFactionId];
-      const mapName = s.mapId === 'bay' ? 'Bahía de Hierro' : (s.mapId === 'highway' ? 'Autopista Quebrada' : 'Cañón Tóxico');
-      selInfo.innerHTML = `<div class="truncate" style="font-weight:800;color:#f1f5f9;">${fac.name} — ${mapName} (${s.playerCount}J)</div><div class="truncate" style="color:#94a3b8;font-size:11px;">Arrastra Clic Izq. seleccionar (Tierra/Aire/Mar) • Clic Der. mover/atacar • WASD cámara</div>`;
+      const mapName = s.mapId === 'bay' ? 'Bahía de Hierro' : (s.mapId === 'highway' ? 'Río y Cordillera' : 'Valle de los Riscos');
+      selInfo.innerHTML = `<div class="truncate" style="font-weight:800;color:#f1f5f9;">${fac.name} — ${mapName} [${s.mapSize}] (${s.playerCount}J)</div><div class="truncate" style="color:#94a3b8;font-size:11px;">Arrastra Clic Izq. seleccionar • Clic Der. mover/atacar (aviones despegan al ordenar) • WASD cámara</div>`;
       stopBtn.classList.add('hidden');
     }
     updateModeButtons();
@@ -2715,8 +3438,8 @@
 
   function showStartMenu() {
     if (state) state.paused = true;
-    document.getElementById('modalTitle').textContent = 'IRON VOLT: GUERRA FRÍA';
-    document.getElementById('modalSubtitle').textContent = 'Pacto Rojo vs Alianza Occidental • Sprites Isométricos 3/4 • Tierra, Aire y Mar';
+    document.getElementById('modalTitle').textContent = 'IRON VOLT: OPERACIONES TÁCTICAS';
+    document.getElementById('modalSubtitle').textContent = 'Mapas S/M/L • Costas Orgánicas • Aeródromos 4 Plazas • Reconocimiento Aéreo 1:00';
     document.getElementById('modalOverlay').classList.remove('hidden');
   }
 
@@ -2725,7 +3448,7 @@
     const mins = Math.floor(state.time / 60), secs = String(Math.floor(state.time % 60)).padStart(2, '0');
     document.getElementById('modalTitle').textContent = victory ? '🏆 ¡VICTORIA TOTAL!' : '💀 DERROTA — BASE CAÍDA';
     document.getElementById('modalSubtitle').textContent = victory ? 'Has dominado tierra, mar y aire destruyendo todos los Centros de Mando rivales.' : 'Las fuerzas enemigas han destruido tu Centro de Mando.';
-    SFX.play(victory ? 'ready' : 'superweapon');
+    SFX.play(victory ? 'ready' : 'explosion');
     const savedBody = document.getElementById('modalBody').innerHTML;
     document.getElementById('modalBody').innerHTML = `
       <div class="grid-3">
@@ -2771,7 +3494,7 @@
     mouse.wx = mouse.x + state.camX; mouse.wy = mouse.y + state.camY;
 
     if (e.button === 0) {
-      if (state.mode === 'superweapon') { triggerSuperweapon(mouse.wx, mouse.wy); return; }
+      if (state.mode === 'recon') { triggerReconScan(mouse.wx, mouse.wy); return; }
       if (state.mode === 'repair' || state.mode === 'sell') {
         const b = findBuildingAt(state, mouse.wx, mouse.wy, PLAYER);
         if (b) {
@@ -2788,13 +3511,19 @@
         const def = BUILDINGS[state.placing.id];
         const gc = Math.floor(mouse.wx / TILE - def.w / 2 + 0.5), gr = Math.floor(mouse.wy / TILE - def.h / 2 + 0.5);
         if (canPlaceBuilding(state, PLAYER, state.placing.id, gc, gr)) {
-          const nb = placeBuildingDirect(state, PLAYER, state.placing.id, gc, gr);
+          const placedId = state.placing.id;
+          const nb = placeBuildingDirect(state, PLAYER, placedId, gc, gr);
           state.stats.buildingsBuilt++;
-          if (state.placing.id === 'refinery') spawnUnit(state, PLAYER, 'harvester', nb.x, Math.min(WORLD_H - 30, nb.y + 48));
+          if (placedId === 'refinery') spawnUnit(state, PLAYER, 'harvester', nb.x, Math.min(WORLD_H - 30, nb.y + 48));
+          if (placedId === 'airfield') {
+            showRadio(state.playerFactionId === 'west_alliance'
+              ? '✈ Aeródromo listo (4 plazas). Enlace Satélite GPS iniciado (1:00 para revelar todo el mapa).'
+              : '✈ Aeródromo listo (4 plazas). Reloj del Escáner Espía iniciado (1:00).', 'sky');
+          }
           state.queues[state.placing.queueKey] = null; state.placing = null;
-          recalcPower(state); updateFog(state); updatePlacementUI(); syncBuildGrid(); SFX.play('place');
+          recalcPower(state); updateFog(state); updatePlacementUI(); syncBuildGrid(); updateModeButtons(); SFX.play('place');
         } else {
-          showRadio(def.navalOnly ? 'El Astillero Naval debe colocarse sobre agua costera cerca de tu base.' : 'Coloca la estructura en terreno despejado cerca de tu base.', 'rose');
+          showRadio(def.navalOnly ? 'El Astillero Naval debe colocarse sobre agua costera cerca de tu base.' : 'Coloca la estructura en terreno despejado (sin riscos, agua ni vados) cerca de tu base.', 'rose');
           SFX.play('alert');
         }
         return;
@@ -2816,7 +3545,7 @@
         state.selectedBuildingId = null;
         for (const u of state.units) {
           if (u.faction !== PLAYER || UNITS[u.type].isHarvester) continue;
-          const uy = u.y - (UNITS[u.type].layer === 'air' ? 34 : 0);
+          const uy = u.y - (UNITS[u.type].layer === 'air' ? (u.alt || 0) : 0);
           if (u.x >= x0 && u.x <= x1 && uy >= y0 && uy <= y1) state.selectedUnits.add(u.id);
         }
       } else {
@@ -2840,7 +3569,7 @@
     for (const u of s.units) {
       if (factionFilter === PLAYER && u.faction !== PLAYER) continue;
       if (factionFilter === 'enemy' && u.faction === PLAYER) continue;
-      const uy = u.y - (UNITS[u.type].layer === 'air' ? 34 : 0);
+      const uy = u.y - (UNITS[u.type].layer === 'air' ? (u.alt || 0) : 0);
       if (Math.hypot(u.x - wx, uy - wy) <= UNITS[u.type].radius + 12) return u;
     }
     return null;
@@ -2858,26 +3587,47 @@
   function issueUnitOrder(wx, wy) {
     const s = state; if (s.selectedUnits.size === 0) return;
     const eu = findUnitAt(s, wx, wy, 'enemy'), eb = !eu ? findBuildingAt(s, wx, wy, 'enemy') : null;
+    const fb = (!eu && !eb) ? findBuildingAt(s, wx, wy, PLAYER) : null;
     const sel = s.units.filter(u => s.selectedUnits.has(u.id)), cols = Math.ceil(Math.sqrt(sel.length));
     sel.forEach((u, idx) => {
       const def = UNITS[u.type];
       if (def.isHarvester) { u.harvestState = 'seekOre'; u.path = findPath(s, u.x, u.y, wx, wy, 'ground', false); return; }
+      if (def.layer === 'air') {
+        if (fb && fb.type === 'airfield') {
+          u.targetId = null; u.targetType = null; u.path = []; u.attackMoveDest = null;
+          if (u.airState !== 'parked') u.airState = 'returning';
+          return;
+        }
+        if (u.maxAmmo > 0 && u.ammo <= 0) return; // Rearming on pad or RTB
+      }
       if (eu) {
         const euAir = UNITS[eu.type].layer === 'air';
         if (euAir && def.targets === 'ground') return; // Ground-only tank can't target jet
         u.targetId = eu.id; u.targetType = 'unit'; u.attackMoveDest = null;
         u.path = findPath(s, u.x, u.y, eu.x, eu.y, def.layer, false);
+        if (def.layer === 'air') {
+          if (u.airState === 'parked' || u.airState === 'landing') u.airState = 'takingOff';
+          else if (u.airState === 'returning') u.airState = 'flying';
+        }
       } else if (eb) {
         u.targetId = eb.id; u.targetType = 'building'; u.attackMoveDest = null;
         u.path = findPath(s, u.x, u.y, eb.x, eb.y, def.layer, false);
+        if (def.layer === 'air') {
+          if (u.airState === 'parked' || u.airState === 'landing') u.airState = 'takingOff';
+          else if (u.airState === 'returning') u.airState = 'flying';
+        }
       } else {
         const ox = ((idx % cols) - (cols - 1) / 2) * 34, oy = (Math.floor(idx / cols) - (Math.ceil(sel.length / cols) - 1) / 2) * 34;
         const dx = Math.max(24, Math.min(WORLD_W - 24, wx + ox)), dy = Math.max(24, Math.min(WORLD_H - 24, wy + oy));
         u.targetId = null; u.targetType = null; u.attackMoveDest = { x: dx, y: dy };
         u.path = findPath(s, u.x, u.y, dx, dy, def.layer, false);
+        if (def.layer === 'air') {
+          if (u.airState === 'parked' || u.airState === 'landing') u.airState = 'takingOff';
+          else if (u.airState === 'returning') u.airState = 'flying';
+        }
       }
     });
-    s.markers.push({ x: wx, y: wy, color: (eu || eb) ? '#ef4444' : '#4ade80', life: 0.45, maxLife: 0.45 });
+    s.markers.push({ x: wx, y: wy, color: (eu || eb) ? '#ef4444' : (fb && fb.type === 'airfield' ? '#38bdf8' : '#4ade80'), life: 0.45, maxLife: 0.45 });
   }
 
   function moveCameraToMinimap(e) {
@@ -2921,23 +3671,29 @@
     for (const u of state.units) if (u.faction === PLAYER && !UNITS[u.type].isHarvester) state.selectedUnits.add(u.id);
   }
   function stopSelectedUnits() {
-    for (const u of state.units) if (state.selectedUnits.has(u.id)) { u.path = []; u.targetId = null; u.attackMoveDest = null; }
+    for (const u of state.units) if (state.selectedUnits.has(u.id)) {
+      u.path = []; u.targetId = null; u.attackMoveDest = null;
+      if (UNITS[u.type].layer === 'air' && u.airState === 'flying') u.airState = 'returning';
+    }
   }
 
   function wireModalButtons() {
     const pRed = document.getElementById('pickRed'), pWest = document.getElementById('pickWest');
     const mBay = document.getElementById('pickMapBay'), mCan = document.getElementById('pickMapCanyon'), mHwy = document.getElementById('pickMapHighway');
+    const szS = document.getElementById('sizeS'), szM = document.getElementById('sizeM'), szL = document.getElementById('sizeL');
     const pl2 = document.getElementById('pl2'), pl3 = document.getElementById('pl3'), pl4 = document.getElementById('pl4');
     const dNorm = document.getElementById('diffNormal'), dHard = document.getElementById('diffHard');
 
     const syncPickUI = () => {
       if (pRed) { pRed.classList.toggle('sel-red', selectedFactionId === 'red_pact'); pWest.classList.toggle('sel-west', selectedFactionId === 'west_alliance'); }
       if (mBay) { mBay.classList.toggle('sel-map', selectedMapId === 'bay'); mCan.classList.toggle('sel-map', selectedMapId === 'canyon'); mHwy.classList.toggle('sel-map', selectedMapId === 'highway'); }
+      if (szS) { szS.classList.toggle('active', selectedMapSize === 'S'); szM.classList.toggle('active', selectedMapSize === 'M'); szL.classList.toggle('active', selectedMapSize === 'L'); }
       if (pl2) { pl2.classList.toggle('active', selectedPlayerCount === 2); pl3.classList.toggle('active', selectedPlayerCount === 3); pl4.classList.toggle('active', selectedPlayerCount === 4); }
       if (dNorm) { dNorm.classList.toggle('active', difficulty === 'normal'); dHard.classList.toggle('active', difficulty === 'hard'); }
     };
     if (pRed) { pRed.onclick = () => { selectedFactionId = 'red_pact'; syncPickUI(); }; pWest.onclick = () => { selectedFactionId = 'west_alliance'; syncPickUI(); }; }
     if (mBay) { mBay.onclick = () => { selectedMapId = 'bay'; syncPickUI(); }; mCan.onclick = () => { selectedMapId = 'canyon'; syncPickUI(); }; mHwy.onclick = () => { selectedMapId = 'highway'; syncPickUI(); }; }
+    if (szS) { szS.onclick = () => { selectedMapSize = 'S'; syncPickUI(); }; szM.onclick = () => { selectedMapSize = 'M'; syncPickUI(); }; szL.onclick = () => { selectedMapSize = 'L'; syncPickUI(); }; }
     if (pl2) { pl2.onclick = () => { selectedPlayerCount = 2; syncPickUI(); }; pl3.onclick = () => { selectedPlayerCount = 3; syncPickUI(); }; pl4.onclick = () => { selectedPlayerCount = 4; syncPickUI(); }; }
     if (dNorm) { dNorm.onclick = () => { difficulty = 'normal'; syncPickUI(); }; dHard.onclick = () => { difficulty = 'hard'; syncPickUI(); }; }
     syncPickUI();
@@ -2955,7 +3711,7 @@
     document.getElementById('btnPause').textContent = '⏸ Pausa';
     document.getElementById('btnPause').classList.remove('active');
     renderPerksBar(); resizeCanvas(); centerOnHQ(); renderBuildGrid(true); updatePlacementUI(); updateHUD();
-    showRadio(`Comandante, base lista (${state.playerCount} bandos). Prepara defensas antiaéreas y domina la bahía.`, 'amber');
+    showRadio(`Comandante, sector [${state.mapSize}] listo (${state.playerCount} bandos). Construye un Aeródromo para activar el reconocimiento de 1:00.`, 'amber');
     SFX.play('ready');
   }
 
@@ -2985,7 +3741,17 @@
   document.getElementById('btnStopUnits').onclick = () => { if (state) stopSelectedUnits(); };
   document.getElementById('btnRepair').onclick = () => { if (!state) return; state.placing = null; state.mode = state.mode === 'repair' ? 'normal' : 'repair'; updatePlacementUI(); updateModeButtons(); };
   document.getElementById('btnSell').onclick = () => { if (!state) return; state.placing = null; state.mode = state.mode === 'sell' ? 'normal' : 'sell'; updatePlacementUI(); updateModeButtons(); };
-  document.getElementById('btnSuperweapon').onclick = () => { if (!state) return; state.placing = null; state.mode = state.mode === 'superweapon' ? 'normal' : 'superweapon'; updatePlacementUI(); updateModeButtons(); };
+  document.getElementById('btnRecon').onclick = () => {
+    if (!state) return;
+    if (state.playerFactionId === 'west_alliance') {
+      if (state.reconFullMap) showRadio('🛰 Satélite GPS activo: todo el mapa está visible mientras mantengas un Aeródromo.', 'sky');
+      return;
+    }
+    if (!state.reconReady) return;
+    state.placing = null;
+    state.mode = state.mode === 'recon' ? 'normal' : 'recon';
+    updatePlacementUI(); updateModeButtons();
+  };
   document.getElementById('btnCancelPlace').onclick = () => { if (state) { state.placing = null; updatePlacementUI(); } };
 
   document.querySelectorAll('.tab-btn').forEach(btn => {

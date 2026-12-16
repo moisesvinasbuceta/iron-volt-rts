@@ -1,23 +1,24 @@
-# IRON VOLT: Guerra Fría — Edición Realismo Táctico (v0.6)
+# IRON VOLT: Guerra Fría — Operaciones Tácticas (v0.7)
 
-Juego de estrategia en tiempo real (**RTS clásico + Defensa de Torres + Mejoras Roguelike**) en HTML5, inspirado en *Command & Conquer: Red Alert* con **figuras militares 3D fotorrealistas en 8 direcciones**, océano realista con costa orgánica, y destrucción cinematográfica por **tierra, aire y mar** para **2 a 4 jugadores**.
+Juego de estrategia en tiempo real (**RTS clásico + Defensa de Torres + Mejoras Roguelike**) en HTML5, inspirado en *Command & Conquer: Red Alert* con **figuras militares 3D fotorrealistas en 8 direcciones**, costas orgánicas suaves, geografía táctica en tamaños **S / M / L**, aeródromos realistas de 4 plazas y reconocimiento aéreo asimétrico por **tierra, aire y mar** para **2 a 4 jugadores**.
 
 👉 **Jugar Demo En Vivo:** https://moisesvinasbuceta.github.io/iron-volt-rts/
 
-## Novedades de la v0.6 — *Realismo Táctico*
-- **Movimiento realista en 8 direcciones (N, NE, E, SE, S, SO, O, NO):** todos los blindados, camiones lanzacohetes, cosechadoras, barcos de guerra, submarinos, cazas, helicópteros y dirigibles usan **5 ángulos 3D pre-renderizados reales (+ simetría horizontal)** con giro suavizado hacia el rumbo y el objetivo (adiós al efecto de avanzar "siempre en diagonal").
-- **Arte militar fotorrealista completo (estilo *C&C Remastered / Company of Heroes*):** 95 sprites nuevos de alta fidelidad para edificios, defensas, escuadrones de infantería realista, blindados, buques, aeronaves, rocas y terreno europeo embarrado.
-- **Océano y costas realistas:** textura satelital de mar Atlántico con profundidad costera (turquesa en la orilla → azul profundo), playa orgánica con guijarros, espuma blanca animada rompiendo en la costa, destellos en el agua y estelas en V detrás de los barcos.
-- **Explosiones y destrucción de película:**
-  - Secuencia fotorrealista de **6 fotogramas** (destello incandescente → bola de fuego diésel → columna de humo negro denso) con iluminación dinámica sobre el terreno.
-  - **Géiseres de agua** cuando proyectiles o torpedos impactan en el mar.
-  - **Onda de choque expansiva**, chispas incandescentes con estela y gravedad, y **metralla/chatarra balística** volando y rebotando con estela de humo.
-  - **Restos de tanques calcinados ardiendo** sobre el cráter, **buques hundiéndose** bajo espuma y burbujas, colapsos de edificios en múltiples explosiones y humo/fuego activo en unidades dañadas (<50 % HP).
+## Novedades de la v0.7 — *Operaciones Tácticas*
+- **Infantería individual con piernas animadas:** soldados individuales fotorrealistas (Fusilero Rojo, Ranger OTAN y Soldado Antitanque RPG/Javelin) con **animación de zancada de 3 fotogramas** al marchar y postura de disparo en combate.
+- **Camión Cosechador con piezas móviles:** pala frontal recogiendo mineral con chispas doradas al minar y **caja basculante hidráulica levantada a 45°** vertiendo el mineral al descargar en la Refinería.
+- **Aeródromos realistas de 4 plazas:** máximo **4 aeronaves por Aeródromo**, aparcadas visiblemente sobre 4 pistas numeradas (`✈X/4`). Los aviones/helicópteros permanecen en tierra y **solo despegan cuando les das un objetivo o defienden la base**, consumen munición limitada y **vuelven a aterrizar para recargar y repararse**.
+- **Costas orgánicas y sin bordes cuadrados:** máscara de agua por píxeles suaves con textura real del océano Atlántico sobre playas curvas de arena/guijarros y espuma animada siguiendo el contorno natural de la costa.
+- **Mapas S, M y L + Geografía táctica avanzada:** selector de tamaño **S** (`60×38`), **M** (`84×54`) y **L** (`112×72`) en los 3 teatros (*Bahía de Hierro*, *Valle de los Riscos* y *Río y Cordillera*), incorporando **ríos sinuosos con vados de cruce**, **mesetas elevadas** (`+15 %` alcance y `+2` visión) bordeadas por **riscos y rampas**, y **cordilleras montañosas**.
+- **Sin Pulso / Superarma + Reloj de Reconocimiento Aéreo (1:00):**
+  - Eliminada por completo la superarma orbital/pulso para un equilibrio justo.
+  - Al construir un **Aeródromo**, se activa un **reloj visible de 1:00** en la barra superior y el panel lateral:
+    - **Alianza Occidental:** tras 1:00, el **Satélite GPS** revela todo el mapa mientras mantengas un Aeródromo en pie.
+    - **Pacto Rojo (Soviéticos):** cada 1:00 se recarga el **Escáner Espía**, permitiéndote elegir una **zona circular** del mapa para revelarla durante 45 s.
 
 ## Controles
-- **Clic Izquierdo / Arrastrar:** Seleccionar unidades o colocar edificio listo (Astilleros Navales se colocan sobre el mar costero)
-- **Clic Derecho:** Mover, atacar objetivo o cancelar elemento en cola (reembolso 100 %)
+- **Clic Izquierdo / Arrastrar:** Seleccionar unidades (incluidos aviones aparcados en el Aeródromo) o colocar edificio listo
+- **Clic Derecho:** Mover, atacar objetivo (los aviones despegan automáticamente; clic derecho sobre tu Aeródromo los manda a aterrizar) o cancelar cola (reembolso 100 %)
 - **WASD / Flechas / Minimapa:** Mover cámara
 - **Ctrl + 1 / 2 / 3:** Guardar grupos de control (`1 / 2 / 3` para seleccionarlos)
-- **Espacio:** Pausa Táctica (puedes dar órdenes y planear mientras está pausado)
-- **H:** Centrar cámara en tu base • **E:** Seleccionar todo el ejército • **X:** Detener unidades
+- **Espacio:** Pausa Táctica • **H:** Centrar en base • **E:** Seleccionar ejército • **X:** Detener / ordenar aterrizaje
