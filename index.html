@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>IRON VOLT v1.0 — Conflicto Global (8 Países, Galones y 30 Mapas)</title>
+  <title>IRON VOLT v1.1 — Conflicto Global (8 Países, Galones y 30 Mapas)</title>
   <style>
     *, *::before, *::after { box-sizing: border-box; user-select: none; -webkit-user-select: none; }
     html, body {
@@ -343,7 +343,7 @@
       <div class="top-bar-row">
         <div class="bar-pill">
           <span id="factionDot" class="dot" style="background:#38bdf8"></span>
-          <span style="font-weight:900;color:#fbbf24;letter-spacing:0.06em;">IRON VOLT <span style="font-size:10px;color:#94a3b8">v1.0</span></span>
+          <span style="font-weight:900;color:#fbbf24;letter-spacing:0.06em;">IRON VOLT <span style="font-size:10px;color:#94a3b8">v1.1</span></span>
           <span style="color:#475569">|</span>
           <span id="waveTimerLabel" class="mono" style="color:#fda4af;font-weight:700;">Oleada 1 en 0:42</span>
           <span style="color:#475569">|</span>
@@ -395,7 +395,7 @@
         <div id="coverHeroWrap" class="cover-hero">
           <img id="coverHeroImg" src="assets/cover.jpg" alt="IRON VOLT Key Art" />
           <div class="cover-hero-overlay">
-            <div style="font-size:11px;font-weight:900;letter-spacing:0.14em;color:#fbbf24;text-transform:uppercase;text-shadow:0 2px 6px #000;">RTS Conflicto Global v1.0 • 8 Países • Galones (^ ^^ ★) • 30 Mapas</div>
+            <div style="font-size:11px;font-weight:900;letter-spacing:0.14em;color:#fbbf24;text-transform:uppercase;text-shadow:0 2px 6px #000;">RTS Conflicto Global v1.1 • 8 Países • Galones (^ ^^ ★) • 30 Mapas</div>
             <h1 id="modalTitle" style="margin:2px 0 0;font-size:25px;font-weight:900;color:#fff;letter-spacing:0.05em;text-shadow:0 3px 12px rgba(0,0,0,0.9);">IRON VOLT: CONFLICTO GLOBAL</h1>
             <p id="modalSubtitle" style="margin:2px 0 0;font-size:12px;color:#e2e8f0;text-shadow:0 1px 6px #000;">Alianza Occidental (4 países) vs Bloque Oriental (4 países) • Armas exclusivas por nación</p>
           </div>
@@ -455,10 +455,14 @@
                 <div class="skirmish-label">⚔ Número de Bandos</div>
                 <div class="btn-row">
                   <button id="pl2" class="metal-btn active">2 Bandos (1v1)</button>
-                  <button id="pl3" class="metal-btn">3 Bandos (1v2)</button>
+                  <button id="pl3" class="metal-btn">3 Bandos</button>
                   <button id="pl4" class="metal-btn">4 Guerra Total</button>
                 </div>
-                <div style="font-size:11px;color:#94a3b8;">Cada rival despliega su propia base fortificada con aviación y oleadas.</div>
+                <div class="btn-row" style="margin-top:2px;">
+                  <button id="dipFFA" class="metal-btn active" style="font-size:11.5px;">⚔ Todos contra Todos</button>
+                  <button id="dipTeams" class="metal-btn" style="font-size:11.5px;">🤝 Alianza por Bloques</button>
+                </div>
+                <div id="diplomacyDesc" style="font-size:11px;color:#94a3b8;">Cada país combate por libre con su base y oleadas.</div>
               </div>
 
               <div class="skirmish-group">
@@ -477,7 +481,7 @@
                   <button id="diffNormal" class="metal-btn active">Normal</button>
                   <button id="diffHard" class="metal-btn">Veterano</button>
                 </div>
-                <div style="font-size:11px;color:#94a3b8;">Veterano acelera los asaltos combinados enemigos y refuerza sus oleadas.</div>
+                <div id="diffDesc" style="font-size:11px;color:#94a3b8;">Normal: sin sesgo contra ti; las IAs pelean entre ellas y reparan al &lt;70%.</div>
               </div>
 
               <div class="skirmish-group">
@@ -1104,9 +1108,41 @@
   const miniCtx = miniCanvas.getContext('2d');
 
   let terrainCache = null, state = null;
-  let selectedCountryId = 'usa', selectedFactionId = 'west_alliance', selectedMapId = 'bay', selectedMapSize = 'M', selectedPlayerCount = 2, difficulty = 'normal';
+  let selectedCountryId = 'usa', selectedFactionId = 'west_alliance', selectedMapId = 'bay', selectedMapSize = 'M', selectedPlayerCount = 2, selectedDiplomacy = 'ffa', difficulty = 'normal';
   let selectedStartCredits = 2000, wizardStep = 1, mapFilterCat = 'all', mapSearchQuery = '';
   let activeTab = 'base', builtTabKey = null, keys = {};
+
+  function areEnemies(s, f1, f2) {
+    if (f1 === f2) return false;
+    if (s && s.diplomacy === 'teams' && s.playerFactions) {
+      return s.playerFactions[f1] !== s.playerFactions[f2];
+    }
+    return true;
+  }
+  function areAllies(s, f1, f2) { return !areEnemies(s, f1, f2); }
+
+  function buildPlayerRoster(playerCountryId, count, dip) {
+    const p0 = getCountryDef(playerCountryId).id;
+    const f0 = COUNTRIES[p0].faction;
+    const opp = f0 === 'red_pact' ? WEST_COUNTRY_IDS : EAST_COUNTRY_IDS;
+    const same = (f0 === 'red_pact' ? EAST_COUNTRY_IDS : WEST_COUNTRY_IDS).filter(id => id !== p0);
+    const countries = [];
+    for (let p = 0; p < count; p++) {
+      if (p === 0) countries.push(p0);
+      else if (p === 1) countries.push(opp[0]);
+      else if (p === 2) countries.push(dip === 'teams' && count === 4 ? same[0] : opp[1]);
+      else countries.push(dip === 'teams' ? opp[1] : opp[2]);
+    }
+    const factions = countries.map(id => COUNTRIES[id].faction);
+    const colors = countries.map((id, p) => {
+      const pf = factions[p];
+      if (p === 0) return FACTIONS[pf].color;
+      if (dip === 'teams' && pf === f0) return '#22c55e'; // Distinct emerald ally color!
+      if (p === 1) return FACTIONS[pf].color;
+      return p === 2 ? '#facc15' : '#f97316';
+    });
+    return { countries, factions, colors };
+  }
   let mouse = { x: 0, y: 0, wx: 0, wy: 0, down: false, dragStartX: 0, dragStartY: 0, dragging: false };
   let radioTimeout = null, lastTime = performance.now(), minimapDragging = false, nextId = 1;
 
@@ -1861,25 +1897,13 @@
 
     const pCountry = getCountryDef(selectedCountryId);
     selectedFactionId = pCountry.faction;
-    const playerFactions = [];
-    const playerCountries = [];
-    const playerColors = [];
+    const roster = buildPlayerRoster(pCountry.id, selectedPlayerCount, selectedDiplomacy);
+    const playerCountries = roster.countries;
+    const playerFactions = roster.factions;
+    const playerColors = roster.colors;
     const credits = [];
     const powerGen = [], powerUse = [], lowPower = [];
-    const oppFac = selectedFactionId === 'red_pact' ? 'west_alliance' : 'red_pact';
-    const oppCountries = selectedFactionId === 'red_pact' ? WEST_COUNTRY_IDS : EAST_COUNTRY_IDS;
-    const sameCountries = (selectedFactionId === 'red_pact' ? EAST_COUNTRY_IDS : WEST_COUNTRY_IDS).filter(id => id !== pCountry.id);
-
     for (let p = 0; p < selectedPlayerCount; p++) {
-      let cId;
-      if (p === 0) cId = pCountry.id;
-      else if (p === 1) cId = oppCountries[0];
-      else if (p === 2) cId = oppCountries[1] || sameCountries[0];
-      else cId = oppCountries[2] || sameCountries[1] || oppCountries[0];
-      const pf = COUNTRIES[cId].faction;
-      playerCountries.push(cId);
-      playerFactions.push(pf);
-      playerColors.push(p === 0 ? FACTIONS[pf].color : (p === 1 ? FACTIONS[pf].color : TEAM_COLORS[p]));
       credits.push(p === 0 ? selectedStartCredits : Math.round(selectedStartCredits * 1.15));
       powerGen.push(0); powerUse.push(0); lowPower.push(false);
     }
@@ -1888,6 +1912,7 @@
       mapId: mapDef.id,
       mapSize: selectedMapSize,
       playerCount: selectedPlayerCount,
+      diplomacy: selectedDiplomacy,
       playerCountryId: pCountry.id,
       playerFactionId: selectedFactionId,
       playerCountries, playerFactions, playerColors, credits, powerGen, powerUse, lowPower,
@@ -2170,11 +2195,11 @@
         for (let c = Math.max(0, cx - ri); c <= Math.min(COLS - 1, cx + ri); c++)
           if ((c - cx) * (c - cx) + (r - cy) * (r - cy) <= r2) { s.visible[r][c] = 1; s.explored[r][c] = 1; }
     };
-    for (const b of s.buildings) if (b.faction === PLAYER) {
+    for (const b of s.buildings) if (areAllies(s, b.faction, PLAYER)) {
       const elevB = s.grid[b.row]?.[b.col] === T_HIGH ? 2 : 0;
       reveal(b.x, b.y, BUILDINGS[b.type].sight + elevB);
     }
-    for (const u of s.units) if (u.faction === PLAYER) {
+    for (const u of s.units) if (areAllies(s, u.faction, PLAYER)) {
       const elevB = s.grid[Math.floor(u.y / TILE)]?.[Math.floor(u.x / TILE)] === T_HIGH ? 2 : 0;
       reveal(u.x, u.y, UNITS[u.type].sight + elevB);
     }
@@ -2461,7 +2486,7 @@
       const def = BUILDINGS[b.type];
       b.muzzleFlash = Math.max(0, b.muzzleFlash - sdt);
       if (def.isMine) {
-        const victim = s.units.find(u => u.faction !== b.faction && u.hp > 0 && UNITS[u.type].layer === 'ground' && Math.hypot(u.x - b.x, u.y - b.y) <= 28);
+        const victim = s.units.find(u => areEnemies(s, u.faction, b.faction) && u.hp > 0 && UNITS[u.type].layer === 'ground' && Math.hypot(u.x - b.x, u.y - b.y) <= 28);
         if (victim) {
           applySplashDamage(s, b.x, b.y, def.splash || 68, def.dmg, { antiArmor: 1.4, antiInf: 1.3 }, b.faction, false, null);
           spawnExplosion(b.x, b.y, 1.32, true, false, { debris: 8 });
@@ -2553,7 +2578,7 @@
         if (u.faction !== PLAYER && !target && def.layer === 'ground') {
           const wc = Math.floor(wp.x / TILE), wr = Math.floor(wp.y / TILE);
           if (s.occupied[wr]?.[wc]) {
-            const wb = s.buildings.find(b => b.id === s.occupied[wr][wc] && b.faction !== u.faction);
+            const wb = s.buildings.find(b => b.id === s.occupied[wr][wc] && areEnemies(s, b.faction, u.faction));
             if (wb) { u.targetId = wb.id; u.targetType = 'building'; }
           }
         }
@@ -2892,7 +2917,7 @@
   function findNearestEnemyUnit(s, x, y, myFaction, maxR, targetsMode = 'ground', ex = null, canSeeStealthAir = false) {
     let best = null, bd = maxR;
     for (const u of s.units) {
-      if (u.faction === myFaction || u.hp <= 0 || (ex && ex.has(u.id))) continue;
+      if (!areEnemies(s, u.faction, myFaction) || u.hp <= 0 || (ex && ex.has(u.id))) continue;
       const uDef = UNITS[u.type];
       if (targetsMode === 'drone') {
         if (!uDef.isDrone) continue;
@@ -2912,7 +2937,7 @@
   function findNearestEnemyBuilding(s, x, y, myFaction, maxR) {
     let best = null, bd = maxR;
     for (const b of s.buildings) {
-      if (b.faction === myFaction || b.hp <= 0 || BUILDINGS[b.type].hiddenMine) continue;
+      if (!areEnemies(s, b.faction, myFaction) || b.hp <= 0 || BUILDINGS[b.type].hiddenMine) continue;
       const d = Math.hypot(b.x - x, b.y - y) - BUILDINGS[b.type].w * TILE * 0.4;
       if (d < bd) { bd = d; best = b; }
     }
@@ -3035,7 +3060,7 @@
   }
 
   function applySplashDamage(s, x, y, radius, dmg, weapon, attackerFaction, airOnly, attacker = null) {
-    for (const u of s.units) if (u.faction !== attackerFaction && u.hp > 0) {
+    for (const u of s.units) if (areEnemies(s, u.faction, attackerFaction) && u.hp > 0) {
       const isA = UNITS[u.type].layer === 'air';
       if (airOnly && !isA) continue;
       if (!airOnly && isA) continue;
@@ -3043,7 +3068,7 @@
       if (d <= radius) dealDamage(s, u, 'unit', dmg * (1 - d / (radius * 1.45)), weapon, attacker, attackerFaction);
     }
     if (!airOnly) {
-      for (const b of s.buildings) if (b.faction !== attackerFaction && b.hp > 0 && !BUILDINGS[b.type].hiddenMine) {
+      for (const b of s.buildings) if (areEnemies(s, b.faction, attackerFaction) && b.hp > 0 && !BUILDINGS[b.type].hiddenMine) {
         const d = Math.hypot(b.x - x, b.y - y) - BUILDINGS[b.type].w * TILE * 0.35;
         if (d <= radius) dealDamage(s, b, 'building', dmg * 0.85, weapon, attacker, attackerFaction);
       }
@@ -3115,7 +3140,7 @@
         if (def.armor !== 'infantry' && !u.kamikazeDone) { SFX.play('explosion'); s.shake = Math.max(s.shake, isNaval ? 6.0 : 4.2); }
         s.selectedUnits.delete(u.id); s.activeWaveIds.delete(u.id);
         for (const g of [1, 2, 3]) s.controlGroups[g].delete(u.id);
-        if (u.faction !== PLAYER) s.stats.enemiesKilled++;
+        if (areEnemies(s, u.faction, PLAYER)) s.stats.enemiesKilled++;
         s.units.splice(i, 1);
       }
     }
@@ -3143,18 +3168,41 @@
       recalcPower(s);
       const pAlive = hasBuilding(s, PLAYER, 'hq');
       let enemiesAlive = 0;
-      for (let p = 1; p < s.playerCount; p++) if (hasBuilding(s, p, 'hq')) enemiesAlive++;
+      for (let p = 1; p < s.playerCount; p++) if (areEnemies(s, p, PLAYER) && hasBuilding(s, p, 'hq')) enemiesAlive++;
       if (!pAlive) endGame(false);
       else if (enemiesAlive === 0) endGame(true);
     }
   }
 
   // =========================================================================
-  // MULTI-PLAYER AI DIRECTOR (GROUND + AIR + NAVAL + COUNTRY-UNIQUE WAVES!)
+  // MULTI-PLAYER AI DIRECTOR (AUTO-REPAIR + FAIR NORMAL / PRESSURED VETERAN)
   // =========================================================================
   function updateAI(s, dt) {
+    const repairThresh = difficulty === 'hard' ? 0.90 : 0.70;
+    const maxConcurrentRepairs = difficulty === 'hard' ? 4 : 2;
+    const repairPriority = { hq: 5, refinery: 4, factory: 3, s400_sam: 3, ew_jammer: 3, tesla: 3, prism_tower: 3, airfield: 2, barracks: 2 };
+
     for (let p = 1; p < s.playerCount; p++) {
       if (hasBuilding(s, p, 'refinery')) s.credits[p] += (difficulty === 'hard' ? 18 : 11) * dt;
+
+      // AI automatically repairs damaged buildings using its own credits (Normal <70%, Veteran <90%)
+      if (s.credits[p] >= 35) {
+        let activeRepairs = 0;
+        const damaged = [];
+        for (const b of s.buildings) {
+          if (b.faction !== p || b.hp <= 0 || b.type === 'wall' || BUILDINGS[b.type].isMine) continue;
+          if (b.repairing) activeRepairs++;
+          else if (b.hp < b.maxHp * repairThresh) damaged.push(b);
+        }
+        if (activeRepairs < maxConcurrentRepairs && damaged.length > 0) {
+          damaged.sort((a, b) => (repairPriority[b.type] || 1) - (repairPriority[a.type] || 1) || (a.hp / a.maxHp) - (b.hp / b.maxHp));
+          for (const b of damaged) {
+            if (activeRepairs >= maxConcurrentRepairs) break;
+            b.repairing = true;
+            activeRepairs++;
+          }
+        }
+      }
     }
     if (s.time >= s.nextWaveTime) {
       s.waveNum++;
@@ -3171,10 +3219,14 @@
   }
 
   function findEnemyHQFor(s, myFaction) {
-    const candidates = s.buildings.filter(b => b.type === 'hq' && b.faction !== myFaction);
+    const candidates = s.buildings.filter(b => b.type === 'hq' && areEnemies(s, b.faction, myFaction));
     if (candidates.length === 0) return null;
-    const pHQ = candidates.find(b => b.faction === PLAYER);
-    if (pHQ && (candidates.length === 1 || Math.random() < 0.72)) return pHQ;
+    // Normal: ZERO bias against human player — AI countries fight each other fairly!
+    // Veteran: tactical pressure focuses player more often (~72%) when multiple rivals exist.
+    if (difficulty === 'hard') {
+      const pHQ = candidates.find(b => b.faction === PLAYER);
+      if (pHQ && (candidates.length === 1 || Math.random() < 0.72)) return pHQ;
+    }
     return candidates[Math.floor(Math.random() * candidates.length)];
   }
 
@@ -3389,12 +3441,12 @@
     const groundDraw = [];
     const airDraw = [];
     for (const b of s.buildings) {
-      if (b.faction !== PLAYER && BUILDINGS[b.type].hiddenMine) continue;
-      if (s.fogEnabled && b.faction !== PLAYER && !s.explored[b.row]?.[b.col]) continue;
+      if (areEnemies(s, b.faction, PLAYER) && BUILDINGS[b.type].hiddenMine) continue;
+      if (s.fogEnabled && areEnemies(s, b.faction, PLAYER) && !s.explored[b.row]?.[b.col]) continue;
       groundDraw.push({ kind: 'b', y: (b.row + b.h) * TILE - (b.type === 'airfield' ? 28 : (BUILDINGS[b.type].isMine ? 38 : 0)), obj: b });
     }
     for (const u of s.units) {
-      if (s.fogEnabled && u.faction !== PLAYER && !s.visible[Math.floor(u.y / TILE)]?.[Math.floor(u.x / TILE)]) continue;
+      if (s.fogEnabled && areEnemies(s, u.faction, PLAYER) && !s.visible[Math.floor(u.y / TILE)]?.[Math.floor(u.x / TILE)]) continue;
       if (UNITS[u.type].layer === 'air') airDraw.push(u);
       else groundDraw.push({ kind: 'u', y: u.y + 10, obj: u });
     }
@@ -3915,17 +3967,17 @@
     const recX = recMag > 0.05 ? -Math.cos(u.angle || 0) * recMag : 0;
     const recY = recMag > 0.05 ? -Math.sin(u.angle || 0) * recMag * 0.65 : 0;
 
-    // Check if enemy B-2 Spirit is currently illuminated by a Russian S-400 radar!
+    // Check if enemy B-2 Spirit is currently illuminated by an allied Russian S-400 radar!
     let s400Lock = false;
-    if (def.stealthAir && u.faction !== PLAYER) {
-      s400Lock = s.buildings.some(b => b.faction === PLAYER && b.hp > 0 && BUILDINGS[b.type].detectsStealthAir && Math.hypot(b.x - u.x, b.y - u.y) <= BUILDINGS[b.type].range * 1.15);
+    if (def.stealthAir && areEnemies(s, u.faction, PLAYER)) {
+      s400Lock = s.buildings.some(b => areAllies(s, b.faction, PLAYER) && b.hp > 0 && BUILDINGS[b.type].detectsStealthAir && Math.hypot(b.x - u.x, b.y - u.y) <= BUILDINGS[b.type].range * 1.15);
     }
 
     const sp = getTeamSprite(spriteKey, u.faction, teamColor);
     ctx.save();
     ctx.translate(u.x + recX, u.y - alt + stepBob + recY);
-    if (def.stealthAir) ctx.globalAlpha = u.faction === PLAYER ? 0.80 : (s400Lock ? 0.92 : 0.34);
-    else if (def.stealth && u.stealthReveal <= 0) ctx.globalAlpha = u.faction === PLAYER ? 0.55 : 0.32;
+    if (def.stealthAir) ctx.globalAlpha = areAllies(s, u.faction, PLAYER) ? 0.80 : (s400Lock ? 0.92 : 0.34);
+    else if (def.stealth && u.stealthReveal <= 0) ctx.globalAlpha = areAllies(s, u.faction, PLAYER) ? 0.55 : 0.32;
 
     // Jet afterburner exhaust flame cone behind tail when airborne!
     if (def.isJet && alt > 8 && !def.stealthAir) {
@@ -4087,13 +4139,13 @@
       miniCtx.beginPath(); miniCtx.arc((sc.x / WORLD_W) * mw, (sc.y / WORLD_H) * mh, (sc.r / WORLD_W) * mw, 0, Math.PI * 2); miniCtx.stroke();
     }
     for (const b of s.buildings) {
-      if (b.faction !== PLAYER && BUILDINGS[b.type].hiddenMine) continue;
-      if (s.fogEnabled && b.faction !== PLAYER && !s.explored[b.row]?.[b.col]) continue;
+      if (areEnemies(s, b.faction, PLAYER) && BUILDINGS[b.type].hiddenMine) continue;
+      if (s.fogEnabled && areEnemies(s, b.faction, PLAYER) && !s.explored[b.row]?.[b.col]) continue;
       miniCtx.fillStyle = s.playerColors[b.faction] || '#ef4444';
       miniCtx.fillRect(b.col * sx, b.row * sy, Math.max(3, b.w * sx), Math.max(3, b.h * sy));
     }
     for (const u of s.units) {
-      if (s.fogEnabled && u.faction !== PLAYER && !s.visible[Math.floor(u.y / TILE)]?.[Math.floor(u.x / TILE)]) continue;
+      if (s.fogEnabled && areEnemies(s, u.faction, PLAYER) && !s.visible[Math.floor(u.y / TILE)]?.[Math.floor(u.x / TILE)]) continue;
       miniCtx.fillStyle = u.faction === PLAYER ? '#4ade80' : (s.playerColors[u.faction] || '#fb7185');
       miniCtx.fillRect((u.x / WORLD_W) * mw - 1, (u.y / WORLD_H) * mh - 1, 2.8, 2.8);
     }
@@ -4324,9 +4376,15 @@
 
     const rem = Math.max(0, Math.ceil(s.nextWaveTime - s.time));
     document.getElementById('waveTimerLabel').textContent = `Oleada ${s.waveNum + 1} en ${Math.floor(rem / 60)}:${String(rem % 60).padStart(2, '0')}`;
-    let aliveRivals = 0;
-    for (let p = 1; p < s.playerCount; p++) if (hasBuilding(s, p, 'hq')) aliveRivals++;
-    document.getElementById('enemyCountLabel').textContent = `Rivales vivos: ${aliveRivals}/${s.playerCount - 1}`;
+    let aliveRivals = 0, totalRivals = 0;
+    for (let p = 1; p < s.playerCount; p++) {
+      if (areEnemies(s, p, PLAYER)) {
+        totalRivals++;
+        if (hasBuilding(s, p, 'hq')) aliveRivals++;
+      }
+    }
+    const hasAlly = s.diplomacy === 'teams' && s.playerCount === 4;
+    document.getElementById('enemyCountLabel').textContent = `Rivales: ${aliveRivals}/${totalRivals}${hasAlly ? ' • 🤝 2v2' : ''}`;
 
     const selInfo = document.getElementById('selectionInfo'), stopBtn = document.getElementById('btnStopUnits');
     if (s.selectedUnits.size > 0) {
@@ -4383,7 +4441,7 @@
     document.getElementById('endStatBuilt').textContent = String(state.stats.buildingsBuilt);
 
     const mapLbl = document.getElementById('endReportMapLbl');
-    if (mapLbl) mapLbl.textContent = `${getMapDef(state.mapId).name} [${state.mapSize}] • ${state.playerCount} países`;
+    if (mapLbl) mapLbl.textContent = `${getMapDef(state.mapId).name} [${state.mapSize}] • ${state.playerCount} países • ${state.diplomacy === 'teams' ? 'Alianza Bloques' : 'Todos vs Todos'}`;
 
     const tbody = document.getElementById('endCountryTableBody');
     if (tbody && state.countryStats) {
@@ -4392,7 +4450,8 @@
         const cDef = getCountryDef(cs.countryId);
         const alive = hasBuilding(state, idx, 'hq');
         const isP = idx === PLAYER;
-        const badge = isP ? (victory ? '🏆 Tú' : '💀 Tú') : (alive ? '⚔ Activo' : '💀 Caído');
+        const isAlly = !isP && areAllies(state, idx, PLAYER);
+        const badge = isP ? (victory ? '🏆 Tú' : '💀 Tú') : isAlly ? (alive ? '🤝 Aliado' : '💀 Aliado') : (alive ? '⚔ Activo' : '💀 Caído');
         const nameCol = state.playerColors[idx] || '#e2e8f0';
         totInf += cs.infLost; totVeh += cs.vehLost; totBld += cs.bldLost; totKills += cs.kills;
         return `<tr class="${isP ? 'player-row' : ''}">
@@ -4519,7 +4578,7 @@
   function findUnitAt(s, wx, wy, factionFilter) {
     for (const u of s.units) {
       if (factionFilter === PLAYER && u.faction !== PLAYER) continue;
-      if (factionFilter === 'enemy' && u.faction === PLAYER) continue;
+      if (factionFilter === 'enemy' && !areEnemies(s, u.faction, PLAYER)) continue;
       const uy = u.y - (UNITS[u.type].layer === 'air' ? (u.alt || 0) : 0);
       if (Math.hypot(u.x - wx, uy - wy) <= UNITS[u.type].radius + 12) return u;
     }
@@ -4528,7 +4587,7 @@
   function findBuildingAt(s, wx, wy, factionFilter) {
     for (const b of s.buildings) {
       if (factionFilter === PLAYER && b.faction !== PLAYER) continue;
-      if (factionFilter === 'enemy' && (b.faction === PLAYER || BUILDINGS[b.type].hiddenMine)) continue;
+      if (factionFilter === 'enemy' && (!areEnemies(s, b.faction, PLAYER) || BUILDINGS[b.type].hiddenMine)) continue;
       const x0 = b.col * TILE, y0 = b.row * TILE;
       if (wx >= x0 && wx <= x0 + b.w * TILE && wy >= y0 && wy <= y0 + b.h * TILE) return b;
     }
@@ -4726,6 +4785,7 @@
         sum.textContent = `${c.flag} ${c.name} (${fac.name}) — ★ ${c.uniqueLabel}`;
         sum.style.color = c.faction === 'red_pact' ? '#f87171' : '#7dd3fc';
       }
+      updateSkirmishDescriptions();
     }
     if (step === 3) {
       renderMapList();
@@ -4796,7 +4856,8 @@
     }
     if (sumEl) {
       const c = getCountryDef(selectedCountryId);
-      sumEl.textContent = `${c.flag} ${c.name} • ${selectedPlayerCount} Bandos • Mapa ${selectedMapSize} • ${difficulty === 'hard' ? 'Veterano' : 'Normal'} • $${selectedStartCredits}`;
+      const dipLbl = selectedPlayerCount === 2 ? '1v1' : (selectedDiplomacy === 'teams' ? (selectedPlayerCount === 4 ? '2v2 Bloques' : '1v2 Bloques') : 'Todos vs Todos');
+      sumEl.textContent = `${c.flag} ${c.name} • ${selectedPlayerCount}J (${dipLbl}) • Mapa ${selectedMapSize} • ${difficulty === 'hard' ? 'Veterano' : 'Normal'} • $${selectedStartCredits}`;
     }
 
     const prevCanvas = document.getElementById('mapPreviewCanvas');
@@ -4825,34 +4886,61 @@
       else continue;
       pctx.fillRect(c * sx, r * sy, Math.ceil(sx), Math.ceil(sy));
     }
-    // Draw starting base markers for selected player count (P1..P4)
-    const oppFac = selectedFactionId === 'red_pact' ? 'west_alliance' : 'red_pact';
+    // Draw starting base markers using exact diplomacy roster colors (P1..P4)
+    const roster = buildPlayerRoster(selectedCountryId, selectedPlayerCount, selectedDiplomacy);
     for (let p = 0; p < selectedPlayerCount; p++) {
       const [hc, hr] = topo.corners[p].hq;
-      const pf = p === 0 ? selectedFactionId : (p % 2 === 1 ? oppFac : selectedFactionId);
-      const col = p === 0 ? FACTIONS[pf].color : (p === 1 ? FACTIONS[pf].color : TEAM_COLORS[p]);
       const bx = (hc + 1.5) * sx, by = (hr + 1.5) * sy;
-      pctx.fillStyle = col;
+      pctx.fillStyle = roster.colors[p];
       pctx.beginPath(); pctx.arc(bx, by, 5.5, 0, Math.PI * 2); pctx.fill();
       pctx.strokeStyle = '#fff'; pctx.lineWidth = 1.5; pctx.stroke();
+    }
+  }
+
+  function updateSkirmishDescriptions() {
+    const dEl = document.getElementById('diplomacyDesc');
+    const diffEl = document.getElementById('diffDesc');
+    const r = buildPlayerRoster(selectedCountryId, selectedPlayerCount, selectedDiplomacy);
+    const fmt = (id) => `${COUNTRIES[id].flag} ${COUNTRIES[id].name}`;
+    if (dEl) {
+      if (selectedPlayerCount === 2) {
+        dEl.textContent = `Duelo 1 vs 1: ${fmt(r.countries[0])} vs ${fmt(r.countries[1])}.`;
+      } else if (selectedDiplomacy === 'teams') {
+        if (selectedPlayerCount === 4) {
+          dEl.textContent = `🤝 2 vs 2: ${fmt(r.countries[0])} + ${fmt(r.countries[2])} (Aliado IA) vs ${fmt(r.countries[1])} + ${fmt(r.countries[3])}.`;
+        } else {
+          dEl.textContent = `🤝 1 vs 2 por Bloques: ${fmt(r.countries[0])} vs alianza ${fmt(r.countries[1])} + ${fmt(r.countries[2])}.`;
+        }
+      } else {
+        dEl.textContent = `⚔ Todos contra Todos: ${r.countries.map(fmt).join(' vs ')} (cada país pelea por libre).`;
+      }
+    }
+    if (diffEl) {
+      diffEl.textContent = difficulty === 'hard'
+        ? 'Veterano: más presión táctica sobre ti, oleadas más rápidas/grandes y reparación rápida (<90%).'
+        : 'Normal: sin sesgo contra ti; las IAs pelean entre ellas y reparan edificios dañados (<70%).';
     }
   }
 
   function wireModalButtons() {
     const szS = document.getElementById('sizeS'), szM = document.getElementById('sizeM'), szL = document.getElementById('sizeL');
     const pl2 = document.getElementById('pl2'), pl3 = document.getElementById('pl3'), pl4 = document.getElementById('pl4');
+    const dipFFA = document.getElementById('dipFFA'), dipTeams = document.getElementById('dipTeams');
     const dNorm = document.getElementById('diffNormal'), dHard = document.getElementById('diffHard');
     const cStd = document.getElementById('credStd'), cFast = document.getElementById('credFast'), cRich = document.getElementById('credRich');
 
     const syncPickUI = () => {
       if (szS) { szS.classList.toggle('active', selectedMapSize === 'S'); szM.classList.toggle('active', selectedMapSize === 'M'); szL.classList.toggle('active', selectedMapSize === 'L'); }
       if (pl2) { pl2.classList.toggle('active', selectedPlayerCount === 2); pl3.classList.toggle('active', selectedPlayerCount === 3); pl4.classList.toggle('active', selectedPlayerCount === 4); }
+      if (dipFFA) { dipFFA.classList.toggle('active', selectedDiplomacy === 'ffa'); dipTeams.classList.toggle('active', selectedDiplomacy === 'teams'); }
       if (dNorm) { dNorm.classList.toggle('active', difficulty === 'normal'); dHard.classList.toggle('active', difficulty === 'hard'); }
       if (cStd) { cStd.classList.toggle('active', selectedStartCredits === 2000); cFast.classList.toggle('active', selectedStartCredits === 4000); cRich.classList.toggle('active', selectedStartCredits === 8000); }
+      updateSkirmishDescriptions();
     };
 
     if (szS) { szS.onclick = () => { selectedMapSize = 'S'; syncPickUI(); }; szM.onclick = () => { selectedMapSize = 'M'; syncPickUI(); }; szL.onclick = () => { selectedMapSize = 'L'; syncPickUI(); }; }
     if (pl2) { pl2.onclick = () => { selectedPlayerCount = 2; syncPickUI(); }; pl3.onclick = () => { selectedPlayerCount = 3; syncPickUI(); }; pl4.onclick = () => { selectedPlayerCount = 4; syncPickUI(); }; }
+    if (dipFFA) { dipFFA.onclick = () => { selectedDiplomacy = 'ffa'; syncPickUI(); }; dipTeams.onclick = () => { selectedDiplomacy = 'teams'; syncPickUI(); }; }
     if (dNorm) { dNorm.onclick = () => { difficulty = 'normal'; syncPickUI(); }; dHard.onclick = () => { difficulty = 'hard'; syncPickUI(); }; }
     if (cStd) { cStd.onclick = () => { selectedStartCredits = 2000; syncPickUI(); }; cFast.onclick = () => { selectedStartCredits = 4000; syncPickUI(); }; cRich.onclick = () => { selectedStartCredits = 8000; syncPickUI(); }; }
 
