@@ -262,6 +262,26 @@
     }
     #mapPreviewCanvas { width: 100%; height: 100%; display: block; image-rendering: pixelated; }
 
+    /* 6-LANGUAGE SWITCHER */
+    .lang-bar {
+      position: absolute; top: 8px; right: 10px; z-index: 12;
+      display: flex; align-items: center; gap: 4px;
+      background: rgba(10, 14, 22, 0.86); border: 1px solid #415066; border-radius: 5px;
+      padding: 3px 5px; backdrop-filter: blur(4px);
+    }
+    .lang-pill {
+      background: transparent; border: 1px solid transparent; color: #cbd5e1;
+      border-radius: 3px; padding: 2px 6px; font-size: 11px; font-weight: 800; cursor: pointer;
+      transition: all 0.12s;
+    }
+    .lang-pill:hover { color: #fff; border-color: #64748b; }
+    .lang-pill.active { background: #3b2a14; border-color: #f59e0b; color: #fde68a; }
+    .lang-select {
+      background: #19202a; border: 1px solid #48566a; color: #e2e8f0; border-radius: 4px;
+      font-weight: 800; font-size: 11.5px; padding: 4px 5px; cursor: pointer; outline: none;
+    }
+    .lang-select:hover { border-color: #f59e0b; }
+
     /* SIDEBAR */
     .side-box { padding: 8px 10px; border-bottom: 1px solid #323c4b; position: relative; z-index: 10; }
     .power-track { width: 100%; height: 10px; background: #0a0d12; border: 1px solid #344052; border-radius: 2px; overflow: hidden; }
@@ -343,29 +363,37 @@
       <div class="top-bar-row">
         <div class="bar-pill">
           <span id="factionDot" class="dot" style="background:#38bdf8"></span>
-          <span style="font-weight:900;color:#fbbf24;letter-spacing:0.06em;">IRON VOLT <span style="font-size:10px;color:#94a3b8">v1.1</span></span>
+          <span style="font-weight:900;color:#fbbf24;letter-spacing:0.06em;">IRON VOLT <span style="font-size:10px;color:#94a3b8">v1.2</span></span>
           <span style="color:#475569">|</span>
           <span id="waveTimerLabel" class="mono" style="color:#fda4af;font-weight:700;">Oleada 1 en 0:42</span>
           <span style="color:#475569">|</span>
-          <span id="reconTopLabel" class="mono" style="color:#7dd3fc;font-weight:800;" title="Construye un Aeródromo para iniciar el reloj de reconocimiento de 1:00">🛰 Aeródromo: --:--</span>
+          <span id="reconTopLabel" class="mono" style="color:#7dd3fc;font-weight:800;">🛰 --:--</span>
         </div>
 
         <div class="bar-pill" style="gap:4px;padding:4px 6px;">
-          <button id="btnPause" class="metal-btn" title="Pausa Táctica (Espacio)">⏸ Pausa</button>
-          <button id="btnSpeed" class="metal-btn" title="Velocidad">1x</button>
-          <button id="btnFog" class="metal-btn" title="Niebla de Guerra">🌫 Niebla</button>
-          <button id="btnMusic" class="metal-btn active" title="Música Industrial">🎵 Música</button>
-          <button id="btnAudio" class="metal-btn" title="Efectos de sonido">🔊</button>
-          <button id="btnCenterHQ" class="metal-btn" title="Centrar en Base (H)">🏠</button>
-          <button id="btnFullscreen" class="metal-btn" title="Pantalla Completa">⛶</button>
-          <button id="btnMenu" class="metal-btn" title="Menú">☰ Menú</button>
+          <button id="btnPause" class="metal-btn" data-i18n="btn_pause">⏸ Pausa</button>
+          <button id="btnSpeed" class="metal-btn">1x</button>
+          <button id="btnFog" class="metal-btn" data-i18n="btn_fog">🌫 Niebla</button>
+          <button id="btnMusic" class="metal-btn active" data-i18n="btn_music">🎵 Música</button>
+          <button id="btnAudio" class="metal-btn">🔊</button>
+          <button id="btnCenterHQ" class="metal-btn">🏠</button>
+          <button id="btnFullscreen" class="metal-btn">⛶</button>
+          <select id="topLangSelect" class="lang-select" aria-label="Language">
+            <option value="es">🇪🇸 ES</option>
+            <option value="en">🇬🇧 EN</option>
+            <option value="fr">🇫🇷 FR</option>
+            <option value="de">🇩🇪 DE</option>
+            <option value="it">🇮🇹 IT</option>
+            <option value="pt">🇵🇹 PT</option>
+          </select>
+          <button id="btnMenu" class="metal-btn" data-i18n="btn_menu">☰ Menú</button>
         </div>
       </div>
     </div>
 
     <!-- RED ALERT COMMANDER RADIO TRANSMISSION -->
     <div id="radioBox">
-      <img id="radioPortrait" src="assets/cmd_west.jpg" alt="Comandante" />
+      <img id="radioPortrait" src="assets/cmd_west.jpg" alt="Commander" />
       <div>
         <div id="radioTitle" class="radio-title">TRANSMISIÓN DE MANDO</div>
         <div id="radioMsg" class="radio-msg">Base desplegada.</div>
@@ -376,17 +404,17 @@
     <div id="selectionBar">
       <div id="selectionInfo">
         <div class="truncate" style="font-weight:800;color:#f1f5f9;">Mando Táctico</div>
-        <div class="truncate" style="color:#94a3b8;font-size:11px;">Arrastra clic izq. seleccionar (tierra, aire, mar) • Clic der. mover/atacar • WASD cámara</div>
+        <div class="truncate" style="color:#94a3b8;font-size:11px;">Arrastra clic izq. seleccionar • Clic der. mover/atacar • WASD cámara</div>
       </div>
       <div style="display:flex;gap:6px;flex-shrink:0;">
-        <button id="btnSelectArmy" class="metal-btn" style="color:#6ee7b7;" title="Seleccionar todo tu ejército (E)">⚔ Ejército</button>
-        <button id="btnStopUnits" class="metal-btn hidden" title="Detener (X)">✋ Parar</button>
+        <button id="btnSelectArmy" class="metal-btn" style="color:#6ee7b7;" data-i18n="btn_army">⚔ Ejército</button>
+        <button id="btnStopUnits" class="metal-btn hidden" data-i18n="btn_stop">✋ Parar</button>
       </div>
     </div>
 
     <div id="pausedBadge" class="hidden">
-      <div style="font-size:18px;font-weight:900;letter-spacing:0.12em;">PAUSA TÁCTICA</div>
-      <div style="font-size:12px;color:#cbd5e1;margin-top:4px;">Planifica defensas y da órdenes • Pulsa ESPACIO para continuar</div>
+      <div style="font-size:18px;font-weight:900;letter-spacing:0.12em;" data-i18n="paused_title">PAUSA TÁCTICA</div>
+      <div style="font-size:12px;color:#cbd5e1;margin-top:4px;" data-i18n="paused_sub">Planifica defensas y da órdenes • Pulsa ESPACIO para continuar</div>
     </div>
 
     <!-- 3-SCREEN WIZARD START / MENU / END MODAL -->
@@ -394,8 +422,16 @@
       <div class="modal-card">
         <div id="coverHeroWrap" class="cover-hero">
           <img id="coverHeroImg" src="assets/cover.jpg" alt="IRON VOLT Key Art" />
+          <div id="modalLangBar" class="lang-bar">
+            <button type="button" class="lang-pill" data-lang="es">🇪🇸 ES</button>
+            <button type="button" class="lang-pill" data-lang="en">🇬🇧 EN</button>
+            <button type="button" class="lang-pill" data-lang="fr">🇫🇷 FR</button>
+            <button type="button" class="lang-pill" data-lang="de">🇩🇪 DE</button>
+            <button type="button" class="lang-pill" data-lang="it">🇮🇹 IT</button>
+            <button type="button" class="lang-pill" data-lang="pt">🇵🇹 PT</button>
+          </div>
           <div class="cover-hero-overlay">
-            <div style="font-size:11px;font-weight:900;letter-spacing:0.14em;color:#fbbf24;text-transform:uppercase;text-shadow:0 2px 6px #000;">RTS Conflicto Global v1.1 • 8 Países • Galones (^ ^^ ★) • 30 Mapas</div>
+            <div data-i18n="hero_kicker" style="font-size:11px;font-weight:900;letter-spacing:0.14em;color:#fbbf24;text-transform:uppercase;text-shadow:0 2px 6px #000;">RTS Conflicto Global v1.2 • 8 Países • Galones (^ ^^ ★) • 30 Mapas</div>
             <h1 id="modalTitle" style="margin:2px 0 0;font-size:25px;font-weight:900;color:#fff;letter-spacing:0.05em;text-shadow:0 3px 12px rgba(0,0,0,0.9);">IRON VOLT: CONFLICTO GLOBAL</h1>
             <p id="modalSubtitle" style="margin:2px 0 0;font-size:12px;color:#e2e8f0;text-shadow:0 1px 6px #000;">Alianza Occidental (4 países) vs Bloque Oriental (4 países) • Armas exclusivas por nación</p>
           </div>
@@ -403,9 +439,9 @@
 
         <!-- STEP INDICATOR BAR -->
         <div id="wizardStepsBar" class="wizard-steps">
-          <button id="stepTab1" class="step-pill active">1. Facción y País (8)</button>
-          <button id="stepTab2" class="step-pill">2. Escaramuza</button>
-          <button id="stepTab3" class="step-pill">3. Teatro de Guerra (30 Mapas)</button>
+          <button id="stepTab1" class="step-pill active" data-i18n="step1_tab">1. Facción y País (8)</button>
+          <button id="stepTab2" class="step-pill" data-i18n="step2_tab">2. Escaramuza</button>
+          <button id="stepTab3" class="step-pill" data-i18n="step3_tab">3. Teatro de Guerra (30 Mapas)</button>
         </div>
 
         <div id="modalBody" class="modal-body">
@@ -415,10 +451,10 @@
               <!-- LEFT COLUMN: WESTERN ALLIANCE (4 COUNTRIES) -->
               <div class="bloc-column bloc-west">
                 <div class="bloc-head">
-                  <img id="thumbCmdWest" class="cmd-mini" src="assets/cmd_west.jpg" alt="Mando Occidental" />
+                  <img id="thumbCmdWest" class="cmd-mini" src="assets/cmd_west.jpg" alt="West Command" />
                   <div>
-                    <div style="font-weight:900;color:#7dd3fc;font-size:14px;">🔵 ALIANZA OCCIDENTAL (4)</div>
-                    <div style="font-size:10.5px;color:#94a3b8;">Abrams, Prisma, Apache, Aegis • 🛰 Satélite GPS (1:00)</div>
+                    <div data-i18n="bloc_west_title" style="font-weight:900;color:#7dd3fc;font-size:14px;">🔵 ALIANZA OCCIDENTAL (4)</div>
+                    <div data-i18n="bloc_west_sub" style="font-size:10.5px;color:#94a3b8;">Abrams, Prisma, Apache, Aegis • 🛰 Satélite GPS (1:00)</div>
                   </div>
                 </div>
                 <div id="westCountriesList" style="display:flex;flex-direction:column;gap:6px;"></div>
@@ -427,10 +463,10 @@
               <!-- RIGHT COLUMN: EASTERN BLOC (4 COUNTRIES) -->
               <div class="bloc-column bloc-east">
                 <div class="bloc-head">
-                  <img id="thumbCmdRed" class="cmd-mini" src="assets/cmd_red.jpg" alt="Mando Oriental" />
+                  <img id="thumbCmdRed" class="cmd-mini" src="assets/cmd_red.jpg" alt="East Command" />
                   <div>
-                    <div style="font-weight:900;color:#f87171;font-size:14px;">🔴 BLOQUE ORIENTAL (4)</div>
-                    <div style="font-size:10.5px;color:#94a3b8;">Apocalipsis, Tesla, MiG-29, Kirov • 🛰 Escáner Espía (1:00)</div>
+                    <div data-i18n="bloc_east_title" style="font-weight:900;color:#f87171;font-size:14px;">🔴 BLOQUE ORIENTAL (4)</div>
+                    <div data-i18n="bloc_east_sub" style="font-size:10.5px;color:#94a3b8;">Apocalipsis, Tesla, MiG-29, Kirov • 🛰 Escáner Espía (1:00)</div>
                   </div>
                 </div>
                 <div id="eastCountriesList" style="display:flex;flex-direction:column;gap:6px;"></div>
@@ -438,81 +474,81 @@
             </div>
 
             <div class="wizard-footer">
-              <div id="step1SelectedSummary" style="font-size:11.5px;color:#cbd5e1;">Seleccionado: <b style="color:#7dd3fc;">🇺🇸 Estados Unidos</b> — Bombardero Furtivo B-2 Spirit</div>
-              <button id="btnToStep2" class="primary-btn">SIGUIENTE: ESCARAMUZA ▶</button>
+              <div id="step1SelectedSummary" style="font-size:11.5px;color:#cbd5e1;">Seleccionado: <b style="color:#7dd3fc;">🇺🇸 Estados Unidos</b></div>
+              <button id="btnToStep2" class="primary-btn" data-i18n="btn_to_step2">SIGUIENTE: ESCARAMUZA ▶</button>
             </div>
           </div>
 
           <!-- SCREEN 2: SKIRMISH SETTINGS -->
           <div id="step2Pane" class="hidden" style="display:flex;flex-direction:column;gap:11px;">
             <div style="display:flex;align-items:center;justify-content:space-between;background:#101620;border:1px solid #2b3648;padding:8px 12px;border-radius:5px;">
-              <div style="font-size:12px;color:#cbd5e1;">País seleccionado: <b id="step2FactionSummary" style="color:#7dd3fc;">🇺🇸 Estados Unidos (Occidente)</b></div>
-              <button id="btnChangeFactionQuick" class="metal-btn" style="padding:4px 8px;font-size:11px;">Cambiar país</button>
+              <div style="font-size:12px;color:#cbd5e1;"><span data-i18n="selected_country_lbl">País seleccionado:</span> <b id="step2FactionSummary" style="color:#7dd3fc;">🇺🇸 Estados Unidos</b></div>
+              <button id="btnChangeFactionQuick" class="metal-btn" style="padding:4px 8px;font-size:11px;" data-i18n="btn_change_country">Cambiar país</button>
             </div>
 
             <div class="grid-2" style="gap:10px;">
               <div class="skirmish-group">
-                <div class="skirmish-label">⚔ Número de Bandos</div>
+                <div class="skirmish-label" data-i18n="lbl_players">⚔ Número de Bandos</div>
                 <div class="btn-row">
-                  <button id="pl2" class="metal-btn active">2 Bandos (1v1)</button>
-                  <button id="pl3" class="metal-btn">3 Bandos</button>
-                  <button id="pl4" class="metal-btn">4 Guerra Total</button>
+                  <button id="pl2" class="metal-btn active" data-i18n="pl2_btn">2 Bandos (1v1)</button>
+                  <button id="pl3" class="metal-btn" data-i18n="pl3_btn">3 Bandos</button>
+                  <button id="pl4" class="metal-btn" data-i18n="pl4_btn">4 Guerra Total</button>
                 </div>
                 <div class="btn-row" style="margin-top:2px;">
-                  <button id="dipFFA" class="metal-btn active" style="font-size:11.5px;">⚔ Todos contra Todos</button>
-                  <button id="dipTeams" class="metal-btn" style="font-size:11.5px;">🤝 Alianza por Bloques</button>
+                  <button id="dipFFA" class="metal-btn active" style="font-size:11.5px;" data-i18n="dip_ffa_btn">⚔ Todos contra Todos</button>
+                  <button id="dipTeams" class="metal-btn" style="font-size:11.5px;" data-i18n="dip_teams_btn">🤝 Alianza por Bloques</button>
                 </div>
                 <div id="diplomacyDesc" style="font-size:11px;color:#94a3b8;">Cada país combate por libre con su base y oleadas.</div>
               </div>
 
               <div class="skirmish-group">
-                <div class="skirmish-label">🗺 Tamaño del Sector</div>
+                <div class="skirmish-label" data-i18n="lbl_map_size">🗺 Tamaño del Sector</div>
                 <div class="btn-row">
                   <button id="sizeS" class="metal-btn">S (60×38)</button>
                   <button id="sizeM" class="metal-btn active">M (84×54)</button>
                   <button id="sizeL" class="metal-btn">L (112×72)</button>
                 </div>
-                <div style="font-size:11px;color:#94a3b8;">S = escaramuza rápida • M = frente táctico • L = campaña a gran escala.</div>
+                <div data-i18n="map_size_desc" style="font-size:11px;color:#94a3b8;">S = escaramuza rápida • M = frente táctico • L = campaña a gran escala.</div>
               </div>
 
               <div class="skirmish-group">
-                <div class="skirmish-label">🧠 Dificultad de la IA</div>
+                <div class="skirmish-label" data-i18n="lbl_difficulty">🧠 Dificultad de la IA</div>
                 <div class="btn-row">
-                  <button id="diffNormal" class="metal-btn active">Normal</button>
-                  <button id="diffHard" class="metal-btn">Veterano</button>
+                  <button id="diffNormal" class="metal-btn active" data-i18n="diff_normal">Normal</button>
+                  <button id="diffHard" class="metal-btn" data-i18n="diff_hard">Veterano</button>
                 </div>
                 <div id="diffDesc" style="font-size:11px;color:#94a3b8;">Normal: sin sesgo contra ti; las IAs pelean entre ellas y reparan al &lt;70%.</div>
               </div>
 
               <div class="skirmish-group">
-                <div class="skirmish-label">💰 Fondos Iniciales</div>
+                <div class="skirmish-label" data-i18n="lbl_credits">💰 Fondos Iniciales</div>
                 <div class="btn-row">
-                  <button id="credStd" class="metal-btn active">$2.000 Clásico</button>
-                  <button id="credFast" class="metal-btn">$4.000 Rápido</button>
-                  <button id="credRich" class="metal-btn">$8.000 Total</button>
+                  <button id="credStd" class="metal-btn active" data-i18n="cred_std">$2.000 Clásico</button>
+                  <button id="credFast" class="metal-btn" data-i18n="cred_fast">$4.000 Rápido</button>
+                  <button id="credRich" class="metal-btn" data-i18n="cred_rich">$8.000 Total</button>
                 </div>
-                <div style="font-size:11px;color:#94a3b8;">Controla la velocidad de expansión inicial de tu base y tu ejército.</div>
+                <div data-i18n="credits_desc" style="font-size:11px;color:#94a3b8;">Controla la velocidad de expansión inicial de tu base y tu ejército.</div>
               </div>
             </div>
 
             <div class="wizard-footer">
-              <button id="btnBackToStep1" class="metal-btn" style="padding:9px 14px;">◀ ATRÁS: FACCIÓN</button>
-              <button id="btnToStep3" class="primary-btn">SIGUIENTE: ELEGIR MAPA (30) ▶</button>
+              <button id="btnBackToStep1" class="metal-btn" style="padding:9px 14px;" data-i18n="btn_back_step1">◀ ATRÁS: PAÍS</button>
+              <button id="btnToStep3" class="primary-btn" data-i18n="btn_to_step3">SIGUIENTE: ELEGIR MAPA (30) ▶</button>
             </div>
           </div>
 
           <!-- SCREEN 3: 30-MAP SELECTOR WITH LIVE TOPOGRAPHY PREVIEW -->
           <div id="step3Pane" class="hidden" style="display:flex;flex-direction:column;gap:9px;">
             <div class="map-filters">
-              <button class="filter-chip active" data-cat="all">Todos (30)</button>
-              <button class="filter-chip" data-cat="naval">⚓ Costeros</button>
-              <button class="filter-chip" data-cat="mountain">⛰ Montañas</button>
-              <button class="filter-chip" data-cat="river">🌊 Ríos</button>
-              <button class="filter-chip" data-cat="desert">🏜 Desierto</button>
-              <button class="filter-chip" data-cat="arctic">❄ Ártico</button>
-              <button class="filter-chip" data-cat="plains">🏭 Llanura</button>
-              <button id="btnRandomMap" class="filter-chip" title="Elegir un mapa al azar" style="color:#fcd34d;border-color:#92400e;">🎲 Azar</button>
-              <input id="mapSearchInput" class="map-search" type="text" placeholder="Buscar mapa..." />
+              <button class="filter-chip active" data-cat="all" data-i18n="cat_all">Todos (30)</button>
+              <button class="filter-chip" data-cat="naval" data-i18n="cat_naval">⚓ Costeros</button>
+              <button class="filter-chip" data-cat="mountain" data-i18n="cat_mountain">⛰ Montañas</button>
+              <button class="filter-chip" data-cat="river" data-i18n="cat_river">🌊 Ríos</button>
+              <button class="filter-chip" data-cat="desert" data-i18n="cat_desert">🏜 Desierto</button>
+              <button class="filter-chip" data-cat="arctic" data-i18n="cat_arctic">❄ Ártico</button>
+              <button class="filter-chip" data-cat="plains" data-i18n="cat_plains">🏭 Llanura</button>
+              <button id="btnRandomMap" class="filter-chip" style="color:#fcd34d;border-color:#92400e;" data-i18n="cat_random">🎲 Azar</button>
+              <input id="mapSearchInput" class="map-search" type="text" data-i18n-placeholder="search_map_ph" placeholder="Buscar mapa..." />
             </div>
 
             <div class="map-browser-layout">
@@ -531,45 +567,45 @@
                   <div id="previewMapTags" style="display:flex;flex-wrap:wrap;gap:5px;"></div>
                 </div>
                 <div id="previewSetupSummary" class="mono" style="margin-top:auto;font-size:10.5px;color:#94a3b8;border-top:1px solid #263142;padding-top:6px;">
-                  Pacto Rojo • 2 Bandos • Tamaño M • $2000
+                  2J • M • $2000
                 </div>
               </div>
             </div>
 
             <div class="wizard-footer">
-              <button id="btnBackToStep2" class="metal-btn" style="padding:9px 14px;">◀ ATRÁS: ESCARAMUZA</button>
-              <button id="btnStartGame" class="primary-btn">⚔ DESPLEGAR BASE ▶</button>
+              <button id="btnBackToStep2" class="metal-btn" style="padding:9px 14px;" data-i18n="btn_back_step2">◀ ATRÁS: ESCARAMUZA</button>
+              <button id="btnStartGame" class="primary-btn" data-i18n="btn_start_game">⚔ DESPLEGAR BASE ▶</button>
             </div>
           </div>
 
           <!-- END GAME SCREEN -->
           <div id="endGamePane" class="hidden" style="display:flex;flex-direction:column;gap:11px;">
             <div class="grid-3">
-              <div class="stat-box"><div style="color:#94a3b8;font-size:11px;">Duración</div><div id="endStatTime" class="mono" style="font-size:20px;font-weight:900;color:#fbbf24;">0:00</div></div>
-              <div class="stat-box"><div style="color:#94a3b8;font-size:11px;">Enemigos abatidos</div><div id="endStatKills" class="mono" style="font-size:20px;font-weight:900;color:#34d399;">0</div></div>
-              <div class="stat-box"><div style="color:#94a3b8;font-size:11px;">Estructuras construidas</div><div id="endStatBuilt" class="mono" style="font-size:20px;font-weight:900;color:#38bdf8;">0</div></div>
+              <div class="stat-box"><div data-i18n="end_duration" style="color:#94a3b8;font-size:11px;">Duración</div><div id="endStatTime" class="mono" style="font-size:20px;font-weight:900;color:#fbbf24;">0:00</div></div>
+              <div class="stat-box"><div data-i18n="end_enemies_killed" style="color:#94a3b8;font-size:11px;">Enemigos abatidos</div><div id="endStatKills" class="mono" style="font-size:20px;font-weight:900;color:#34d399;">0</div></div>
+              <div class="stat-box"><div data-i18n="end_built" style="color:#94a3b8;font-size:11px;">Estructuras construidas</div><div id="endStatBuilt" class="mono" style="font-size:20px;font-weight:900;color:#38bdf8;">0</div></div>
             </div>
             <div class="report-box">
               <div class="report-head">
-                <span>📋 Balance de Bajas y Pérdidas por País</span>
+                <span data-i18n="end_report_title">📋 Balance de Bajas y Pérdidas por País</span>
                 <span id="endReportMapLbl" style="color:#94a3b8;font-weight:700;text-transform:none;"></span>
               </div>
               <table class="report-table">
                 <thead>
                   <tr>
-                    <th>País</th>
-                    <th>👥 Víctimas</th>
-                    <th>🚜 Vehículos / Aire / Mar</th>
-                    <th>🏭 Edificios caídos</th>
-                    <th>⚔ Bajas causadas</th>
+                    <th data-i18n="col_country">País</th>
+                    <th data-i18n="col_casualties">👥 Víctimas</th>
+                    <th data-i18n="col_vehicles">🚜 Vehículos / Aire / Mar</th>
+                    <th data-i18n="col_buildings">🏭 Edificios caídos</th>
+                    <th data-i18n="col_kills">⚔ Bajas causadas</th>
                   </tr>
                 </thead>
                 <tbody id="endCountryTableBody"></tbody>
               </table>
             </div>
             <div class="wizard-footer">
-              <button id="btnBackMenu" class="metal-btn" style="padding:10px 16px;">☰ Cambiar Mapa / Escaramuza</button>
-              <button id="btnRestartGame" class="primary-btn">JUGAR DE NUEVO ↻</button>
+              <button id="btnBackMenu" class="metal-btn" style="padding:10px 16px;" data-i18n="btn_change_map">☰ Cambiar Mapa / Escaramuza</button>
+              <button id="btnRestartGame" class="primary-btn" data-i18n="btn_play_again">JUGAR DE NUEVO ↻</button>
             </div>
           </div>
         </div>
@@ -584,21 +620,21 @@
     <div class="side-box" style="background:#10141b;">
       <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:6px;">
         <div>
-          <div style="font-size:10px;text-transform:uppercase;letter-spacing:0.08em;color:#94a3b8;font-weight:800;">Créditos</div>
+          <div data-i18n="side_credits" style="font-size:10px;text-transform:uppercase;letter-spacing:0.08em;color:#94a3b8;font-weight:800;">Créditos</div>
           <div id="creditsDisplay" class="mono" style="font-size:21px;font-weight:900;color:#fbbf24;line-height:1.1;">$1800</div>
         </div>
         <div style="text-align:right;">
-          <div style="font-size:10px;text-transform:uppercase;letter-spacing:0.08em;color:#94a3b8;font-weight:800;">Red Eléctrica</div>
+          <div data-i18n="side_power" style="font-size:10px;text-transform:uppercase;letter-spacing:0.08em;color:#94a3b8;font-weight:800;">Red Eléctrica</div>
           <div id="powerDisplay" class="mono" style="font-size:14px;font-weight:800;color:#34d399;">+95 / 15</div>
         </div>
       </div>
       <div class="power-track"><div id="powerBarFill" style="width:100%;"></div></div>
-      <div id="lowPowerWarning" class="low-power-blink hidden">⚡ BAJA TENSIÓN — TESLA / PRISMA OFF</div>
+      <div id="lowPowerWarning" class="low-power-blink hidden" data-i18n="low_power_banner">⚡ BAJA TENSIÓN — TESLA / PRISMA / EW OFF</div>
     </div>
 
     <div class="side-box" style="background:#0d1117;">
       <div style="display:flex;justify-content:space-between;font-size:11px;color:#94a3b8;font-weight:700;margin-bottom:5px;">
-        <span>RADAR TÁCTICO</span>
+        <span data-i18n="side_radar">RADAR TÁCTICO</span>
         <span id="enemyCountLabel" class="mono" style="color:#fb7185;">Rivales: 1</span>
       </div>
       <div class="minimap-wrap">
@@ -607,15 +643,15 @@
     </div>
 
     <div class="side-box" style="background:#141922;display:flex;gap:5px;padding:7px 8px;">
-      <button id="btnRepair" class="metal-btn" style="flex:1;" title="Reparar edificio aliado">🔧 Reparar</button>
-      <button id="btnSell" class="metal-btn" style="flex:1;color:#fcd34d;" title="Vender edificio (+50%)">💰 Vender</button>
-      <button id="btnRecon" disabled class="metal-btn" style="flex:1.15;color:#7dd3fc;" title="Requiere Aeródromo: Reconocimiento Aéreo / Satélite (1:00)">🛰 Recon</button>
+      <button id="btnRepair" class="metal-btn" style="flex:1;" data-i18n="btn_repair">🔧 Reparar</button>
+      <button id="btnSell" class="metal-btn" style="flex:1;color:#fcd34d;" data-i18n="btn_sell">💰 Vender</button>
+      <button id="btnRecon" disabled class="metal-btn" style="flex:1.15;color:#7dd3fc;">🛰 Recon</button>
     </div>
 
     <div class="tabs-row">
-      <button data-tab="base" class="tab-btn active">🏭 Base</button>
-      <button data-tab="defense" class="tab-btn">🛡 Defensa/AA</button>
-      <button data-tab="units" class="tab-btn">⚔ Tierra/Aire/Mar</button>
+      <button data-tab="base" class="tab-btn active" data-i18n="tab_base">🏭 Base</button>
+      <button data-tab="defense" class="tab-btn" data-i18n="tab_defense">🛡 Defensa/AA</button>
+      <button data-tab="units" class="tab-btn" data-i18n="tab_units">⚔ Tierra/Aire/Mar</button>
     </div>
 
     <div id="placementNotice" class="hidden">
@@ -625,7 +661,7 @@
 
     <div id="buildGrid"></div>
 
-    <div id="hoverTooltip">Pasa el ratón por cualquier estructura o unidad. Clic derecho en cola cancela y reembolsa 100%.</div>
+    <div id="hoverTooltip" data-i18n="hover_default">Pasa el ratón por cualquier estructura o unidad. Clic derecho en cola cancela y reembolsa 100%.</div>
   </aside>
 
 <script>
@@ -647,6 +683,869 @@
   const T_DIRT = 0, T_ROAD = 1, T_CHASM = 2, T_ROCK = 3, T_BRIDGE = 4, T_WATER = 5;
   const T_FORD = 6, T_HIGH = 7, T_CLIFF = 8, T_RAMP = 9;
   const PLAYER = 0;
+
+  // =========================================================================
+  // 6-LANGUAGE I18N ENGINE (ES, EN, FR, DE, IT, PT) + COMMANDER VOICE SYNTH
+  // =========================================================================
+  const SUPPORTED_LANGS = ['es', 'en', 'fr', 'de', 'it', 'pt'];
+  const SPEECH_LOCALES = { es: 'es-ES', en: 'en-US', fr: 'fr-FR', de: 'de-DE', it: 'it-IT', pt: 'pt-PT' };
+
+  const I18N = {
+    es: {
+      page_title: 'IRON VOLT v1.2 — Conflicto Global (8 Países, 6 Idiomas, 30 Mapas)',
+      hero_kicker: 'RTS Conflicto Global v1.2 • 8 Países • Galones (^ ^^ ★) • 30 Mapas',
+      modal_title: 'IRON VOLT: CONFLICTO GLOBAL',
+      modal_sub: 'Alianza Occidental (4 países) vs Bloque Oriental (4 países) • Armas exclusivas por nación',
+      step1_tab: '1. Facción y País (8)', step2_tab: '2. Escaramuza', step3_tab: '3. Teatro de Guerra (30 Mapas)',
+      bloc_west_title: '🔵 ALIANZA OCCIDENTAL (4)', bloc_west_sub: 'Abrams, Prisma, Apache, Aegis • 🛰 Satélite GPS (1:00)',
+      bloc_east_title: '🔴 BLOQUE ORIENTAL (4)', bloc_east_sub: 'Apocalipsis, Tesla, MiG-29, Kirov • 🛰 Escáner Espía (1:00)',
+      special_tag: '★ Especial', unique_badge: '★ País', selected_lbl: 'Seleccionado', preview_lbl: 'Vista previa',
+      btn_to_step2: 'SIGUIENTE: ESCARAMUZA ▶', selected_country_lbl: 'País seleccionado:', btn_change_country: 'Cambiar país',
+      lbl_players: '⚔ Número de Bandos', pl2_btn: '2 Bandos (1v1)', pl3_btn: '3 Bandos', pl4_btn: '4 Guerra Total',
+      dip_ffa_btn: '⚔ Todos contra Todos', dip_teams_btn: '🤝 Alianza por Bloques',
+      lbl_map_size: '🗺 Tamaño del Sector', map_size_desc: 'S = escaramuza rápida • M = frente táctico • L = campaña a gran escala.',
+      lbl_difficulty: '🧠 Dificultad de la IA', diff_normal: 'Normal', diff_hard: 'Veterano',
+      diff_normal_desc: 'Normal: sin sesgo contra ti; las IAs pelean entre ellas y reparan al <70%.',
+      diff_hard_desc: 'Veterano: más presión táctica sobre ti, oleadas más rápidas/grandes y reparación rápida (<90%).',
+      lbl_credits: '💰 Fondos Iniciales', cred_std: '$2.000 Clásico', cred_fast: '$4.000 Rápido', cred_rich: '$8.000 Total',
+      credits_desc: 'Controla la velocidad de expansión inicial de tu base y tu ejército.',
+      btn_back_step1: '◀ ATRÁS: PAÍS', btn_to_step3: 'SIGUIENTE: ELEGIR MAPA (30) ▶',
+      btn_back_step2: '◀ ATRÁS: ESCARAMUZA', btn_start_game: '⚔ DESPLEGAR BASE ▶',
+      cat_all: 'Todos (30)', cat_naval: '⚓ Costeros', cat_mountain: '⛰ Montañas', cat_river: '🌊 Ríos',
+      cat_desert: '🏜 Desierto', cat_arctic: '❄ Ártico', cat_plains: '🏭 Llanura', cat_random: '🎲 Azar',
+      search_map_ph: 'Buscar mapa...', no_maps: 'No hay mapas que coincidan con ese filtro.', biome_lbl: 'Bioma',
+      duel_1v1: 'Duelo 1 vs 1: {a} vs {b}.',
+      teams_2v2: '🤝 2 vs 2: {a} + {ally} (Aliado IA) vs {e1} + {e2}.',
+      teams_1v2: '🤝 1 vs 2 por Bloques: {a} vs alianza {e1} + {e2}.',
+      ffa_desc: '⚔ Todos contra Todos: {list} (cada país pelea por libre).',
+      dip_teams_short: 'Alianza Bloques', dip_ffa_short: 'Todos vs Todos',
+      btn_pause: '⏸ Pausa', btn_resume: '▶ Reanudar', btn_fog: '🌫 Niebla', btn_visible: '☀ Visible',
+      btn_music: '🎵 Música', btn_music_off: '🔇 Música', btn_menu: '☰ Menú',
+      btn_army: '⚔ Ejército', btn_stop: '✋ Parar',
+      paused_title: 'PAUSA TÁCTICA', paused_sub: 'Planifica defensas y da órdenes • Pulsa ESPACIO para continuar',
+      side_credits: 'Créditos', side_power: 'Red Eléctrica', side_radar: 'RADAR TÁCTICO',
+      low_power_banner: '⚡ BAJA TENSIÓN — TESLA / PRISMA / EW OFF',
+      btn_repair: '🔧 Reparar', btn_sell: '💰 Vender',
+      tab_base: '🏭 Base', tab_defense: '🛡 Defensa/AA', tab_units: '⚔ Tierra/Aire/Mar',
+      hover_default: 'Pasa el ratón por cualquier estructura o unidad. Clic der. en cola cancela (100%). Clic der. con edificio seleccionado fija Punto de Reunión.',
+      tag_sea: '⚓ Mar', tag_air: '✈ Aire', tag_aa: '✈ AA', tag_aa_unit: '🎯 AA',
+      status_place: '▶ COLOCAR', status_building: 'Construyendo {p}%', status_training: 'Entrenando {p}%',
+      status_req: 'Req: {r}', status_full: 'Lleno ({c})',
+      place_sea: '⚓ Colocar {n} en el MAR', place_land: 'Colocar: {n}',
+      wave_in: 'Oleada {w} en {t}', rivals_lbl: 'Rivales',
+      recon_none: '🛰 Sin Aeródromo', recon_sat_ok: '🛰 SATÉLITE: MAPA TOTAL ✓', recon_sat_cd: '🛰 Satélite GPS: {t}',
+      recon_spy_ok: '🛰 ESCÁNER ESPÍA: ¡LISTO!', recon_spy_cd: '🛰 Escáner Espía: {t}',
+      recon_btn_sat_wait: '🛰 Satélite (1:00)', recon_btn_spy_wait: '🛰 Espía (1:00)',
+      recon_btn_sat_ok: '🛰 MAPA TOTAL ✓', recon_btn_sat_t: '🛰 Satélite {t}',
+      recon_btn_mark: '🎯 MARCAR ZONA', recon_btn_scan: '🛰 ¡ESCANEAR!', recon_btn_spy_t: '🛰 Espía {t}',
+      scan_reticle: '🛰 CLIC PARA ESCANEAR ZONA', rally_set: '⚑ Punto de reunión fijado para {n}.',
+      sel_units: '{n} unidades seleccionadas', sel_group_hint: 'Ctrl+1/2/3 grupo', sel_kills: '{k} bajas',
+      sel_idle_hint: 'Galones (^ / ^^ / ★) al abatir enemigos • Clic der. mover/atacar o fijar punto de reunión • WASD cámara',
+      sel_rally_hint: 'Clic derecho en el mapa para fijar Punto de Reunión (⚑)',
+      radio_suffix: 'RADIO TÁCTICA', dmg_lbl: 'Daño',
+      r_deploy: '{flag} {country} desplegado en {map} [{sz}]. Arma exclusiva: {uniq}.',
+      r_low_power: '⚡ BAJA TENSIÓN: Construye un Reactor o tus torres Tesla/Prisma/EW se apagarán.',
+      r_sat_online: '🛰 ¡SATÉLITE GPS ACTIVO! Todo el mapa ha sido revelado permanentemente.',
+      r_spy_ready: '🛰 ¡ESCÁNER ESPÍA LISTO! Pulsa [🛰 Recon] y marca una zona circular para revelarla.',
+      r_af_lost: '⚠ Aeródromo perdido: enlace satelital desconectado.',
+      r_bld_ready: '✔ {n} completado y listo para desplegar.',
+      r_af_full: '✈ Aeródromos llenos ({c}). Construye otro Aeródromo.',
+      r_mine_boom: '💥 ¡Campo de minas detonado sobre fuerzas enemigas!',
+      r_under_attack: '⚠ ¡Nuestra base está siendo atacada! Refuerza las defensas.',
+      r_wave_all: '🚨 Oleada {w}: ¡Ataque combinado por TIERRA, AIRE y MAR! Prepara antiaéreos.',
+      r_wave_air: '✈ ¡ALERTA AÉREA! Oleada {w} con aviación/drones enemigos en camino.',
+      r_wave_ground: '🚨 Oleada {w} enemiga detectada en el radar.',
+      r_scan_done: '🛰 ¡Reconocimiento aéreo completado! Zona circular revelada durante 45 segundos.',
+      r_af_west: '✈ Aeródromo listo (4 plazas). Enlace Satélite GPS iniciado (1:00).',
+      r_af_east: '✈ Aeródromo listo (4 plazas). Reloj del Escáner Espía iniciado (1:00).',
+      r_place_sea_err: 'El Astillero Naval debe colocarse sobre agua costera cerca de tu base.',
+      r_place_land_err: 'Coloca la estructura en terreno despejado (sin riscos, agua ni vados) cerca de tu base.',
+      r_b2_stealth: '⚠ B-2 Spirit furtivo total: inalcanzable por unidades normales. Solo la batería rusa S-400 puede interceptarlo.',
+      r_group_saved: 'Grupo táctico {g} guardado ({n} unidades).',
+      r_sat_info: '🛰 Satélite GPS activo: todo el mapa es visible mientras mantengas un Aeródromo.',
+      end_vic_title: '🏆 ¡VICTORIA TOTAL!', end_def_title: '💀 DERROTA — BASE CAÍDA',
+      end_vic_sub: 'Has dominado tierra, mar y aire destruyendo todos los Centros de Mando rivales.',
+      end_def_sub: 'Las fuerzas enemigas han destruido tu Centro de Mando.',
+      end_duration: 'Duración', end_enemies_killed: 'Enemigos abatidos', end_built: 'Estructuras construidas',
+      end_report_title: '📋 Balance de Bajas y Pérdidas por País',
+      col_country: 'País', col_casualties: '👥 Víctimas', col_vehicles: '🚜 Vehículos / Aire / Mar',
+      col_buildings: '🏭 Edificios caídos', col_kills: '⚔ Bajas causadas',
+      total_conflict: 'TOTAL DEL CONFLICTO', btn_change_map: '☰ Cambiar Mapa / Escaramuza', btn_play_again: 'JUGAR DE NUEVO ↻',
+      badge_you_win: '🏆 Tú', badge_you_lose: '💀 Tú', badge_ally: '🤝 Aliado', badge_ally_dead: '💀 Aliado', badge_active: '⚔ Activo', badge_fallen: '💀 Caído',
+      ranks: ['Recluta', 'Veterano', 'Especialista', 'Élite'],
+      promo: ['', '^ ¡VETERANO!', '^^ ¡ESPECIALISTA!', '★ ¡ÉLITE!'],
+      biomes: { temperate: 'Templado', arctic: 'Ártico', desert: 'Desierto', volcanic: 'Volcánico', autumn: 'Otoñal' },
+      voice: { ready: 'Construcción completada', unit: 'Unidad lista', attack: 'Nuestra base está siendo atacada', lowpower: 'Baja tensión', promoted: 'Unidad ascendida', wave: 'Alerta, oleada enemiga detectada', sat: 'Satélite en línea', victory: 'Misión cumplida', defeat: 'Misión fallida' }
+    },
+    en: {
+      page_title: 'IRON VOLT v1.2 — Global Conflict (8 Nations, 6 Languages, 30 Maps)',
+      hero_kicker: 'Global Conflict RTS v1.2 • 8 Nations • Veteran Chevrons (^ ^^ ★) • 30 Maps',
+      modal_title: 'IRON VOLT: GLOBAL CONFLICT',
+      modal_sub: 'Western Alliance (4 nations) vs Eastern Bloc (4 nations) • Exclusive nation weapons',
+      step1_tab: '1. Faction & Nation (8)', step2_tab: '2. Skirmish', step3_tab: '3. War Theater (30 Maps)',
+      bloc_west_title: '🔵 WESTERN ALLIANCE (4)', bloc_west_sub: 'Abrams, Prism, Apache, Aegis • 🛰 GPS Satellite (1:00)',
+      bloc_east_title: '🔴 EASTERN BLOC (4)', bloc_east_sub: 'Apocalypse, Tesla, MiG-29, Kirov • 🛰 Spy Scanner (1:00)',
+      special_tag: '★ Unique', unique_badge: '★ Nation', selected_lbl: 'Selected', preview_lbl: 'Preview',
+      btn_to_step2: 'NEXT: SKIRMISH ▶', selected_country_lbl: 'Selected nation:', btn_change_country: 'Change nation',
+      lbl_players: '⚔ Factions Count', pl2_btn: '2 Players (1v1)', pl3_btn: '3 Players', pl4_btn: '4 Total War',
+      dip_ffa_btn: '⚔ Free-For-All', dip_teams_btn: '🤝 Bloc Alliances',
+      lbl_map_size: '🗺 Sector Size', map_size_desc: 'S = fast skirmish • M = tactical front • L = grand campaign.',
+      lbl_difficulty: '🧠 AI Difficulty', diff_normal: 'Normal', diff_hard: 'Veteran',
+      diff_normal_desc: 'Normal: zero bias against you; AI nations fight each other & repair below 70%.',
+      diff_hard_desc: 'Veteran: stronger pressure on you, faster/larger waves & fast repairs (<90%).',
+      lbl_credits: '💰 Starting Credits', cred_std: '$2,000 Classic', cred_fast: '$4,000 Fast', cred_rich: '$8,000 Total',
+      credits_desc: 'Controls how fast you expand your starting base and army.',
+      btn_back_step1: '◀ BACK: NATION', btn_to_step3: 'NEXT: CHOOSE MAP (30) ▶',
+      btn_back_step2: '◀ BACK: SKIRMISH', btn_start_game: '⚔ DEPLOY BASE ▶',
+      cat_all: 'All (30)', cat_naval: '⚓ Coastal', cat_mountain: '⛰ Mountains', cat_river: '🌊 Rivers',
+      cat_desert: '🏜 Desert', cat_arctic: '❄ Arctic', cat_plains: '🏭 Plains', cat_random: '🎲 Random',
+      search_map_ph: 'Search map...', no_maps: 'No maps match this filter.', biome_lbl: 'Biome',
+      duel_1v1: '1v1 Duel: {a} vs {b}.',
+      teams_2v2: '🤝 2v2: {a} + {ally} (AI Ally) vs {e1} + {e2}.',
+      teams_1v2: '🤝 1v2 Bloc War: {a} vs allied {e1} + {e2}.',
+      ffa_desc: '⚔ Free-For-All: {list} (every nation fights for itself).',
+      dip_teams_short: 'Bloc Teams', dip_ffa_short: 'Free-For-All',
+      btn_pause: '⏸ Pause', btn_resume: '▶ Resume', btn_fog: '🌫 Fog', btn_visible: '☀ Reveal',
+      btn_music: '🎵 Music', btn_music_off: '🔇 Music', btn_menu: '☰ Menu',
+      btn_army: '⚔ Army', btn_stop: '✋ Stop',
+      paused_title: 'TACTICAL PAUSE', paused_sub: 'Plan defenses and issue orders • Press SPACE to resume',
+      side_credits: 'Credits', side_power: 'Power Grid', side_radar: 'TACTICAL RADAR',
+      low_power_banner: '⚡ LOW POWER — TESLA / PRISM / EW OFF',
+      btn_repair: '🔧 Repair', btn_sell: '💰 Sell',
+      tab_base: '🏭 Base', tab_defense: '🛡 Defense/AA', tab_units: '⚔ Land/Air/Sea',
+      hover_default: 'Hover any structure or unit for details. Right-click queue cancels (100%). Right-click with producer selected sets Rally Point.',
+      tag_sea: '⚓ Sea', tag_air: '✈ Air', tag_aa: '✈ AA', tag_aa_unit: '🎯 AA',
+      status_place: '▶ PLACE', status_building: 'Building {p}%', status_training: 'Training {p}%',
+      status_req: 'Req: {r}', status_full: 'Full ({c})',
+      place_sea: '⚓ Place {n} on WATER', place_land: 'Place: {n}',
+      wave_in: 'Wave {w} in {t}', rivals_lbl: 'Rivals',
+      recon_none: '🛰 No Airfield', recon_sat_ok: '🛰 SATELLITE: FULL MAP ✓', recon_sat_cd: '🛰 GPS Satellite: {t}',
+      recon_spy_ok: '🛰 SPY SCANNER: READY!', recon_spy_cd: '🛰 Spy Scanner: {t}',
+      recon_btn_sat_wait: '🛰 Satellite (1:00)', recon_btn_spy_wait: '🛰 Spy Scan (1:00)',
+      recon_btn_sat_ok: '🛰 FULL MAP ✓', recon_btn_sat_t: '🛰 Satellite {t}',
+      recon_btn_mark: '🎯 PICK ZONE', recon_btn_scan: '🛰 SCAN NOW!', recon_btn_spy_t: '🛰 Spy {t}',
+      scan_reticle: '🛰 CLICK TO SCAN AREA', rally_set: '⚑ Rally point set for {n}.',
+      sel_units: '{n} units selected', sel_group_hint: 'Ctrl+1/2/3 group', sel_kills: '{k} kills',
+      sel_idle_hint: 'Earn chevrons (^ / ^^ / ★) in combat • Right-click move/attack or set rally point • WASD camera',
+      sel_rally_hint: 'Right-click on battlefield to set Rally Point (⚑)',
+      radio_suffix: 'TACTICAL RADIO', dmg_lbl: 'Dmg',
+      r_deploy: '{flag} {country} deployed at {map} [{sz}]. Unique asset: {uniq}.',
+      r_low_power: '⚡ LOW POWER: Build a Power Plant or Tesla/Prism/EW towers will go offline.',
+      r_sat_online: '🛰 GPS SATELLITE ONLINE! Entire battlefield permanently revealed.',
+      r_spy_ready: '🛰 SPY SCANNER READY! Click [🛰 Recon] and target any area to reveal it.',
+      r_af_lost: '⚠ Airfield lost: satellite uplink disconnected.',
+      r_bld_ready: '✔ {n} complete and ready to deploy.',
+      r_af_full: '✈ Airfields full ({c}). Build another Airfield for more aircraft.',
+      r_mine_boom: '💥 Anti-tank minefield detonated on enemy forces!',
+      r_under_attack: '⚠ Our base is under attack! Reinforce your defenses.',
+      r_wave_all: '🚨 Wave {w}: Combined LAND, AIR & NAVAL assault incoming! Ready AA.',
+      r_wave_air: '✈ AIR ALERT! Wave {w} with hostile aircraft/drones inbound.',
+      r_wave_ground: '🚨 Hostile Wave {w} detected on radar.',
+      r_scan_done: '🛰 Recon sweep complete! Target zone revealed for 45 seconds.',
+      r_af_west: '✈ Airfield online (4 pads). GPS Satellite countdown started (1:00).',
+      r_af_east: '✈ Airfield online (4 pads). Spy Scanner countdown started (1:00).',
+      r_place_sea_err: 'Naval Shipyard must be placed on coastal water near your base.',
+      r_place_land_err: 'Place structure on clear ground (no cliffs, water or fords) near your base.',
+      r_b2_stealth: '⚠ B-2 Spirit full stealth: untargetable by standard units. Only Russia’s S-400 can intercept it.',
+      r_group_saved: 'Control group {g} saved ({n} units).',
+      r_sat_info: '🛰 GPS Satellite active: full map stays visible while your Airfield stands.',
+      end_vic_title: '🏆 TOTAL VICTORY!', end_def_title: '💀 DEFEAT — BASE LOST',
+      end_vic_sub: 'You dominated land, sea and air, destroying every rival Command Center.',
+      end_def_sub: 'Hostile forces have destroyed your Command Center.',
+      end_duration: 'Duration', end_enemies_killed: 'Enemies destroyed', end_built: 'Structures built',
+      end_report_title: '📋 Casualties & Losses by Nation',
+      col_country: 'Nation', col_casualties: '👥 Casualties', col_vehicles: '🚜 Vehicles / Air / Sea',
+      col_buildings: '🏭 Buildings lost', col_kills: '⚔ Kills',
+      total_conflict: 'CONFLICT TOTAL', btn_change_map: '☰ Change Map / Skirmish', btn_play_again: 'PLAY AGAIN ↻',
+      badge_you_win: '🏆 You', badge_you_lose: '💀 You', badge_ally: '🤝 Ally', badge_ally_dead: '💀 Ally', badge_active: '⚔ Active', badge_fallen: '💀 Defeated',
+      ranks: ['Recruit', 'Veteran', 'Specialist', 'Elite'],
+      promo: ['', '^ VETERAN!', '^^ SPECIALIST!', '★ ELITE!'],
+      biomes: { temperate: 'Temperate', arctic: 'Arctic', desert: 'Desert', volcanic: 'Volcanic', autumn: 'Autumn' },
+      voice: { ready: 'Construction complete', unit: 'Unit ready', attack: 'Our base is under attack', lowpower: 'Low power', promoted: 'Unit promoted', wave: 'Warning, enemy wave detected', sat: 'Satellite online', victory: 'Mission accomplished', defeat: 'Mission failed' }
+    },
+    fr: {
+      page_title: 'IRON VOLT v1.2 — Conflit Mondial (8 Pays, 6 Langues, 30 Cartes)',
+      hero_kicker: 'STR Conflit Mondial v1.2 • 8 Pays • Galons (^ ^^ ★) • 30 Cartes',
+      modal_title: 'IRON VOLT : CONFLIT MONDIAL',
+      modal_sub: 'Alliance Occidentale (4 pays) vs Bloc Oriental (4 pays) • Armes exclusives par nation',
+      step1_tab: '1. Faction & Pays (8)', step2_tab: '2. Escarmouche', step3_tab: '3. Théâtre (30 Cartes)',
+      bloc_west_title: '🔵 ALLIANCE OCCIDENTALE (4)', bloc_west_sub: 'Abrams, Prisme, Apache, Aegis • 🛰 Satellite GPS (1:00)',
+      bloc_east_title: '🔴 BLOC ORIENTAL (4)', bloc_east_sub: 'Apocalypse, Tesla, MiG-29, Kirov • 🛰 Scanner Espion (1:00)',
+      special_tag: '★ Spécial', unique_badge: '★ Nation', selected_lbl: 'Sélectionné', preview_lbl: 'Aperçu',
+      btn_to_step2: 'SUIVANT : ESCARMOUCHE ▶', selected_country_lbl: 'Pays sélectionné :', btn_change_country: 'Changer de pays',
+      lbl_players: '⚔ Nombre de Camps', pl2_btn: '2 Camps (1v1)', pl3_btn: '3 Camps', pl4_btn: '4 Guerre Totale',
+      dip_ffa_btn: '⚔ Chacun pour soi', dip_teams_btn: '🤝 Alliance par Blocs',
+      lbl_map_size: '🗺 Taille du Secteur', map_size_desc: 'S = escarmouche rapide • M = front tactique • L = grande campagne.',
+      lbl_difficulty: '🧠 Difficulté IA', diff_normal: 'Normal', diff_hard: 'Vétéran',
+      diff_normal_desc: 'Normal : sans biais contre vous ; les IA se battent entre elles et réparent (<70%).',
+      diff_hard_desc: 'Vétéran : pression accrue, vagues plus rapides/fortes et réparation rapide (<90%).',
+      lbl_credits: '💰 Crédits Initiaux', cred_std: '$2 000 Classique', cred_fast: '$4 000 Rapide', cred_rich: '$8 000 Total',
+      credits_desc: 'Détermine la vitesse d’expansion initiale de votre base.',
+      btn_back_step1: '◀ RETOUR : PAYS', btn_to_step3: 'SUIVANT : CARTE (30) ▶',
+      btn_back_step2: '◀ RETOUR : ESCARMOUCHE', btn_start_game: '⚔ DÉPLOYER LA BASE ▶',
+      cat_all: 'Toutes (30)', cat_naval: '⚓ Côtières', cat_mountain: '⛰ Montagnes', cat_river: '🌊 Rivières',
+      cat_desert: '🏜 Désert', cat_arctic: '❄ Arctique', cat_plains: '🏭 Plaines', cat_random: '🎲 Aléatoire',
+      search_map_ph: 'Chercher carte...', no_maps: 'Aucune carte trouvée.', biome_lbl: 'Biome',
+      duel_1v1: 'Duel 1 vs 1 : {a} vs {b}.',
+      teams_2v2: '🤝 2 vs 2 : {a} + {ally} (Allié IA) vs {e1} + {e2}.',
+      teams_1v2: '🤝 1 vs 2 par Blocs : {a} vs alliance {e1} + {e2}.',
+      ffa_desc: '⚔ Chacun pour soi : {list} (chaque pays combat librement).',
+      dip_teams_short: 'Alliances', dip_ffa_short: 'Chacun pour soi',
+      btn_pause: '⏸ Pause', btn_resume: '▶ Reprendre', btn_fog: '🌫 Brouillard', btn_visible: '☀ Visible',
+      btn_music: '🎵 Musique', btn_music_off: '🔇 Musique', btn_menu: '☰ Menu',
+      btn_army: '⚔ Armée', btn_stop: '✋ Stop',
+      paused_title: 'PAUSE TACTIQUE', paused_sub: 'Planifiez vos défenses • Appuyez sur ESPACE pour reprendre',
+      side_credits: 'Crédits', side_power: 'Énergie', side_radar: 'RADAR TACTIQUE',
+      low_power_banner: '⚡ BASSE TENSION — TESLA / PRISME / EW OFF',
+      btn_repair: '🔧 Réparer', btn_sell: '💰 Vendre',
+      tab_base: '🏭 Base', tab_defense: '🛡 Défense/AA', tab_units: '⚔ Terre/Air/Mer',
+      hover_default: 'Survolez une structure/unité. Clic droit annule la file (100%). Clic droit bâtiment = Point de ralliement.',
+      tag_sea: '⚓ Mer', tag_air: '✈ Air', tag_aa: '✈ AA', tag_aa_unit: '🎯 AA',
+      status_place: '▶ PLACER', status_building: 'Construction {p}%', status_training: 'Formation {p}%',
+      status_req: 'Req : {r}', status_full: 'Plein ({c})',
+      place_sea: '⚓ Placer {n} sur l’EAU', place_land: 'Placer : {n}',
+      wave_in: 'Vague {w} dans {t}', rivals_lbl: 'Rivaux',
+      recon_none: '🛰 Sans Aérodrome', recon_sat_ok: '🛰 SATELLITE : CARTE TOTALE ✓', recon_sat_cd: '🛰 Satellite GPS : {t}',
+      recon_spy_ok: '🛰 SCANNER ESPION : PRÊT !', recon_spy_cd: '🛰 Scanner Espion : {t}',
+      recon_btn_sat_wait: '🛰 Satellite (1:00)', recon_btn_spy_wait: '🛰 Espion (1:00)',
+      recon_btn_sat_ok: '🛰 CARTE TOTALE ✓', recon_btn_sat_t: '🛰 Satellite {t}',
+      recon_btn_mark: '🎯 CIBLER ZONE', recon_btn_scan: '🛰 SCANNER !', recon_btn_spy_t: '🛰 Espion {t}',
+      scan_reticle: '🛰 CLIQUER POUR SCANNER', rally_set: '⚑ Point de ralliement fixé pour {n}.',
+      sel_units: '{n} unités sélectionnées', sel_group_hint: 'Ctrl+1/2/3 groupe', sel_kills: '{k} éliminations',
+      sel_idle_hint: 'Galons (^ / ^^ / ★) au combat • Clic droit déplacer/attaquer ou ralliement • WASD caméra',
+      sel_rally_hint: 'Clic droit sur la carte pour fixer le Point de Ralliement (⚑)',
+      radio_suffix: 'RADIO TACTIQUE', dmg_lbl: 'Dégâts',
+      r_deploy: '{flag} {country} déployé sur {map} [{sz}]. Arme unique : {uniq}.',
+      r_low_power: '⚡ BASSE TENSION : Construisez un Réacteur ou vos tours Tesla/Prisme/EW s’éteindront.',
+      r_sat_online: '🛰 SATELLITE GPS ACTIF ! Toute la carte est révélée en permanence.',
+      r_spy_ready: '🛰 SCANNER ESPION PRÊT ! Cliquez [🛰 Recon] pour dévoiler une zone.',
+      r_af_lost: '⚠ Aérodrome perdu : liaison satellite coupée.',
+      r_bld_ready: '✔ {n} terminé et prêt à déployer.',
+      r_af_full: '✈ Aérodromes pleins ({c}). Construisez un autre Aérodrome.',
+      r_mine_boom: '💥 Champ de mines déclenché sur l’ennemi !',
+      r_under_attack: '⚠ Notre base est attaquée ! Renforcez les défenses.',
+      r_wave_all: '🚨 Vague {w} : Assaut combiné TERRE, AIR et MER ! Préparez la DCA.',
+      r_wave_air: '✈ ALERTE AÉRIENNE ! Vague {w} avec avions/drones ennemis.',
+      r_wave_ground: '🚨 Vague ennemie {w} détectée au radar.',
+      r_scan_done: '🛰 Reconnaissance terminée ! Zone révélée pendant 45 secondes.',
+      r_af_west: '✈ Aérodrome prêt (4 places). Compte à rebours Satellite GPS lancé (1:00).',
+      r_af_east: '✈ Aérodrome prêt (4 places). Compte à rebours Scanner Espion lancé (1:00).',
+      r_place_sea_err: 'Le Chantier Naval doit être placé sur l’eau côtière près de la base.',
+      r_place_land_err: 'Placez la structure sur un terrain dégagé près de votre base.',
+      r_b2_stealth: '⚠ B-2 Spirit furtif total : seul le S-400 russe peut l’intercepter.',
+      r_group_saved: 'Groupe tactique {g} enregistré ({n} unités).',
+      r_sat_info: '🛰 Satellite GPS actif : toute la carte reste visible tant que votre Aérodrome tient.',
+      end_vic_title: '🏆 VICTOIRE TOTALE !', end_def_title: '💀 DÉFAITE — BASE PERDUE',
+      end_vic_sub: 'Vous avez dominé terre, mer et air en détruisant tous les QG ennemis.',
+      end_def_sub: 'Les forces ennemies ont détruit votre Centre de Commandement.',
+      end_duration: 'Durée', end_enemies_killed: 'Ennemis détruits', end_built: 'Bâtiments construits',
+      end_report_title: '📋 Bilan des Pertes par Pays',
+      col_country: 'Pays', col_casualties: '👥 Pertes (Infanterie)', col_vehicles: '🚜 Véhicules / Air / Mer',
+      col_buildings: '🏭 Bâtiments détruits', col_kills: '⚔ Éliminations',
+      total_conflict: 'TOTAL DU CONFLIT', btn_change_map: '☰ Changer Carte / Escarmouche', btn_play_again: 'REJOUER ↻',
+      badge_you_win: '🏆 Vous', badge_you_lose: '💀 Vous', badge_ally: '🤝 Allié', badge_ally_dead: '💀 Allié', badge_active: '⚔ Actif', badge_fallen: '💀 Vaincu',
+      ranks: ['Recrue', 'Vétéran', 'Spécialiste', 'Élite'],
+      promo: ['', '^ VÉTÉRAN !', '^^ SPÉCIALISTE !', '★ ÉLITE !'],
+      biomes: { temperate: 'Tempéré', arctic: 'Arctique', desert: 'Désert', volcanic: 'Volcanique', autumn: 'Automne' },
+      voice: { ready: 'Construction terminée', unit: 'Unité prête', attack: 'Notre base est attaquée', lowpower: 'Basse tension', promoted: 'Unité promue', wave: 'Alerte, vague ennemie détectée', sat: 'Satellite en ligne', victory: 'Mission accomplie', defeat: 'Échec de la mission' }
+    },
+    de: {
+      page_title: 'IRON VOLT v1.2 — Globaler Konflikt (8 Nationen, 6 Sprachen, 30 Karten)',
+      hero_kicker: 'Globaler Konflikt RTS v1.2 • 8 Nationen • Veteranen (^ ^^ ★) • 30 Karten',
+      modal_title: 'IRON VOLT: GLOBALER KONFLIKT',
+      modal_sub: 'Westliche Allianz (4 Länder) vs Ostblock (4 Länder) • Einzigartige Waffen pro Land',
+      step1_tab: '1. Fraktion & Land (8)', step2_tab: '2. Gefecht', step3_tab: '3. Kriegsschauplatz (30)',
+      bloc_west_title: '🔵 WESTLICHE ALLIANZ (4)', bloc_west_sub: 'Abrams, Prisma, Apache, Aegis • 🛰 GPS-Satellit (1:00)',
+      bloc_east_title: '🔴 OSTBLOCK (4)', bloc_east_sub: 'Apokalypse, Tesla, MiG-29, Kirow • 🛰 Spionage-Scan (1:00)',
+      special_tag: '★ Spezial', unique_badge: '★ Nation', selected_lbl: 'Gewählt', preview_lbl: 'Vorschau',
+      btn_to_step2: 'WEITER: GEFECHT ▶', selected_country_lbl: 'Gewähltes Land:', btn_change_country: 'Land wechseln',
+      lbl_players: '⚔ Anzahl Fraktionen', pl2_btn: '2 Spieler (1v1)', pl3_btn: '3 Spieler', pl4_btn: '4 Totaler Krieg',
+      dip_ffa_btn: '⚔ Jeder gegen Jeden', dip_teams_btn: '🤝 Block-Allianzen',
+      lbl_map_size: '🗺 Sektorgröße', map_size_desc: 'S = schnelles Gefecht • M = Taktikfront • L = Großkampagne.',
+      lbl_difficulty: '🧠 KI-Schwierigkeit', diff_normal: 'Normal', diff_hard: 'Veteran',
+      diff_normal_desc: 'Normal: kein Fokus auf dich; KIs bekämpfen sich fair & reparieren (<70%).',
+      diff_hard_desc: 'Veteran: mehr Druck auf dich, größere/schnellere Wellen & Reparatur (<90%).',
+      lbl_credits: '💰 Startguthaben', cred_std: '$2.000 Klassisch', cred_fast: '$4.000 Schnell', cred_rich: '$8.000 Total',
+      credits_desc: 'Bestimmt das Anfangstempo deines Basisaufbaus.',
+      btn_back_step1: '◀ ZURÜCK: LAND', btn_to_step3: 'WEITER: KARTE (30) ▶',
+      btn_back_step2: '◀ ZURÜCK: GEFECHT', btn_start_game: '⚔ BASIS ERRICHTEN ▶',
+      cat_all: 'Alle (30)', cat_naval: '⚓ Küste', cat_mountain: '⛰ Gebirge', cat_river: '🌊 Flüsse',
+      cat_desert: '🏜 Wüste', cat_arctic: '❄ Arktis', cat_plains: '🏭 Ebene', cat_random: '🎲 Zufall',
+      search_map_ph: 'Karte suchen...', no_maps: 'Keine passende Karte gefunden.', biome_lbl: 'Biom',
+      duel_1v1: '1v1 Duell: {a} vs {b}.',
+      teams_2v2: '🤝 2v2: {a} + {ally} (KI-Verbündeter) vs {e1} + {e2}.',
+      teams_1v2: '🤝 1v2 Blockkrieg: {a} vs Allianz {e1} + {e2}.',
+      ffa_desc: '⚔ Jeder gegen Jeden: {list} (jedes Land kämpft allein).',
+      dip_teams_short: 'Block-Teams', dip_ffa_short: 'Jeder vs Jeden',
+      btn_pause: '⏸ Pause', btn_resume: '▶ Weiter', btn_fog: '🌫 Nebel', btn_visible: '☀ Sichtbar',
+      btn_music: '🎵 Musik', btn_music_off: '🔇 Musik', btn_menu: '☰ Menü',
+      btn_army: '⚔ Armee', btn_stop: '✋ Stopp',
+      paused_title: 'TAKTISCHE PAUSE', paused_sub: 'Plane Verteidigung und Befehle • LEERTASTE zum Fortsetzen',
+      side_credits: 'Credits', side_power: 'Stromnetz', side_radar: 'TAKTIK-RADAR',
+      low_power_banner: '⚡ STROMMANGEL — TESLA / PRISMA / EW AUS',
+      btn_repair: '🔧 Reparieren', btn_sell: '💰 Verkaufen',
+      tab_base: '🏭 Basis', tab_defense: '🛡 Abwehr/Flak', tab_units: '⚔ Land/Luft/See',
+      hover_default: 'Maus über Gebäude/Einheit für Infos. Rechtsklick bricht Bau ab (100%). Rechtsklick mit Fabrik setzt Sammelpunkt.',
+      tag_sea: '⚓ See', tag_air: '✈ Luft', tag_aa: '✈ Flak', tag_aa_unit: '🎯 Flak',
+      status_place: '▶ PLATZIEREN', status_building: 'Bau {p}%', status_training: 'Ausbildung {p}%',
+      status_req: 'Benötigt: {r}', status_full: 'Voll ({c})',
+      place_sea: '⚓ {n} im WASSER platzieren', place_land: 'Platzieren: {n}',
+      wave_in: 'Welle {w} in {t}', rivals_lbl: 'Gegner',
+      recon_none: '🛰 Kein Flugfeld', recon_sat_ok: '🛰 SATELLIT: VOLLE KARTE ✓', recon_sat_cd: '🛰 GPS-Satellit: {t}',
+      recon_spy_ok: '🛰 SPIONAGE-SCAN: BEREIT!', recon_spy_cd: '🛰 Spionage-Scan: {t}',
+      recon_btn_sat_wait: '🛰 Satellit (1:00)', recon_btn_spy_wait: '🛰 Spionage (1:00)',
+      recon_btn_sat_ok: '🛰 VOLLE KARTE ✓', recon_btn_sat_t: '🛰 Satellit {t}',
+      recon_btn_mark: '🎯 ZONE WÄHLEN', recon_btn_scan: '🛰 SCANNEN!', recon_btn_spy_t: '🛰 Scan {t}',
+      scan_reticle: '🛰 KLICKEN ZUM SCANNEN', rally_set: '⚑ Sammelpunkt gesetzt für {n}.',
+      sel_units: '{n} Einheiten gewählt', sel_group_hint: 'Strg+1/2/3 Gruppe', sel_kills: '{k} Abschüsse',
+      sel_idle_hint: 'Veteranen-Ränge (^ / ^^ / ★) im Kampf • Rechtsklick bewegen/angreifen oder Sammelpunkt • WASD',
+      sel_rally_hint: 'Rechtsklick auf Karte setzt Sammelpunkt (⚑)',
+      radio_suffix: 'TAKTIKFUNK', dmg_lbl: 'Schaden',
+      r_deploy: '{flag} {country} auf {map} [{sz}] gelandet. Spezialwaffe: {uniq}.',
+      r_low_power: '⚡ STROMMANGEL: Baue ein Kraftwerk, sonst fallen Tesla/Prisma/EW aus.',
+      r_sat_online: '🛰 GPS-SATELLIT ONLINE! Die gesamte Karte ist dauerhaft sichtbar.',
+      r_spy_ready: '🛰 SPIONAGE-SCAN BEREIT! Klicke [🛰 Recon] um einen Sektor aufzudecken.',
+      r_af_lost: '⚠ Flugfeld verloren: Satellitenverbindung getrennt.',
+      r_bld_ready: '✔ {n} fertiggestellt und einsatzbereit.',
+      r_af_full: '✈ Flugfelder voll ({c}). Baue ein weiteres Flugfeld.',
+      r_mine_boom: '💥 Panzer-Minenfeld auf feindlichen Einheiten detoniert!',
+      r_under_attack: '⚠ Unsere Basis wird angegriffen! Verteidigung verstärken.',
+      r_wave_all: '🚨 Welle {w}: Kombinierter LAND-, LUFT- & SEEANGRIFF!',
+      r_wave_air: '✈ LUFTALARM! Welle {w} mit feindlichen Flugzeugen/Drohnen.',
+      r_wave_ground: '🚨 Feindliche Welle {w} auf dem Radar.',
+      r_scan_done: '🛰 Aufklärung abgeschlossen! Sektor für 45 Sekunden sichtbar.',
+      r_af_west: '✈ Flugfeld bereit (4 Plätze). GPS-Satellit startet (1:00).',
+      r_af_east: '✈ Flugfeld bereit (4 Plätze). Spionage-Scan startet (1:00).',
+      r_place_sea_err: 'Die Werft muss im Küstenwasser nahe deiner Basis gebaut werden.',
+      r_place_land_err: 'Platziere das Gebäude auf freiem Gelände nahe deiner Basis.',
+      r_b2_stealth: '⚠ B-2 Spirit Voll-Tarnung: nur die russische S-400 kann ihn abfangen.',
+      r_group_saved: 'Gruppe {g} gespeichert ({n} Einheiten).',
+      r_sat_info: '🛰 GPS-Satellit aktiv: Volle Kartensicht solange dein Flugfeld steht.',
+      end_vic_title: '🏆 TOTALER SIEG!', end_def_title: '💀 NIEDERLAGE — BASIS GEFALLEN',
+      end_vic_sub: 'Du hast Land, Luft und See dominiert und alle feindlichen Hauptquartiere zerstört.',
+      end_def_sub: 'Feindliche Truppen haben dein Hauptquartier zerstört.',
+      end_duration: 'Dauer', end_enemies_killed: 'Feinde zerstört', end_built: 'Gebäude errichtet',
+      end_report_title: '📋 Verluste & Schäden pro Land',
+      col_country: 'Land', col_casualties: '👥 Infanterie-Verluste', col_vehicles: '🚜 Fahrzeuge / Luft / See',
+      col_buildings: '🏭 Gebäude verloren', col_kills: '⚔ Abschüsse',
+      total_conflict: 'KONFLIKT GESAMT', btn_change_map: '☰ Karte / Gefecht ändern', btn_play_again: 'NOCHMAL SPIELEN ↻',
+      badge_you_win: '🏆 Du', badge_you_lose: '💀 Du', badge_ally: '🤝 Verbündet', badge_ally_dead: '💀 Verbündet', badge_active: '⚔ Aktiv', badge_fallen: '💀 Besiegt',
+      ranks: ['Rekrut', 'Veteran', 'Spezialist', 'Elite'],
+      promo: ['', '^ VETERAN!', '^^ SPEZIALIST!', '★ ELITE!'],
+      biomes: { temperate: 'Gemäßigt', arctic: 'Arktisch', desert: 'Wüste', volcanic: 'Vulkanisch', autumn: 'Herbst' },
+      voice: { ready: 'Konstruktion abgeschlossen', unit: 'Einheit bereit', attack: 'Unsere Basis wird angegriffen', lowpower: 'Energiemangel', promoted: 'Einheit befördert', wave: 'Warnung, feindliche Welle entdeckt', sat: 'Satellit online', victory: 'Mission erfüllt', defeat: 'Mission gescheitert' }
+    },
+    it: {
+      page_title: 'IRON VOLT v1.2 — Conflitto Globale (8 Paesi, 6 Lingue, 30 Mappe)',
+      hero_kicker: 'RTS Conflitto Globale v1.2 • 8 Paesi • Gradi (^ ^^ ★) • 30 Mappe',
+      modal_title: 'IRON VOLT: CONFLITTO GLOBALE',
+      modal_sub: 'Alleanza Occidentale (4 paesi) vs Blocco Orientale (4 paesi) • Armi esclusive per nazione',
+      step1_tab: '1. Fazione e Paese (8)', step2_tab: '2. Schermaglia', step3_tab: '3. Teatro di Guerra (30)',
+      bloc_west_title: '🔵 ALLEANZA OCCIDENTALE (4)', bloc_west_sub: 'Abrams, Prisma, Apache, Aegis • 🛰 Satellite GPS (1:00)',
+      bloc_east_title: '🔴 BLOCCO ORIENTALE (4)', bloc_east_sub: 'Apocalisse, Tesla, MiG-29, Kirov • 🛰 Scanner Spia (1:00)',
+      special_tag: '★ Speciale', unique_badge: '★ Paese', selected_lbl: 'Selezionato', preview_lbl: 'Anteprima',
+      btn_to_step2: 'AVANTI: SCHERMAGLIA ▶', selected_country_lbl: 'Paese selezionato:', btn_change_country: 'Cambia paese',
+      lbl_players: '⚔ Numero di Fazioni', pl2_btn: '2 Fazioni (1v1)', pl3_btn: '3 Fazioni', pl4_btn: '4 Guerra Totale',
+      dip_ffa_btn: '⚔ Tutti contro Tutti', dip_teams_btn: '🤝 Alleanza per Blocchi',
+      lbl_map_size: '🗺 Dimensione Settore', map_size_desc: 'S = schermaglia rapida • M = fronte tattico • L = grande campagna.',
+      lbl_difficulty: '🧠 Difficoltà IA', diff_normal: 'Normale', diff_hard: 'Veterano',
+      diff_normal_desc: 'Normale: nessun focus contro di te; le IA combattono tra loro e riparano (<70%).',
+      diff_hard_desc: 'Veterano: più pressione su di te, ondate più forti/veloci e riparazione rapida (<90%).',
+      lbl_credits: '💰 Fondi Iniziali', cred_std: '$2.000 Classico', cred_fast: '$4.000 Rapido', cred_rich: '$8.000 Totale',
+      credits_desc: 'Controlla la velocità di espansione iniziale della base.',
+      btn_back_step1: '◀ INDIETRO: PAESE', btn_to_step3: 'AVANTI: SCEGLI MAPPA (30) ▶',
+      btn_back_step2: '◀ INDIETRO: SCHERMAGLIA', btn_start_game: '⚔ SCHIERA BASE ▶',
+      cat_all: 'Tutte (30)', cat_naval: '⚓ Costiere', cat_mountain: '⛰ Montagne', cat_river: '🌊 Fiumi',
+      cat_desert: '🏜 Deserto', cat_arctic: '❄ Artico', cat_plains: '🏭 Pianura', cat_random: '🎲 Casuale',
+      search_map_ph: 'Cerca mappa...', no_maps: 'Nessuna mappa trovata.', biome_lbl: 'Bioma',
+      duel_1v1: 'Duello 1 vs 1: {a} vs {b}.',
+      teams_2v2: '🤝 2 vs 2: {a} + {ally} (Alleato IA) vs {e1} + {e2}.',
+      teams_1v2: '🤝 1 vs 2 per Blocchi: {a} vs alleanza {e1} + {e2}.',
+      ffa_desc: '⚔ Tutti contro Tutti: {list} (ogni paese combatte per sé).',
+      dip_teams_short: 'Alleanze', dip_ffa_short: 'Tutti vs Tutti',
+      btn_pause: '⏸ Pausa', btn_resume: '▶ Riprendi', btn_fog: '🌫 Nebbia', btn_visible: '☀ Visibile',
+      btn_music: '🎵 Musica', btn_music_off: '🔇 Musica', btn_menu: '☰ Menu',
+      btn_army: '⚔ Esercito', btn_stop: '✋ Ferma',
+      paused_title: 'PAUSA TATTICA', paused_sub: 'Pianifica difese e ordini • Premi SPAZIO per continuare',
+      side_credits: 'Crediti', side_power: 'Energia', side_radar: 'RADAR TATTICO',
+      low_power_banner: '⚡ BASSA TENSIONE — TESLA / PRISMA / EW OFF',
+      btn_repair: '🔧 Ripara', btn_sell: '💰 Vendi',
+      tab_base: '🏭 Base', tab_defense: '🛡 Difesa/AA', tab_units: '⚔ Terra/Aria/Mare',
+      hover_default: 'Passa il mouse su strutture/unità. Tasto destro annulla coda (100%). Tasto destro con edificio = Punto di raduno.',
+      tag_sea: '⚓ Mare', tag_air: '✈ Aria', tag_aa: '✈ AA', tag_aa_unit: '🎯 AA',
+      status_place: '▶ POSIZIONA', status_building: 'Costruzione {p}%', status_training: 'Addestramento {p}%',
+      status_req: 'Rich: {r}', status_full: 'Pieno ({c})',
+      place_sea: '⚓ Posiziona {n} in MARE', place_land: 'Posiziona: {n}',
+      wave_in: 'Ondata {w} tra {t}', rivals_lbl: 'Rivali',
+      recon_none: '🛰 Senza Aeroporto', recon_sat_ok: '🛰 SATELLITE: MAPPA TOTALE ✓', recon_sat_cd: '🛰 Satellite GPS: {t}',
+      recon_spy_ok: '🛰 SCANNER SPIA: PRONTO!', recon_spy_cd: '🛰 Scanner Spia: {t}',
+      recon_btn_sat_wait: '🛰 Satellite (1:00)', recon_btn_spy_wait: '🛰 Spia (1:00)',
+      recon_btn_sat_ok: '🛰 MAPPA TOTALE ✓', recon_btn_sat_t: '🛰 Satellite {t}',
+      recon_btn_mark: '🎯 SCEGLI ZONA', recon_btn_scan: '🛰 SCANSIONA!', recon_btn_spy_t: '🛰 Spia {t}',
+      scan_reticle: '🛰 CLICCA PER SCANSIONARE', rally_set: '⚑ Punto di raduno fissato per {n}.',
+      sel_units: '{n} unità selezionate', sel_group_hint: 'Ctrl+1/2/3 gruppo', sel_kills: '{k} uccisioni',
+      sel_idle_hint: 'Gradi (^ / ^^ / ★) in battaglia • Tasto destro muovi/attacca o punto di raduno • WASD',
+      sel_rally_hint: 'Tasto destro sulla mappa per fissare il Punto di Raduno (⚑)',
+      radio_suffix: 'RADIO TATTICA', dmg_lbl: 'Danno',
+      r_deploy: '{flag} {country} schierato su {map} [{sz}]. Arma esclusiva: {uniq}.',
+      r_low_power: '⚡ BASSA TENSIONE: Costruisci un Reattore o le torri Tesla/Prisma/EW si spegneranno.',
+      r_sat_online: '🛰 SATELLITE GPS ATTIVO! Intera mappa rivelata permanentemente.',
+      r_spy_ready: '🛰 SCANNER SPIA PRONTO! Premi [🛰 Recon] e seleziona una zona.',
+      r_af_lost: '⚠ Aeroporto perso: collegamento satellitare interrotto.',
+      r_bld_ready: '✔ {n} completato e pronto al posizionamento.',
+      r_af_full: '✈ Aeroporti pieni ({c}). Costruisci un altro Aeroporto.',
+      r_mine_boom: '💥 Campo minato detonato sulle forze nemiche!',
+      r_under_attack: '⚠ La nostra base è sotto attacco! Rinforza le difese.',
+      r_wave_all: '🚨 Ondata {w}: Attacco combinato TERRA, ARIA e MARE!',
+      r_wave_air: '✈ ALLERTA AEREA! Ondata {w} con velivoli/droni nemici.',
+      r_wave_ground: '🚨 Ondata nemica {w} rilevata sul radar.',
+      r_scan_done: '🛰 Ricognizione completata! Zona rivelata per 45 secondi.',
+      r_af_west: '✈ Aeroporto pronto (4 posti). Conto alla rovescia Satellite GPS avviato (1:00).',
+      r_af_east: '✈ Aeroporto pronto (4 posti). Conto alla rovescia Scanner Spia avviato (1:00).',
+      r_place_sea_err: 'Il Cantiere Navale va posizionato su acqua costiera vicino alla base.',
+      r_place_land_err: 'Posiziona la struttura su terreno libero vicino alla base.',
+      r_b2_stealth: '⚠ B-2 Spirit stealth totale: solo la batteria russa S-400 può intercettarlo.',
+      r_group_saved: 'Gruppo tattico {g} salvato ({n} unità).',
+      r_sat_info: '🛰 Satellite GPS attivo: tutta la mappa resta visibile finché hai un Aeroporto.',
+      end_vic_title: '🏆 VITTORIA TOTALE!', end_def_title: '💀 SCONFITTA — BASE CADUTA',
+      end_vic_sub: 'Hai dominato terra, mare e aria distruggendo tutti i Centri di Comando nemici.',
+      end_def_sub: 'Le forze nemiche hanno distrutto il tuo Centro di Comando.',
+      end_duration: 'Durata', end_enemies_killed: 'Nemici abbattuti', end_built: 'Strutture costruite',
+      end_report_title: '📋 Bilancio Perdite per Paese',
+      col_country: 'Paese', col_casualties: '👥 Vittime', col_vehicles: '🚜 Veicoli / Aria / Mare',
+      col_buildings: '🏭 Edifici persi', col_kills: '⚔ Abbattimenti',
+      total_conflict: 'TOTALE CONFLITTO', btn_change_map: '☰ Cambia Mappa / Schermaglia', btn_play_again: 'GIOCA ANCORA ↻',
+      badge_you_win: '🏆 Tu', badge_you_lose: '💀 Tu', badge_ally: '🤝 Alleato', badge_ally_dead: '💀 Alleato', badge_active: '⚔ Attivo', badge_fallen: '💀 Caduto',
+      ranks: ['Recluta', 'Veterano', 'Specialista', 'Élite'],
+      promo: ['', '^ VETERANO!', '^^ SPECIALISTA!', '★ ÉLITE!'],
+      biomes: { temperate: 'Temperato', arctic: 'Artico', desert: 'Deserto', volcanic: 'Vulcanico', autumn: 'Autunno' },
+      voice: { ready: 'Costruzione completata', unit: 'Unità pronta', attack: 'La nostra base è sotto attacco', lowpower: 'Energia insufficiente', promoted: 'Unità promossa', wave: 'Attenzione, ondata nemica rilevata', sat: 'Satellite online', victory: 'Missione compiuta', defeat: 'Missione fallita' }
+    },
+    pt: {
+      page_title: 'IRON VOLT v1.2 — Conflito Global (8 Países, 6 Idiomas, 30 Mapas)',
+      hero_kicker: 'RTS Conflito Global v1.2 • 8 Países • Divisas (^ ^^ ★) • 30 Mapas',
+      modal_title: 'IRON VOLT: CONFLITO GLOBAL',
+      modal_sub: 'Aliança Ocidental (4 países) vs Bloco Oriental (4 países) • Armas exclusivas por nação',
+      step1_tab: '1. Facção e País (8)', step2_tab: '2. Escaramuça', step3_tab: '3. Teatro de Guerra (30)',
+      bloc_west_title: '🔵 ALIANÇA OCIDENTAL (4)', bloc_west_sub: 'Abrams, Prisma, Apache, Aegis • 🛰 Satélite GPS (1:00)',
+      bloc_east_title: '🔴 BLOCO ORIENTAL (4)', bloc_east_sub: 'Apocalipse, Tesla, MiG-29, Kirov • 🛰 Scanner Espião (1:00)',
+      special_tag: '★ Especial', unique_badge: '★ País', selected_lbl: 'Selecionado', preview_lbl: 'Prévia',
+      btn_to_step2: 'SEGUINTE: ESCARAMUÇA ▶', selected_country_lbl: 'País selecionado:', btn_change_country: 'Trocar país',
+      lbl_players: '⚔ Número de Facções', pl2_btn: '2 Facções (1v1)', pl3_btn: '3 Facções', pl4_btn: '4 Guerra Total',
+      dip_ffa_btn: '⚔ Todos contra Todos', dip_teams_btn: '🤝 Aliança por Blocos',
+      lbl_map_size: '🗺 Tamanho do Setor', map_size_desc: 'S = escaramuça rápida • M = frente tática • L = grande campanha.',
+      lbl_difficulty: '🧠 Dificuldade da IA', diff_normal: 'Normal', diff_hard: 'Veterano',
+      diff_normal_desc: 'Normal: sem foco artificial em você; IAs lutam entre si e reparam (<70%).',
+      diff_hard_desc: 'Veterano: mais pressão em você, ondas maiores/rápidas e reparo rápido (<90%).',
+      lbl_credits: '💰 Créditos Iniciais', cred_std: '$2.000 Clássico', cred_fast: '$4.000 Rápido', cred_rich: '$8.000 Total',
+      credits_desc: 'Define a velocidade de expansão inicial da sua base.',
+      btn_back_step1: '◀ VOLTAR: PAÍS', btn_to_step3: 'SEGUINTE: MAPA (30) ▶',
+      btn_back_step2: '◀ VOLTAR: ESCARAMUÇA', btn_start_game: '⚔ IMPLANTAR BASE ▶',
+      cat_all: 'Todos (30)', cat_naval: '⚓ Costeiros', cat_mountain: '⛰ Montanhas', cat_river: '🌊 Rios',
+      cat_desert: '🏜 Deserto', cat_arctic: '❄ Ártico', cat_plains: '🏭 Planície', cat_random: '🎲 Aleatório',
+      search_map_ph: 'Buscar mapa...', no_maps: 'Nenhum mapa encontrado.', biome_lbl: 'Bioma',
+      duel_1v1: 'Duelo 1 vs 1: {a} vs {b}.',
+      teams_2v2: '🤝 2 vs 2: {a} + {ally} (Aliado IA) vs {e1} + {e2}.',
+      teams_1v2: '🤝 1 vs 2 por Blocos: {a} vs aliança {e1} + {e2}.',
+      ffa_desc: '⚔ Todos contra Todos: {list} (cada país luta por si).',
+      dip_teams_short: 'Alianças', dip_ffa_short: 'Todos vs Todos',
+      btn_pause: '⏸ Pausa', btn_resume: '▶ Retomar', btn_fog: '🌫 Névoa', btn_visible: '☀ Visível',
+      btn_music: '🎵 Música', btn_music_off: '🔇 Música', btn_menu: '☰ Menu',
+      btn_army: '⚔ Exército', btn_stop: '✋ Parar',
+      paused_title: 'PAUSA TÁTICA', paused_sub: 'Planeje defesas e ordens • Pressione ESPAÇO para continuar',
+      side_credits: 'Créditos', side_power: 'Energia', side_radar: 'RADAR TÁTICO',
+      low_power_banner: '⚡ BAIXA ENERGIA — TESLA / PRISMA / EW OFF',
+      btn_repair: '🔧 Reparar', btn_sell: '💰 Vender',
+      tab_base: '🏭 Base', tab_defense: '🛡 Defesa/AA', tab_units: '⚔ Terra/Ar/Mar',
+      hover_default: 'Passe o mouse em estruturas/unidades. Botão dir. cancela fila (100%). Botão dir. com fábrica define Ponto de Encontro.',
+      tag_sea: '⚓ Mar', tag_air: '✈ Ar', tag_aa: '✈ AA', tag_aa_unit: '🎯 AA',
+      status_place: '▶ POSICIONAR', status_building: 'Construindo {p}%', status_training: 'Treinando {p}%',
+      status_req: 'Req: {r}', status_full: 'Cheio ({c})',
+      place_sea: '⚓ Posicionar {n} no MAR', place_land: 'Posicionar: {n}',
+      wave_in: 'Onda {w} em {t}', rivals_lbl: 'Rivais',
+      recon_none: '🛰 Sem Aeródromo', recon_sat_ok: '🛰 SATÉLITE: MAPA TOTAL ✓', recon_sat_cd: '🛰 Satélite GPS: {t}',
+      recon_spy_ok: '🛰 SCANNER ESPIÃO: PRONTO!', recon_spy_cd: '🛰 Scanner Espião: {t}',
+      recon_btn_sat_wait: '🛰 Satélite (1:00)', recon_btn_spy_wait: '🛰 Espião (1:00)',
+      recon_btn_sat_ok: '🛰 MAPA TOTAL ✓', recon_btn_sat_t: '🛰 Satélite {t}',
+      recon_btn_mark: '🎯 MARCAR ZONA', recon_btn_scan: '🛰 ESCANEAR!', recon_btn_spy_t: '🛰 Espião {t}',
+      scan_reticle: '🛰 CLIQUE PARA ESCANEAR', rally_set: '⚑ Ponto de encontro definido para {n}.',
+      sel_units: '{n} unidades selecionadas', sel_group_hint: 'Ctrl+1/2/3 grupo', sel_kills: '{k} abates',
+      sel_idle_hint: 'Divisas (^ / ^^ / ★) em combate • Botão dir. mover/atacar ou ponto de encontro • WASD',
+      sel_rally_hint: 'Clique direito no mapa para definir Ponto de Encontro (⚑)',
+      radio_suffix: 'RÁDIO TÁTICO', dmg_lbl: 'Dano',
+      r_deploy: '{flag} {country} implantado em {map} [{sz}]. Arma exclusiva: {uniq}.',
+      r_low_power: '⚡ BAIXA ENERGIA: Construa um Reator ou suas torres Tesla/Prisma/EW desligarão.',
+      r_sat_online: '🛰 SATÉLITE GPS ATIVO! Todo o mapa foi revelado permanentemente.',
+      r_spy_ready: '🛰 SCANNER ESPIÃO PRONTO! Clique [🛰 Recon] para revelar uma área.',
+      r_af_lost: '⚠ Aeródromo perdido: sinal de satélite desconectado.',
+      r_bld_ready: '✔ {n} concluído e pronto para posicionar.',
+      r_af_full: '✈ Aeródromos cheios ({c}). Construa outro Aeródromo.',
+      r_mine_boom: '💥 Campo minado detonado sobre forças inimigas!',
+      r_under_attack: '⚠ Nossa base está sob ataque! Reforce as defesas.',
+      r_wave_all: '🚨 Onda {w}: Ataque combinado TERRA, AR e MAR! Prepare AA.',
+      r_wave_air: '✈ ALERTA AÉREO! Onda {w} com aeronaves/drones inimigos.',
+      r_wave_ground: '🚨 Onda inimiga {w} detectada no radar.',
+      r_scan_done: '🛰 Reconhecimento concluído! Área revelada por 45 segundos.',
+      r_af_west: '✈ Aeródromo pronto (4 vagas). Contagem do Satélite GPS iniciada (1:00).',
+      r_af_east: '✈ Aeródromo pronto (4 vagas). Contagem do Scanner Espião iniciada (1:00).',
+      r_place_sea_err: 'O Estaleiro Naval deve ser colocado na água costeira perto da base.',
+      r_place_land_err: 'Posicione a estrutura em terreno livre perto da sua base.',
+      r_b2_stealth: '⚠ B-2 Spirit furtivo total: apenas o S-400 russo pode interceptá-lo.',
+      r_group_saved: 'Grupo tático {g} salvo ({n} unidades).',
+      r_sat_info: '🛰 Satélite GPS ativo: todo o mapa fica visível enquanto seu Aeródromo existir.',
+      end_vic_title: '🏆 VITÓRIA TOTAL!', end_def_title: '💀 DERROTA — BASE DESTRUÍDA',
+      end_vic_sub: 'Você dominou terra, mar e ar destruindo todos os Centros de Comando rivais.',
+      end_def_sub: 'As forças inimigas destruíram seu Centro de Comando.',
+      end_duration: 'Duração', end_enemies_killed: 'Inimigos abatidos', end_built: 'Estruturas construídas',
+      end_report_title: '📋 Balanço de Baixas e Perdas por País',
+      col_country: 'País', col_casualties: '👥 Baixas (Infantaria)', col_vehicles: '🚜 Veículos / Ar / Mar',
+      col_buildings: '🏭 Edifícios perdidos', col_kills: '⚔ Abates',
+      total_conflict: 'TOTAL DO CONFLITO', btn_change_map: '☰ Trocar Mapa / Escaramuça', btn_play_again: 'JOGAR NOVAMENTE ↻',
+      badge_you_win: '🏆 Você', badge_you_lose: '💀 Você', badge_ally: '🤝 Aliado', badge_ally_dead: '💀 Aliado', badge_active: '⚔ Ativo', badge_fallen: '💀 Derrotado',
+      ranks: ['Recruta', 'Veterano', 'Especialista', 'Elite'],
+      promo: ['', '^ VETERANO!', '^^ ESPECIALISTA!', '★ ELITE!'],
+      biomes: { temperate: 'Temperado', arctic: 'Ártico', desert: 'Deserto', volcanic: 'Vulcânico', autumn: 'Outono' },
+      voice: { ready: 'Construção concluída', unit: 'Unidade pronta', attack: 'Nossa base está sob ataque', lowpower: 'Baixa energia', promoted: 'Unidade promovida', wave: 'Alerta, onda inimiga detectada', sat: 'Satélite online', victory: 'Missão cumprida', defeat: 'Missão fracassada' }
+    }
+  };
+
+  // Localized Country, Bloc, Building & Unit dictionaries (EN, FR, DE, IT, PT; ES uses base objects directly!)
+  const I18N_ENTITIES = {
+    en: {
+      factions: { red_pact: ['Eastern Bloc', 'East Bloc'], west_alliance: ['Western Alliance', 'West'] },
+      countries: {
+        usa: ['United States', 'B-2 Spirit Stealth Bomber', 'Full stealth bomber untargetable by standard AA (only Russia’s S-400 can intercept it).'],
+        france: ['France', 'Dassault Rafale Jet', 'Ultra-fast supersonic multirole fighter armed with 6 MICA/SCALP missiles.'],
+        ukraine: ['Ukraine', 'FPV Drones + Anti-Drone EW Tower', 'Cheap anti-tank FPV drone swarms and EW Tower that fries hostile drones midair.'],
+        italy: ['Italy', 'B1 Centauro 8×8 Tank Destroyer', 'Blazing-fast wheeled 105 mm tank hunter built for rapid armor flanks.'],
+        russia: ['Russia', 'S-400 Triumf SAM Battery', 'Extreme-range anti-stealth radar: the only defense capable of shooting down the B-2.'],
+        china: ['China', 'Hidden Anti-Tank Minefield', 'Invisible landmines that do not block enemy movement and detonate with massive splash.'],
+        iran: ['Iran', 'Shahed-136 Loitering Drones', 'Low-cost long-range kamikaze drone swarms devastating against tanks and bases.'],
+        nkorea: ['North Korea', 'Koksan 170 mm Heavy Artillery', 'Extreme-range armored siege gun capable of shelling defenses from afar.']
+      },
+      buildings: {
+        hq: ['Command Center', 'Heart of your base. If it falls, you lose.'],
+        power: ['Power Plant', 'Generates +75 power. Keeps Tesla/Prism/EW towers online.'],
+        refinery: ['Ore Refinery', 'Refines radioactive crystal (+1 free Harvester truck).'],
+        barracks: ['Barracks', 'Trains infantry squads and Ukrainian FPV drones.'],
+        factory: ['War Factory', 'Builds tanks, artillery, tank destroyers, Shahed drones & harvesters.'],
+        airfield: ['Airfield (4 pads)', '4 visible aircraft pads (take off on attack, return to rearm). Starts 1:00 Recon clock.'],
+        shipyard: ['Naval Shipyard', 'Place on coastal WATER! Builds Gunboats, Destroyers & Submarines.'],
+        tech: ['Tech Center', 'Unlocks Tesla/Prism, heavy artillery, B-2 Spirit, Koksan & capital ships.'],
+        wall: ['Steel Wall', 'Slows enemy armor and channels assaults.'],
+        pillbox: ['MG Bunker', 'Fast ground defense against infantry and light vehicles.'],
+        flak_aa: ['Flak AA Cannon', 'Explosive anti-air flak shredding jets, drones & Apaches.'],
+        sam_site: ['SAM AA Battery', 'Long-range Western guided surface-to-air missiles.'],
+        tesla: ['Tesla Coil', 'Massive Eastern electric arc. Shuts down on Low Power!'],
+        prism_tower: ['Prism Tower', 'Western thermal laser that refracts automatically to a nearby foe.'],
+        ew_jammer: ['🇺🇦 Anti-Drone EW Tower', 'Ukraine unique: electronic jammer that fries FPV & Shahed drones midair.'],
+        s400_sam: ['🇷🇺 S-400 Triumf Battery', 'Russia unique: extreme anti-stealth AA. Only defense that downs the B-2 Spirit.'],
+        minefield: ['🇨🇳 Minefield', 'China unique: invisible anti-tank mines that detonate on enemy contact.']
+      },
+      units: {
+        conscript: ['Conscript', 'Eastern Bloc frontline infantry soldier.'],
+        ranger: ['NATO Ranger', 'Fast, accurate Western tactical infantry.'],
+        rpg_trooper: ['RPG Trooper', 'Anti-tank and anti-air rocket infantry.'],
+        javelin_trooper: ['Javelin Trooper', 'Western guided anti-armor & anti-air specialist.'],
+        harvester: ['Harvester', 'Mines crystal ore and tips its dump bed at the Refinery.'],
+        apocalypse: ['Apocalypse Tank', 'Twin-cannon heavy juggernaut built to crush frontlines.'],
+        abrams: ['Abrams Tank', 'Agile, accurate Western main battle tank.'],
+        katyusha: ['Katyusha Artillery', 'Long-range rocket artillery leaving craters on defenses.'],
+        prism_tank: ['Prism Tank', 'Mobile long-range laser cannon refracting to nearby targets.'],
+        mig_jet: ['MiG-29 Fighter', 'Takes off from Airfield (4 missiles) and returns to rearm.'],
+        kirov_blimp: ['Kirov Airship', 'Kirov reporting! Heavily armored 6-bomb strategic airship.'],
+        apache_heli: ['Apache Gunship', 'Takes off with spinning rotors (8 Hellfire rockets) and rearms on pad.'],
+        stealth_jet: ['Stealth Fighter', 'Surgical 3-missile strike jet operating from your Airfield.'],
+        gunboat: ['Missile Gunboat', 'Fast coastal warship engaging sea, shore and air targets.'],
+        destroyer: ['Aegis Destroyer', 'Heavy Western warship with naval artillery and AA missiles.'],
+        submarine: ['Typhoon Sub', 'Stealth submarine firing heavy torpedoes and coastal missiles.'],
+        b2_spirit: ['🇺🇸 B-2 Spirit', 'USA unique: full stealth bomber untargetable by normal AA (only Russia S-400 hits it).'],
+        rafale_jet: ['🇫🇷 Rafale Fighter', 'France unique: supersonic delta-canard fighter with 6 missiles.'],
+        centauro_td: ['🇮🇹 B1 Centauro', 'Italy unique: ultra-fast 8×8 wheeled 105 mm tank destroyer.'],
+        fpv_drone: ['🇺🇦 FPV Drone', 'Ukraine unique: cheap anti-tank kamikaze drone (no Airfield pad needed).'],
+        shahed_drone: ['🇮🇷 Shahed Drone', 'Iran unique: long-range explosive loitering drone (no Airfield pad needed).'],
+        koksan_spg: ['🇰🇵 Koksan 170 mm', 'North Korea unique: extreme-range heavy siege artillery.']
+      }
+    },
+    fr: {
+      factions: { red_pact: ['Bloc Oriental', 'Bloc Est'], west_alliance: ['Alliance Occidentale', 'Occident'] },
+      countries: {
+        usa: ['États-Unis', 'Bombardier Furtif B-2 Spirit', 'Furtivité totale impossible à cibler par la DCA normale (seul le S-400 russe l’abat).'],
+        france: ['France', 'Chasseur Dassault Rafale', 'Chasseur supersonique polyvalent ultra-rapide armé de 6 missiles MICA/SCALP.'],
+        ukraine: ['Ukraine', 'Drones FPV + Tour Anti-Drones EW', 'Essaims de drones FPV antichars et Tour EW qui grille les drones ennemis en vol.'],
+        italy: ['Italie', 'Chasseur de Chars B1 Centauro', 'Blindé 8×8 ultra-rapide avec canon antichar de 105 mm pour le flanquement.'],
+        russia: ['Russie', 'Batterie S-400 Triumf', 'Radar anti-furtif extrême : seule défense capable d’abattre le B-2 Spirit.'],
+        china: ['Chine', 'Champ de Mines Antichars', 'Mines cachées invisibles à l’ennemi : explosent en zone au passage des blindés.'],
+        iran: ['Iran', 'Drones Kamikazes Shahed-136', 'Essaims économiques de drones rôdeurs à fort rayon explosif.'],
+        nkorea: ['Corée du Nord', 'Obusier Lourd Koksan 170 mm', 'Artillerie de siège blindée à portée extrême contre les défenses.']
+      },
+      buildings: {
+        hq: ['Centre de Commandement', 'Cœur de votre base. S’il tombe, vous perdez.'],
+        power: ['Réacteur Énergétique', 'Génère +75 énergie. Alimente Tesla/Prisme/EW.'],
+        refinery: ['Raffinerie', 'Raffine le cristal radioactif (+1 Collecteur gratuit).'],
+        barracks: ['Caserne', 'Forme l’infanterie et les drones FPV ukrainiens.'],
+        factory: ['Usine de Guerre', 'Produit chars, artillerie, drones Shahed et collecteurs.'],
+        airfield: ['Aérodrome (4 places)', '4 places d’avions visibles. Lance le chrono de Reconnaissance (1:00).'],
+        shipyard: ['Chantier Naval', 'À placer sur l’EAU côtière ! Construit la flotte navale.'],
+        tech: ['Centre Tech', 'Débloque Tesla/Prisme, artillerie lourde, B-2 Spirit, Koksan et navires lourds.'],
+        wall: ['Mur d’Acier', 'Freine les blindés ennemis et canalise les assauts.'],
+        pillbox: ['Bunker MG', 'Défense terrestre rapide contre infanterie et blindés légers.'],
+        flak_aa: ['Canon Flak DCA', 'Artillerie antiaérienne explosive contre avions et drones.'],
+        sam_site: ['Batterie SAM DCA', 'Missiles sol-air guidés occidentaux à longue portée.'],
+        tesla: ['Bobine Tesla', 'Arc électrique massif. S’éteint en cas de basse tension !'],
+        prism_tower: ['Tour Prisme', 'Laser thermique occidental à réfraction automatique.'],
+        ew_jammer: ['🇺🇦 Tour Anti-Drones EW', 'Exclusif Ukraine : brouilleur électronique détruisant les drones en plein vol.'],
+        s400_sam: ['🇷🇺 Batterie S-400 Triumf', 'Exclusif Russie : radar anti-furtif extrême capable d’abattre le B-2 Spirit.'],
+        minefield: ['🇨🇳 Champ de Mines', 'Exclusif Chine : mines antichars invisibles explosant au contact ennemi.']
+      },
+      units: {
+        conscript: ['Conscrit', 'Soldat d’infanterie du Bloc Oriental.'],
+        ranger: ['Ranger OTAN', 'Soldat tactique occidental rapide et précis.'],
+        rpg_trooper: ['Lance-roquettes RPG', 'Infanterie antichar et antiaérienne.'],
+        javelin_trooper: ['Missile Javelin', 'Spécialiste guidé antichar et antiaérien occidental.'],
+        harvester: ['Collecteur', 'Récolte le cristal et bascule sa benne à la Raffinerie.'],
+        apocalypse: ['Char Apocalypse', 'Colosse blindé à double canon sur la ligne de front.'],
+        abrams: ['Char Abrams', 'Char occidental agile et précis pour frappes rapides.'],
+        katyusha: ['Artillerie Katioucha', 'Lance-roquettes longue portée creusant des cratères.'],
+        prism_tank: ['Char Prisme', 'Canon laser mobile longue portée à réfraction.'],
+        mig_jet: ['Chasseur MiG-29', 'Décolle de l’Aérodrome (4 missiles) et rentre recharger.'],
+        kirov_blimp: ['Dirigeable Kirov', 'Kirov au rapport ! Bombardier lourd blindé à 6 bombes.'],
+        apache_heli: ['Hélicoptère Apache', 'Hélice rotative, 8 roquettes Hellfire, retour base pour recharger.'],
+        stealth_jet: ['Chasseur Furtif', 'Frappe chirurgicale à 3 missiles lourds depuis l’Aérodrome.'],
+        gunboat: ['Vedette Lance-Missiles', 'Navire rapide côtier attaquant mer, terre et air.'],
+        destroyer: ['Destroyer Aegis', 'Navire lourd occidental à artillerie navale et missiles DCA.'],
+        submarine: ['Sous-Marin Typhon', 'Sous-marin furtif à torpilles et missiles côtiers.'],
+        b2_spirit: ['🇺🇸 B-2 Spirit', 'Exclusif USA : bombardier furtif total (seul le S-400 russe l’atteint).'],
+        rafale_jet: ['🇫🇷 Chasseur Rafale', 'Exclusif France : chasseur supersonique ultra-rapide à 6 missiles.'],
+        centauro_td: ['🇮🇹 B1 Centauro', 'Exclusif Italie : chasseur de chars 8×8 ultra-rapide 105 mm.'],
+        fpv_drone: ['🇺🇦 Drone FPV', 'Exclusif Ukraine : drone kamikaze antichar (sans place d’Aérodrome).'],
+        shahed_drone: ['🇮🇷 Drone Shahed', 'Exclusif Iran : drone rôdeur explosif longue portée (sans Aérodrome).'],
+        koksan_spg: ['🇰🇵 Obusier Koksan', 'Exclusif Corée du Nord : super-artillerie de siège 170 mm.']
+      }
+    },
+    de: {
+      factions: { red_pact: ['Ostblock', 'Ostblock'], west_alliance: ['Westliche Allianz', 'Westen'] },
+      countries: {
+        usa: ['USA', 'B-2 Spirit Tarnkappenbomber', 'Voll-Tarnung, für normale Flak unerreichbar (nur Russlands S-400 trifft ihn).'],
+        france: ['Frankreich', 'Dassault Rafale Kampfjet', 'Ultraschneller Überschall-Mehrzweckjäger mit 6 Raketen.'],
+        ukraine: ['Ukraine', 'FPV-Drohnen + EW-Drohnenabwehr', 'Günstige Panzerabwehr-FPV-Drohnen und EW-Turm gegen feindliche Drohnen.'],
+        italy: ['Italien', 'B1 Centauro 8×8 Jagdpanzer', 'Pfeilschneller 8×8 Rad-Jagdpanzer mit 105-mm-Kanone.'],
+        russia: ['Russland', 'S-400 Triumf Flugabwehr', 'Anti-Stealth-Radar mit extremer Reichweite: einzige Abwehr gegen B-2.'],
+        china: ['China', 'Getarntes Minenfeld', 'Unsichtbare Panzerminen, die bei Feindkontakt massiv explodieren.'],
+        iran: ['Iran', 'Shahed-136 Kamikaze-Drohnen', 'Günstige Langstrecken-Loitering-Drohnen gegen Panzer und Basen.'],
+        nkorea: ['Nordkorea', 'Koksan 170 mm Schwerartillerie', 'Gepanzerte Belagerungsartillerie mit extremer Reichweite.']
+      },
+      buildings: {
+        hq: ['Hauptquartier', 'Herz deiner Basis. Fällt es, verlierst du.'],
+        power: ['Kraftwerk', 'Liefert +75 Energie für Tesla/Prisma/EW-Türme.'],
+        refinery: ['Erzraffinerie', 'Verarbeitet Kristall (+1 kostenloser Sammler).'],
+        barracks: ['Kaserne', 'Bildet Infanterie und ukrainische FPV-Drohnen aus.'],
+        factory: ['Waffenfabrik', 'Baut Panzer, Artillerie, Shahed-Drohnen & Sammler.'],
+        airfield: ['Flugfeld (4 Plätze)', '4 sichtbare Startplätze. Startet 1:00 Aufklärungs-Timer.'],
+        shipyard: ['Marinewerft', 'Im Küsten-WASSER platzieren! Baut Kriegsschiffe.'],
+        tech: ['Tech-Zentrum', 'Schaltet Tesla/Prisma, B-2 Spirit, Koksan & schwere Schiffe frei.'],
+        wall: ['Stahlmauer', 'Bremst feindliche Panzer und lenkt Angriffe.'],
+        pillbox: ['MG-Bunker', 'Schnelle Bodenabwehr gegen Infanterie und leichte Fahrzeuge.'],
+        flak_aa: ['Flak-Geschütz', 'Explosive Flugabwehr gegen Jets, Drohnen & Apaches.'],
+        sam_site: ['SAM-Flugabwehr', 'Westliche Langstrecken-Luftabwehrraketen.'],
+        tesla: ['Tesla-Spule', 'Massiver Lichtbogen. Fällt bei Strommangel aus!'],
+        prism_tower: ['Prisma-Turm', 'Westlicher Laser, der automatisch auf ein zweites Ziel überspringt.'],
+        ew_jammer: ['🇺🇦 EW-Drohnenabwehr', 'Ukraine-Spezial: Störsender, der FPV- & Shahed-Drohnen sofort zerstört.'],
+        s400_sam: ['🇷🇺 S-400 Triumf Batterie', 'Russland-Spezial: Anti-Stealth-Flugabwehr gegen den B-2 Spirit.'],
+        minefield: ['🇨🇳 Minenfeld', 'China-Spezial: unsichtbare Panzerminen mit enormem Flächenschaden.']
+      },
+      units: {
+        conscript: ['Rekrut', 'Ostblock-Frontinfanterie.'],
+        ranger: ['NATO-Ranger', 'Schnelle, präzise westliche Infanterie.'],
+        rpg_trooper: ['RPG-Schütze', 'Panzer- und Flugabwehr-Raketeninfanterie.'],
+        javelin_trooper: ['Javelin-Schütze', 'Westlicher Lenkraketen-Spezialist gegen Panzer & Luft.'],
+        harvester: ['Erzsammler', 'Baut Kristalle ab und kippt sie an der Raffinerie aus.'],
+        apocalypse: ['Apokalypse-Panzer', 'Schwerer Doppelrohr-Koloss für die Front.'],
+        abrams: ['Abrams-Panzer', 'Wendiger, präziser westlicher Kampfpanzer.'],
+        katyusha: ['Katjuscha-Artillerie', 'Langstrecken-Raketenwerfer mit Kraterwirkung.'],
+        prism_tank: ['Prisma-Panzer', 'Mobiler Langstrecken-Laserpanzer mit Streuung.'],
+        mig_jet: ['MiG-29 Jäger', 'Startet vom Flugfeld (4 Raketen) und landet zum Nachladen.'],
+        kirov_blimp: ['Kirow-Luftschiff', 'Kirow meldet sich! Schwer gepanzerter 6-Bomben-Zeppelin.'],
+        apache_heli: ['Apache-Hubschrauber', 'Rotierende Rotorblätter, 8 Hellfire-Raketen, Nachladen am Platz.'],
+        stealth_jet: ['Tarnkappenjäger', 'Präzisionsangriff mit 3 schweren Raketen vom Flugfeld.'],
+        gunboat: ['Raketenboot', 'Schnelles Küstenboot gegen See, Land und Luft.'],
+        destroyer: ['Aegis-Zerstörer', 'Schweres Kriegsschiff mit Schiffsartillerie und Flugabwehr.'],
+        submarine: ['Taifun-U-Boot', 'Getarntes U-Boot mit Torpedos und Küstenraketen.'],
+        b2_spirit: ['🇺🇸 B-2 Spirit', 'USA-Spezial: Voll-Stealth-Bomber (nur Russlands S-400 trifft ihn).'],
+        rafale_jet: ['🇫🇷 Rafale Jäger', 'Frankreich-Spezial: ultraschneller Kampfjet mit 6 Raketen.'],
+        centauro_td: ['🇮🇹 B1 Centauro', 'Italien-Spezial: extrem schneller 8×8 Jagdpanzer (105 mm).'],
+        fpv_drone: ['🇺🇦 FPV-Drohne', 'Ukraine-Spezial: günstige Kamikaze-Drohne (ohne Flugfeldplatz).'],
+        shahed_drone: ['🇮🇷 Shahed-Drohne', 'Iran-Spezial: Langstrecken-Kamikaze-Drohne (ohne Flugfeldplatz).'],
+        koksan_spg: ['🇰🇵 Koksan 170 mm', 'Nordkorea-Spezial: Belagerungsartillerie mit extremer Reichweite.']
+      }
+    },
+    it: {
+      factions: { red_pact: ['Blocco Orientale', 'Blocco Est'], west_alliance: ['Alleanza Occidentale', 'Occidente'] },
+      countries: {
+        usa: ['Stati Uniti', 'Bombardiere Stealth B-2 Spirit', 'Stealth totale irraggiungibile dalla AA normale (solo l’S-400 russo lo abbatte).'],
+        france: ['Francia', 'Caccia Dassault Rafale', 'Caccia supersonico multiruolo velocissimo con 6 missili MICA/SCALP.'],
+        ukraine: ['Ucraina', 'Droni FPV + Torre Anti-Droni EW', 'Sciami di droni FPV anticarro e Torre EW che frigge i droni nemici in volo.'],
+        italy: ['Italia', 'Blindo Centauro B1 8×8', 'Cacciacarri su ruote velocissimo con cannone perforante da 105 mm.'],
+        russia: ['Russia', 'Batteria S-400 Triumf', 'Radar anti-stealth a raggio estremo: unica difesa capace di abbattere il B-2.'],
+        china: ['Cina', 'Campo Minato Anticarro', 'Mine nascoste invisibili al nemico: esplodono ad area al passaggio rivale.'],
+        iran: ['Iran', 'Droni Kamikaze Shahed-136', 'Sciami economici di droni esplosivi a lungo raggio contro basi e carri.'],
+        nkorea: ['Corea del Nord', 'Obice Pesante Koksan 170 mm', 'Artiglieria corazzata d’assedio a gittata estrema.']
+      },
+      buildings: {
+        hq: ['Centro Comando', 'Cuore della base. Se cade, perdi la partita.'],
+        power: ['Centrale Elettrica', 'Genera +75 energia per torri Tesla/Prisma/EW.'],
+        refinery: ['Raffineria', 'Raffina cristalli radioattivi (+1 Raccoglitore gratis).'],
+        barracks: ['Caserma', 'Addestra fanteria e droni FPV ucraini.'],
+        factory: ['Fabbrica Bellica', 'Produce carri, artiglieria, droni Shahed e raccoglitori.'],
+        airfield: ['Aeroporto (4 posti)', '4 piazzole visibili. Avvia il timer Ricognizione (1:00).'],
+        shipyard: ['Cantiere Navale', 'Si posiziona in ACQUA costiera! Costruisce navi da guerra.'],
+        tech: ['Centro Tech', 'Sblocca Tesla/Prisma, B-2 Spirit, Koksan e navi pesanti.'],
+        wall: ['Muro d’Acciaio', 'Rallenta i corazzati nemici e incanala gli assalti.'],
+        pillbox: ['Bunker MG', 'Difesa terrestre rapida contro fanteria e mezzi leggeri.'],
+        flak_aa: ['Cannone Flak AA', 'Artiglieria antiaerea esplosiva contro jet, droni e Apache.'],
+        sam_site: ['Batteria SAM AA', 'Missili terra-aria guidati occidentali a lungo raggio.'],
+        tesla: ['Bobina Tesla', 'Arco elettrico massiccio. Si spegne con bassa tensione!'],
+        prism_tower: ['Torre Prisma', 'Laser termico occidentale con rifrazione automatica.'],
+        ew_jammer: ['🇺🇦 Torre Anti-Droni EW', 'Esclusiva Ucraina: disturbatore elettronico che abbatte droni in volo.'],
+        s400_sam: ['🇷🇺 Batteria S-400 Triumf', 'Esclusiva Russia: radar anti-stealth capace di abbattere il B-2 Spirit.'],
+        minefield: ['🇨🇳 Campo Minato', 'Esclusiva Cina: mine anticarro invisibili ad alto potenziale.']
+      },
+      units: {
+        conscript: ['Coscritti', 'Fanteria di prima linea del Blocco Orientale.'],
+        ranger: ['Ranger NATO', 'Fanteria tattica occidentale rapida e precisa.'],
+        rpg_trooper: ['Lanciarazzi RPG', 'Fanteria anticarro e antiaerea.'],
+        javelin_trooper: ['Missile Javelin', 'Specialista occidentale guidato anticarro e AA.'],
+        harvester: ['Raccoglitore', 'Estrae cristalli e scarica alla Raffineria.'],
+        apocalypse: ['Carro Apocalisse', 'Colosso corazzato a doppio cannone da prima linea.'],
+        abrams: ['Carro Abrams', 'Carro occidentale agile e preciso per attacchi rapidi.'],
+        katyusha: ['Artiglieria Katyusha', 'Lanciarazzi a lunga gittata che lascia crateri.'],
+        prism_tank: ['Carro Prisma', 'Cannone laser mobile a lungo raggio con rifrazione.'],
+        mig_jet: ['Caccia MiG-29', 'Decolla dall’Aeroporto (4 missili) e rientra a ricaricare.'],
+        kirov_blimp: ['Dirigibile Kirov', 'Kirov a rapporto! Bombardiere pesante corazzato a 6 bombe.'],
+        apache_heli: ['Elicottero Apache', 'Eliche rotanti, 8 razzi Hellfire, rientra in base a ricaricare.'],
+        stealth_jet: ['Caccia Stealth', 'Attacco chirurgico a 3 missili pesanti dall’Aeroporto.'],
+        gunboat: ['Motovedetta Missilistica', 'Nave veloce costiera contro mare, terra e aria.'],
+        destroyer: ['Cacciatorpediniere Aegis', 'Nave pesante occidentale con artiglieria navale e AA.'],
+        submarine: ['Sottomarino Typhoon', 'Sottomarino stealth con siluri e missili costieri.'],
+        b2_spirit: ['🇺🇸 B-2 Spirit', 'Esclusiva USA: bombardiere stealth totale (solo S-400 russo lo colpisce).'],
+        rafale_jet: ['🇫🇷 Caccia Rafale', 'Esclusiva Francia: caccia supersonico velocissimo a 6 missili.'],
+        centauro_td: ['🇮🇹 B1 Centauro', 'Esclusiva Italia: cacciacarri 8×8 ultraveloce da 105 mm.'],
+        fpv_drone: ['🇺🇦 Drone FPV', 'Esclusiva Ucraina: drone kamikaze anticarro (senza posto Aeroporto).'],
+        shahed_drone: ['🇮🇷 Drone Shahed', 'Esclusiva Iran: drone kamikaze a lungo raggio (senza Aeroporto).'],
+        koksan_spg: ['🇰🇵 Obice Koksan', 'Esclusiva Corea del Nord: super-artiglieria d’assedio 170 mm.']
+      }
+    },
+    pt: {
+      factions: { red_pact: ['Bloco Oriental', 'Bloco Leste'], west_alliance: ['Aliança Ocidental', 'Ocidente'] },
+      countries: {
+        usa: ['Estados Unidos', 'Bombardeiro Furtivo B-2 Spirit', 'Furtividade total inatingível por AA normal (só o S-400 russo o abate).'],
+        france: ['França', 'Caça Dassault Rafale', 'Caça supersônico ultrarrápido armado com 6 mísseis MICA/SCALP.'],
+        ukraine: ['Ucrânia', 'Drones FPV + Torre Anti-Drones EW', 'Enxames baratos de drones FPV antitanque e Torre EW que frita drones no ar.'],
+        italy: ['Itália', 'Caça-Tanques B1 Centauro 8×8', 'Blindado sobre rodas ultrarrápido com canhão perfurante de 105 mm.'],
+        russia: ['Rússia', 'Bateria S-400 Triumf', 'Radar anti-furtivo extremo: única defesa capaz de abater o B-2 Spirit.'],
+        china: ['China', 'Campo Minado Antitanque', 'Minas ocultas invisíveis ao rival: detonam em área ao contato inimigo.'],
+        iran: ['Irã', 'Drones Kamikaze Shahed-136', 'Enxames econômicos de drones explosivos de longo alcance contra bases e tanques.'],
+        nkorea: ['Coreia do Norte', 'Obus Pesado Koksan 170 mm', 'Artilharia blindada de cerco com alcance extremo.']
+      },
+      buildings: {
+        hq: ['Centro de Comando', 'Núcleo da sua base. Se cair, você perde.'],
+        power: ['Usina de Energia', 'Gera +75 energia para torres Tesla/Prisma/EW.'],
+        refinery: ['Refinaria', 'Refina cristal radioativo (+1 Coletor grátis).'],
+        barracks: ['Quartel', 'Treina infantaria e drones FPV ucranianos.'],
+        factory: ['Fábrica de Guerra', 'Produz tanques, artilharia, drones Shahed e coletores.'],
+        airfield: ['Aeródromo (4 vagas)', '4 vagas visíveis de aeronaves. Inicia relógio de Reconhecimento (1:00).'],
+        shipyard: ['Estaleiro Naval', 'Coloque na ÁGUA costeira! Constrói navios de guerra.'],
+        tech: ['Centro Tech', 'Desbloqueia Tesla/Prisma, B-2 Spirit, Koksan e navios pesados.'],
+        wall: ['Muro de Aço', 'Freia blindados inimigos e canaliza ataques.'],
+        pillbox: ['Bunker MG', 'Defesa terrestre rápida contra infantaria e veículos leves.'],
+        flak_aa: ['Canhão Flak AA', 'Artilharia antiaérea explosiva contra caças, drones e Apaches.'],
+        sam_site: ['Bateria SAM AA', 'Mísseis terra-ar guiados ocidentais de longo alcance.'],
+        tesla: ['Bobina Tesla', 'Arco elétrico massivo. Desliga com baixa energia!'],
+        prism_tower: ['Torre Prisma', 'Laser térmico ocidental que refrata para outro alvo próximo.'],
+        ew_jammer: ['🇺🇦 Torre Anti-Drones EW', 'Exclusivo Ucrânia: bloqueador eletrônico que derruba drones no ar.'],
+        s400_sam: ['🇷🇺 Bateria S-400 Triumf', 'Exclusivo Rússia: radar anti-furtivo capaz de abater o B-2 Spirit.'],
+        minefield: ['🇨🇳 Campo Minado', 'Exclusivo China: minas antitanque invisíveis de alto impacto.']
+      },
+      units: {
+        conscript: ['Recruta', 'Soldado de infantaria do Bloco Oriental.'],
+        ranger: ['Ranger OTAN', 'Soldado tático ocidental rápido e preciso.'],
+        rpg_trooper: ['Lança-Foguetes RPG', 'Infantaria antitanque e antiaérea.'],
+        javelin_trooper: ['Míssil Javelin', 'Especialista guiado antitanque e antiaéreo ocidental.'],
+        harvester: ['Coletor', 'Escava cristal e despeja na Refinaria.'],
+        apocalypse: ['Tanque Apocalipse', 'Colosso blindado de canhão duplo na linha de frente.'],
+        abrams: ['Tanque Abrams', 'Tanque ocidental ágil e preciso para ataques rápidos.'],
+        katyusha: ['Artilharia Katyusha', 'Lança-foguetes de longo alcance que abre crateras.'],
+        prism_tank: ['Tanque Prisma', 'Canhão laser móvel de longo alcance com refração.'],
+        mig_jet: ['Caça MiG-29', 'Decola do Aeródromo (4 mísseis) e retorna para recarregar.'],
+        kirov_blimp: ['Dirigível Kirov', 'Kirov reportando! Bombardeiro blindado de 6 bombas pesadas.'],
+        apache_heli: ['Helicóptero Apache', 'Hélices giratórias, 8 foguetes Hellfire, recarrega na base.'],
+        stealth_jet: ['Caça Furtivo', 'Ataque cirúrgico de 3 mísseis pesados a partir do Aeródromo.'],
+        gunboat: ['Lancha Míssil', 'Navio rápido costeiro contra mar, terra e ar.'],
+        destroyer: ['Destróier Aegis', 'Navio pesado ocidental com artilharia naval e mísseis AA.'],
+        submarine: ['Submarino Typhoon', 'Submarino furtivo com torpedos e mísseis costeiros.'],
+        b2_spirit: ['🇺🇸 B-2 Spirit', 'Exclusivo EUA: bombardeiro furtivo total (só S-400 russo o atinge).'],
+        rafale_jet: ['🇫🇷 Caça Rafale', 'Exclusivo França: caça supersônico ultrarrápido com 6 mísseis.'],
+        centauro_td: ['🇮🇹 B1 Centauro', 'Exclusivo Itália: caça-tanques 8×8 ultrarrápido de 105 mm.'],
+        fpv_drone: ['🇺🇦 Drone FPV', 'Exclusivo Ucrânia: drone kamikaze antitanque (sem vaga de Aeródromo).'],
+        shahed_drone: ['🇮🇷 Drone Shahed', 'Exclusivo Irã: drone explosivo de longo alcance (sem Aeródromo).'],
+        koksan_spg: ['🇰🇵 Obus Koksan', 'Exclusivo Coreia do Norte: super-artilharia de cerco 170 mm.']
+      }
+    }
+  };
+
+  function detectInitialLang() {
+    try {
+      const saved = typeof localStorage !== 'undefined' ? localStorage.getItem('iron_volt_lang') : null;
+      if (saved && SUPPORTED_LANGS.includes(saved)) return saved;
+    } catch (_) {}
+    try {
+      const nav = (typeof navigator !== 'undefined' && navigator.language) ? navigator.language.slice(0, 2).toLowerCase() : 'es';
+      if (SUPPORTED_LANGS.includes(nav)) return nav;
+    } catch (_) {}
+    return 'es';
+  }
+  let currentLang = detectInitialLang();
+
+  function t(key, vars = null) {
+    const dict = I18N[currentLang] || I18N.es;
+    let str = dict[key] !== undefined ? dict[key] : (I18N.es[key] !== undefined ? I18N.es[key] : key);
+    if (vars) for (const [k, v] of Object.entries(vars)) str = str.replaceAll(`{${k}}`, String(v));
+    return str;
+  }
+  function fName(id) { return I18N_ENTITIES[currentLang]?.factions?.[id]?.[0] || FACTIONS[id]?.name || id; }
+  function fShort(id) { return I18N_ENTITIES[currentLang]?.factions?.[id]?.[1] || FACTIONS[id]?.short || id; }
+  function cName(id) { return I18N_ENTITIES[currentLang]?.countries?.[id]?.[0] || COUNTRIES[id]?.name || id; }
+  function cUniq(id) { return I18N_ENTITIES[currentLang]?.countries?.[id]?.[1] || COUNTRIES[id]?.uniqueLabel || ''; }
+  function cDesc(id) { return I18N_ENTITIES[currentLang]?.countries?.[id]?.[2] || COUNTRIES[id]?.desc || ''; }
+  function bName(id) { return I18N_ENTITIES[currentLang]?.buildings?.[id]?.[0] || BUILDINGS[id]?.name || id; }
+  function bDesc(id) { return I18N_ENTITIES[currentLang]?.buildings?.[id]?.[1] || BUILDINGS[id]?.desc || ''; }
+  function uName(id) { return I18N_ENTITIES[currentLang]?.units?.[id]?.[0] || UNITS[id]?.name || id; }
+  function uDesc(id) { return I18N_ENTITIES[currentLang]?.units?.[id]?.[1] || UNITS[id]?.desc || ''; }
+  function rankName(r) { return (I18N[currentLang]?.ranks || I18N.es.ranks)[r || 0] || ''; }
+  function promoLabel(r) { return (I18N[currentLang]?.promo || I18N.es.promo)[r || 0] || ''; }
+  function biomeName(b) { return (I18N[currentLang]?.biomes || I18N.es.biomes)[b] || BIOMES[b]?.name || b; }
+
+  // Lightweight zero-weight Red Alert-style Commander Voice Announcer (Web Speech API)
+  const VOICE = {
+    lastAt: 0,
+    say(eventKey) {
+      if (!SFX.enabled || typeof window === 'undefined' || !window.speechSynthesis || typeof SpeechSynthesisUtterance === 'undefined') return;
+      const now = Date.now();
+      if (now - this.lastAt < 2300) return;
+      const phrase = I18N[currentLang]?.voice?.[eventKey];
+      if (!phrase) return;
+      this.lastAt = now;
+      try {
+        const u = new SpeechSynthesisUtterance(phrase);
+        u.lang = SPEECH_LOCALES[currentLang] || 'en-US';
+        u.rate = 1.06;
+        u.pitch = 0.9;
+        u.volume = 0.65;
+        window.speechSynthesis.cancel();
+        window.speechSynthesis.speak(u);
+      } catch (_) {}
+    }
+  };
 
   const TEAM_COLORS = ['#ef4444', '#38bdf8', '#facc15', '#22c55e'];
   const EMBEDDED_ASSETS = window.__IRON_VOLT_ASSETS__ || null;
@@ -1927,7 +2826,7 @@
       selectedBuildingId: null, camX: 0, camY: WORLD_H - 720, shake: 0,
       waveNum: 0, nextWaveTime: difficulty === 'hard' ? 32 : 42,
       activeWaveIds: new Set(),
-      lastAttackAlert: -12, stats: { enemiesKilled: 0, buildingsBuilt: 0 },
+      lastAttackAlert: -12, aiRebuildTimer: 0, lastVictory: null, stats: { enemiesKilled: 0, buildingsBuilt: 0 },
       countryStats: playerCountries.map((cid, idx) => ({ playerIdx: idx, countryId: cid, infLost: 0, vehLost: 0, bldLost: 0, kills: 0 }))
     };
 
@@ -2068,8 +2967,9 @@
       const wasLow = s.lowPower[f];
       s.powerGen[f] = gen; s.powerUse[f] = use; s.lowPower[f] = use > gen;
       if (f === PLAYER && !wasLow && s.lowPower[PLAYER] && s.running) {
-        showRadio('⚡ BAJA TENSIÓN: Construye un Reactor o tus torres Tesla/Prisma/EW se apagarán.', 'rose');
+        showRadio(t('r_low_power'), 'rose');
         SFX.play('alert');
+        VOICE.say('lowpower');
       }
     }
   }
@@ -2404,8 +3304,8 @@
           s.reconTimer = Math.min(s.reconMaxTime, s.reconTimer + sdt);
           if (s.reconTimer >= s.reconMaxTime) {
             s.reconFullMap = true; s.reconReady = true;
-            updateFog(s); SFX.play('ready');
-            showRadio('🛰 ¡SATÉLITE GPS ACTIVO! Todo el mapa ha sido revelado permanentemente.', 'sky');
+            updateFog(s); SFX.play('ready'); VOICE.say('sat');
+            showRadio(t('r_sat_online'), 'sky');
           }
         }
       } else {
@@ -2413,13 +3313,13 @@
           s.reconTimer = Math.min(s.reconMaxTime, s.reconTimer + sdt);
           if (s.reconTimer >= s.reconMaxTime) {
             s.reconReady = true;
-            SFX.play('ready');
-            showRadio('🛰 ¡ESCÁNER ESPÍA LISTO! Pulsa [🛰 Recon] y marca una zona circular para revelarla.', 'amber');
+            SFX.play('ready'); VOICE.say('sat');
+            showRadio(t('r_spy_ready'), 'amber');
           }
         }
       }
     } else {
-      if (s.reconFullMap) { s.reconFullMap = false; showRadio('⚠ Aeródromo perdido: enlace satelital desconectado.', 'rose'); }
+      if (s.reconFullMap) { s.reconFullMap = false; showRadio(t('r_af_lost'), 'rose'); }
       s.reconTimer = 0; s.reconReady = false;
       if (s.mode === 'recon') s.mode = 'normal';
     }
@@ -2435,8 +3335,8 @@
         q.progress += sdt * buildSpeed;
         if (q.progress >= q.total) {
           q.progress = q.total; q.ready = true;
-          showRadio(`✔ ${BUILDINGS[q.id].name} completado y listo para desplegar.`, 'emerald');
-          SFX.play('ready');
+          showRadio(t('r_bld_ready', { n: bName(q.id) }), 'emerald');
+          SFX.play('ready'); VOICE.say('ready');
         }
       }
     }
@@ -2446,7 +3346,7 @@
       else {
         q.progress += sdt * buildSpeed;
         if (q.progress >= q.total) {
-          const prod = s.buildings.find(b => b.faction === PLAYER && b.type === def.producer);
+          const prod = s.buildings.find(b => b.faction === PLAYER && b.type === def.producer && b.rally) || s.buildings.find(b => b.faction === PLAYER && b.type === def.producer);
           if (prod) {
             let sx = prod.x + (Math.random() - 0.5) * 32;
             let sy = Math.min(WORLD_H - 25, prod.y + (prod.h / 2) * TILE + 26);
@@ -2459,16 +3359,23 @@
               if (cap.used >= cap.total) {
                 s.credits[PLAYER] += def.cost * q.count;
                 s.queues.units = null;
-                showRadio('✈ Aeródromos llenos (4/4 plazas). Construye otro Aeródromo.', 'rose');
+                showRadio(t('r_af_full', { c: `${cap.used}/${cap.total}` }), 'rose');
                 SFX.play('alert');
               } else {
                 spawnUnit(s, PLAYER, q.id, prod.x, prod.y);
-                SFX.play('ready');
+                SFX.play('ready'); VOICE.say('unit');
               }
             } else {
               const u = spawnUnit(s, PLAYER, q.id, sx, sy, def.noAirPad ? { airborne: true, noPad: true } : {});
-              if (!def.isHarvester && (def.layer === 'ground' || def.noAirPad)) u.path = [{ x: sx + 36, y: Math.max(40, sy - 38) }];
-              SFX.play('ready');
+              if (!def.isHarvester) {
+                if (prod.rally) {
+                  u.attackMoveDest = { x: prod.rally.x, y: prod.rally.y };
+                  u.path = findPath(s, u.x, u.y, prod.rally.x, prod.rally.y, def.layer, false);
+                } else if (def.layer === 'ground' || def.noAirPad) {
+                  u.path = [{ x: sx + 36, y: Math.max(40, sy - 38) }];
+                }
+              }
+              SFX.play('ready'); VOICE.say('unit');
             }
           }
           if (s.queues.units) {
@@ -2494,7 +3401,7 @@
           s.shake = Math.max(s.shake, 4.5);
           b.hp = 0;
           b.detonatedMine = true;
-          if (b.faction === PLAYER) showRadio('💥 ¡Campo de minas detonado sobre fuerzas enemigas!', 'amber');
+          if (b.faction === PLAYER) showRadio(t('r_mine_boom'), 'amber');
         }
         continue;
       }
@@ -2957,10 +3864,9 @@
     if (newRank > (attacker.rank || 0)) {
       attacker.rank = newRank;
       attacker.hp = Math.min(attacker.maxHp, attacker.hp + Math.round(attacker.maxHp * 0.25));
-      const labels = ['', '^ ¡VETERANO!', '^^ ¡ESPECIALISTA!', '★ ¡ÉLITE!'];
-      s.markers.push({ x: attacker.x, y: attacker.y - (attacker.alt || 0) - 24, text: labels[newRank], color: '#facc15', life: 1.8, maxLife: 1.8 });
+      s.markers.push({ x: attacker.x, y: attacker.y - (attacker.alt || 0) - 24, text: promoLabel(newRank), color: '#facc15', life: 1.8, maxLife: 1.8 });
       s.shockwaves.push({ x: attacker.x, y: attacker.y - (attacker.alt || 0), t: 0, dur: 0.55, maxR: 34, color: 'rgba(250, 204, 21, 0.85)', width: 2.5 });
-      if (attacker.faction === PLAYER) SFX.play('ready');
+      if (attacker.faction === PLAYER) { SFX.play('ready'); VOICE.say('promoted'); }
     }
   }
 
@@ -3098,7 +4004,7 @@
       }
     }
     if (targetType === 'building' && target.faction === PLAYER && s.time - s.lastAttackAlert > 12) {
-      s.lastAttackAlert = s.time; showRadio('⚠ ¡Nuestra base está siendo atacada! Refuerza las defensas.', 'rose'); SFX.play('alert');
+      s.lastAttackAlert = s.time; showRadio(t('r_under_attack'), 'rose'); SFX.play('alert'); VOICE.say('attack');
     }
   }
 
@@ -3175,8 +4081,21 @@
   }
 
   // =========================================================================
-  // MULTI-PLAYER AI DIRECTOR (AUTO-REPAIR + FAIR NORMAL / PRESSURED VETERAN)
+  // MULTI-PLAYER AI DIRECTOR (AUTO-REPAIR + BASE REBUILD + FAIR NORMAL / VETERAN)
   // =========================================================================
+  function findAIBuildTile(s, p, typeId, hq) {
+    for (let rad = 3; rad <= 10; rad++) {
+      for (let dr = -rad; dr <= rad; dr++) {
+        for (let dc = -rad; dc <= rad; dc++) {
+          if (Math.abs(dr) !== rad && Math.abs(dc) !== rad) continue;
+          const c = hq.col + dc, r = hq.row + dr;
+          if (canPlaceBuilding(s, p, typeId, c, r)) return { c, r };
+        }
+      }
+    }
+    return null;
+  }
+
   function updateAI(s, dt) {
     const repairThresh = difficulty === 'hard' ? 0.90 : 0.70;
     const maxConcurrentRepairs = difficulty === 'hard' ? 4 : 2;
@@ -3204,6 +4123,41 @@
         }
       }
     }
+
+    // AI automatically rebuilds destroyed key base & defense structures around its HQ when it has credits
+    s.aiRebuildTimer = (s.aiRebuildTimer || 0) + dt;
+    const rebuildInterval = difficulty === 'hard' ? 4.8 : 6.5;
+    if (s.aiRebuildTimer >= rebuildInterval) {
+      s.aiRebuildTimer = 0;
+      for (let p = 1; p < s.playerCount; p++) {
+        const hq = s.buildings.find(b => b.faction === p && b.type === 'hq' && b.hp > 0);
+        if (!hq || s.credits[p] < 450) continue;
+        const pf = s.playerFactions[p];
+        const pc = s.playerCountries?.[p] || (pf === 'red_pact' ? 'russia' : 'usa');
+        const coreOrder = [
+          'power', 'refinery', 'barracks', 'factory', 'airfield', 'tech',
+          pc === 'russia' ? 's400_sam' : (pf === 'red_pact' ? 'flak_aa' : 'sam_site'),
+          pf === 'red_pact' ? 'tesla' : 'prism_tower'
+        ];
+        if (pc === 'ukraine') coreOrder.splice(6, 0, 'ew_jammer');
+        for (const type of coreOrder) {
+          const needPower = type === 'power' && s.lowPower[p];
+          if (!needPower && hasBuilding(s, p, type)) continue;
+          const def = BUILDINGS[type];
+          if (!def || s.credits[p] < def.cost) continue;
+          if (def.req && !hasBuilding(s, p, def.req)) continue;
+          const spot = findAIBuildTile(s, p, type, hq);
+          if (spot) {
+            s.credits[p] -= def.cost;
+            const nb = placeBuildingDirect(s, p, type, spot.c, spot.r);
+            if (type === 'refinery') spawnUnit(s, p, 'harvester', nb.x, Math.min(WORLD_H - 30, nb.y + 46));
+            recalcPower(s);
+            break;
+          }
+        }
+      }
+    }
+
     if (s.time >= s.nextWaveTime) {
       s.waveNum++;
       s.nextWaveTime = s.time + (difficulty === 'hard' ? 58 : 72);
@@ -3284,11 +4238,12 @@
       }
     }
 
-    const msg = hasAir && hasNaval ? `🚨 Oleada ${wave}: ¡Ataque combinado por TIERRA, AIRE y MAR! Prepara antiaéreos.`
-              : hasAir ? `✈ ¡ALERTA AÉREA! Oleada ${wave} con aviación/drones enemigos en camino.`
-              : `🚨 Oleada ${wave} enemiga detectada en el radar.`;
+    const msg = hasAir && hasNaval ? t('r_wave_all', { w: wave })
+              : hasAir ? t('r_wave_air', { w: wave })
+              : t('r_wave_ground', { w: wave });
     showRadio(msg, 'amber');
     SFX.play('alert');
+    VOICE.say('wave');
   }
 
   function triggerReconScan(wx, wy) {
@@ -3299,7 +4254,7 @@
     s.shockwaves.push({ x: wx, y: wy, t: 0, dur: 0.85, maxR: 340, color: 'rgba(56, 189, 248, 0.8)', width: 3.5 });
     updateFog(s);
     SFX.play('recon');
-    showRadio('🛰 ¡Reconocimiento aéreo completado! Zona circular revelada durante 45 segundos.', 'sky');
+    showRadio(t('r_scan_done'), 'sky');
     updateModeButtons();
   }
 
@@ -3631,6 +4586,23 @@
       }
     }
 
+    // 11b. Producer Rally Point Line & Flag (visible while a friendly producer with a rally point is selected)
+    if (s.selectedBuildingId) {
+      const selB = s.buildings.find(b => b.id === s.selectedBuildingId && b.faction === PLAYER && b.rally);
+      if (selB) {
+        ctx.save();
+        ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.2; ctx.setLineDash([7, 5]);
+        ctx.beginPath(); ctx.moveTo(selB.x, selB.y); ctx.lineTo(selB.rally.x, selB.rally.y); ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = 'rgba(56, 189, 248, 0.24)';
+        ctx.beginPath(); ctx.arc(selB.rally.x, selB.rally.y, 12, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = '#7dd3fc'; ctx.lineWidth = 2; ctx.stroke();
+        ctx.fillStyle = '#e0f2fe'; ctx.font = 'bold 15px sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText('⚑', selB.rally.x, selB.rally.y - 6);
+        ctx.restore();
+      }
+    }
+
     // 12. Red Pact Circular Spy Recon Targeting Reticle (drawn ABOVE fog so you can scan black unexplored areas!)
     if (s.mode === 'recon') {
       ctx.save();
@@ -3638,7 +4610,7 @@
       ctx.fillStyle = 'rgba(56, 189, 248, 0.14)'; ctx.fill();
       ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.5; ctx.setLineDash([10, 6]); ctx.stroke(); ctx.setLineDash([]);
       ctx.fillStyle = '#bae6fd'; ctx.font = 'bold 12px monospace'; ctx.textAlign = 'center';
-      ctx.fillText('🛰 CLIC PARA ESCANEAR ZONA', mouse.wx, mouse.wy - 8);
+      ctx.fillText(t('scan_reticle'), mouse.wx, mouse.wy - 8);
       ctx.restore();
     }
     ctx.restore();
@@ -4156,6 +5128,8 @@
   // =========================================================================
   // COMMANDER RADIO & RED ALERT SIDEBAR HUD
   // =========================================================================
+  const PRODUCER_TYPES = new Set(['barracks', 'factory', 'airfield', 'shipyard']);
+
   function showRadio(msg, tone = 'amber') {
     const box = document.getElementById('radioBox');
     const port = document.getElementById('radioPortrait');
@@ -4167,7 +5141,7 @@
     const borderCol = { amber: '#f59e0b', rose: '#f43f5e', emerald: '#10b981', sky: '#38bdf8' }[tone] || '#f59e0b';
     box.style.borderColor = borderCol;
     title.style.color = borderCol;
-    title.textContent = `${cDef.flag} ${cDef.name.toUpperCase()} • RADIO TÁCTICA`;
+    title.textContent = `${cDef.flag} ${cName(cDef.id).toUpperCase()} • ${t('radio_suffix')}`;
     body.textContent = msg;
     box.classList.add('show');
     clearTimeout(radioTimeout);
@@ -4187,23 +5161,24 @@
         const ids = activeTab === 'base' ? fac.baseBuildings : getCountryDefenses(s.playerCountryId);
         for (const id of ids) {
           const b = BUILDINGS[id];
+          const bn = bName(b.id), bd = bDesc(b.id);
           const btn = document.createElement('button');
           btn.dataset.kind = 'building'; btn.dataset.id = b.id; btn.dataset.tab = activeTab;
           btn.className = 'metal-btn build-card' + (b.countryUnique ? ' unique-card' : '');
-          const tag = b.countryUnique ? '<span class="layer-tag" style="color:#fde047;border:1px solid rgba(250,204,21,0.5);">★ País</span>'
-                    : b.navalOnly ? '<span class="layer-tag">⚓ Mar</span>'
-                    : (b.targets === 'air' ? '<span class="layer-tag">✈ AA</span>' : '');
+          const tag = b.countryUnique ? `<span class="layer-tag" style="color:#fde047;border:1px solid rgba(250,204,21,0.5);">${t('unique_badge')}</span>`
+                    : b.navalOnly ? `<span class="layer-tag">${t('tag_sea')}</span>`
+                    : (b.targets === 'air' ? `<span class="layer-tag">${t('tag_aa')}</span>` : '');
           btn.innerHTML = `
             <div class="progress-bar" style="background:rgba(251,191,36,0.22);"></div>
-            <div class="card-thumb-wrap"><img src="${assetSrc(b.sprite, 'png')}" alt="${b.name}" />${tag}</div>
-            <div class="card-top"><span class="truncate" style="font-weight:800;font-size:11px;color:#f1f5f9;">${b.name}</span></div>
+            <div class="card-thumb-wrap"><img src="${assetSrc(b.sprite, 'png')}" alt="${bn}" />${tag}</div>
+            <div class="card-top"><span class="truncate" style="font-weight:800;font-size:11px;color:#f1f5f9;">${bn}</span></div>
             <div class="card-mid mono">
               <span class="cost-lbl">$${b.cost}</span>
               <span style="color:${b.power >= 0 ? '#34d399' : '#7dd3fc'};">${b.power >= 0 ? '+' + b.power : b.power}⚡</span>
             </div>
             <div class="status-lbl card-bot">${b.time}s</div>
           `;
-          btn.onmouseenter = () => { document.getElementById('hoverTooltip').innerHTML = `<b style="color:#fcd34d;">${b.name}</b> ($${b.cost}): ${b.desc}`; };
+          btn.onmouseenter = () => { document.getElementById('hoverTooltip').innerHTML = `<b style="color:#fcd34d;">${bName(b.id)}</b> ($${b.cost}): ${bDesc(b.id)}`; };
           btn.onclick = () => {
             SFX.init();
             const q = state.queues[activeTab], reqMet = !b.req || hasBuilding(state, PLAYER, b.req);
@@ -4230,21 +5205,22 @@
       } else {
         for (const id of getCountryUnits(s.playerCountryId)) {
           const u = UNITS[id];
+          const un = uName(u.id);
           const btn = document.createElement('button');
           btn.dataset.kind = 'unit'; btn.dataset.id = u.id;
           btn.className = 'metal-btn build-card' + (u.countryUnique ? ' unique-card' : '');
-          const tag = u.countryUnique ? '<span class="layer-tag" style="color:#fde047;border:1px solid rgba(250,204,21,0.5);">★ País</span>'
-                    : u.layer === 'air' ? '<span class="layer-tag">✈ Aire</span>'
-                    : (u.layer === 'naval' ? '<span class="layer-tag">⚓ Mar</span>' : (u.targets === 'both' ? '<span class="layer-tag">🎯 AA</span>' : ''));
+          const tag = u.countryUnique ? `<span class="layer-tag" style="color:#fde047;border:1px solid rgba(250,204,21,0.5);">${t('unique_badge')}</span>`
+                    : u.layer === 'air' ? `<span class="layer-tag">${t('tag_air')}</span>`
+                    : (u.layer === 'naval' ? `<span class="layer-tag">${t('tag_sea')}</span>` : (u.targets === 'both' ? `<span class="layer-tag">${t('tag_aa_unit')}</span>` : ''));
           const thumbSprite = u.walkAnim ? `${u.sprite}_aim` : (u.directional ? `${u.sprite}_se` : u.sprite);
           btn.innerHTML = `
             <div class="progress-bar" style="background:rgba(56,189,248,0.22);"></div>
-            <div class="card-thumb-wrap"><img src="${assetSrc(thumbSprite, 'png')}" alt="${u.name}" />${tag}<span class="count-badge hidden">x1</span></div>
-            <div class="card-top"><span class="truncate" style="font-weight:800;font-size:11px;color:#f1f5f9;">${u.name}</span></div>
+            <div class="card-thumb-wrap"><img src="${assetSrc(thumbSprite, 'png')}" alt="${un}" />${tag}<span class="count-badge hidden">x1</span></div>
+            <div class="card-top"><span class="truncate" style="font-weight:800;font-size:11px;color:#f1f5f9;">${un}</span></div>
             <div class="card-mid mono"><span class="cost-lbl">$${u.cost}</span><span style="color:#94a3b8;">HP ${u.hp}</span></div>
             <div class="status-lbl card-bot">${u.time}s</div>
           `;
-          btn.onmouseenter = () => { document.getElementById('hoverTooltip').innerHTML = `<b style="color:#7dd3fc;">${u.name}</b> ($${u.cost}, Daño ${u.dmg}): ${u.desc}`; };
+          btn.onmouseenter = () => { document.getElementById('hoverTooltip').innerHTML = `<b style="color:#7dd3fc;">${uName(u.id)}</b> ($${u.cost}, ${t('dmg_lbl')} ${u.dmg}): ${uDesc(u.id)}`; };
           btn.onclick = () => {
             SFX.init();
             if (!hasBuilding(state, PLAYER, u.producer) || (u.req && !hasBuilding(state, PLAYER, u.req)) || state.credits[PLAYER] < u.cost) return;
@@ -4253,7 +5229,7 @@
               const cap = getAirCapacity(state, PLAYER);
               const queuedAir = (q && UNITS[q.id].layer === 'air' && !UNITS[q.id].noAirPad) ? q.count : 0;
               if (cap.used + queuedAir >= cap.total) {
-                showRadio(`✈ Aeródromos llenos (${cap.used}/${cap.total}). Construye otro Aeródromo para más aviones.`, 'rose');
+                showRadio(t('r_af_full', { c: `${cap.used}/${cap.total}` }), 'rose');
                 SFX.play('alert');
                 return;
               }
@@ -4288,7 +5264,7 @@
         bar.style.width = isQ && !isR ? `${pct}%` : '0%';
         costLbl.style.color = (afford || isQ) ? '#fbbf24' : '#fb7185';
         statusLbl.style.color = isR ? '#4ade80' : !reqMet ? '#fb7185' : '#94a3b8';
-        statusLbl.textContent = isR ? '▶ COLOCAR' : isQ ? `Construyendo ${pct}%` : !reqMet ? `Req: ${BUILDINGS[b.req].name}` : `${b.time}s`;
+        statusLbl.textContent = isR ? t('status_place') : isQ ? t('status_building', { p: pct }) : !reqMet ? t('status_req', { r: bName(b.req) }) : `${b.time}s`;
       } else {
         const u = UNITS[id], q = s.queues.units;
         const prodMet = hasBuilding(s, PLAYER, u.producer), techMet = !u.req || hasBuilding(s, PLAYER, u.req);
@@ -4307,9 +5283,9 @@
         bar.style.width = isQ ? `${pct}%` : '0%';
         badge.classList.toggle('hidden', !isQ); if (isQ) badge.textContent = `x${q.count}`;
         costLbl.style.color = afford ? '#fbbf24' : '#fb7185';
-        const miss = !prodMet ? BUILDINGS[u.producer].name : (u.req && !techMet ? BUILDINGS[u.req].name : '');
+        const miss = !prodMet ? bName(u.producer) : (u.req && !techMet ? bName(u.req) : '');
         statusLbl.style.color = (!reqMet || airFull) ? '#fb7185' : isQ ? '#7dd3fc' : '#94a3b8';
-        statusLbl.textContent = isQ ? `Entrenando ${pct}%` : !reqMet ? `Req: ${miss}` : airFull ? `Lleno (${airCapText})` : (u.layer === 'air' && !u.noAirPad ? `${u.time}s • ✈${airCapText}` : `${u.time}s`);
+        statusLbl.textContent = isQ ? t('status_training', { p: pct }) : !reqMet ? t('status_req', { r: miss }) : airFull ? t('status_full', { c: airCapText }) : (u.layer === 'air' && !u.noAirPad ? `${u.time}s • ✈${airCapText}` : `${u.time}s`);
       }
     }
   }
@@ -4319,7 +5295,7 @@
     if (state?.placing) {
       const b = BUILDINGS[state.placing.id];
       box.classList.remove('hidden');
-      document.getElementById('placementText').textContent = b.navalOnly ? `⚓ Colocar ${b.name} en el MAR` : `Colocar: ${b.name}`;
+      document.getElementById('placementText').textContent = b.navalOnly ? t('place_sea', { n: bName(b.id) }) : t('place_land', { n: bName(b.id) });
     } else box.classList.add('hidden');
   }
 
@@ -4336,30 +5312,30 @@
 
     if (topLbl) {
       if (!hasAf) {
-        topLbl.textContent = '🛰 Sin Aeródromo';
+        topLbl.textContent = t('recon_none');
         topLbl.style.color = '#94a3b8';
       } else if (isWest) {
-        topLbl.textContent = s.reconFullMap ? '🛰 SATÉLITE: MAPA TOTAL ✓' : `🛰 Satélite GPS: ${mmss}`;
+        topLbl.textContent = s.reconFullMap ? t('recon_sat_ok') : t('recon_sat_cd', { t: mmss });
         topLbl.style.color = s.reconFullMap ? '#34d399' : '#38bdf8';
       } else {
-        topLbl.textContent = s.reconReady ? '🛰 ESCÁNER ESPÍA: ¡LISTO!' : `🛰 Escáner Espía: ${mmss}`;
+        topLbl.textContent = s.reconReady ? t('recon_spy_ok') : t('recon_spy_cd', { t: mmss });
         topLbl.style.color = s.reconReady ? '#fbbf24' : '#fb923c';
       }
     }
     if (rb) {
       if (!hasAf) {
         rb.disabled = true; rb.classList.remove('ready', 'active');
-        rb.textContent = isWest ? '🛰 Satélite (1:00)' : '🛰 Espía (1:00)';
+        rb.textContent = isWest ? t('recon_btn_sat_wait') : t('recon_btn_spy_wait');
       } else if (isWest) {
         rb.disabled = !s.reconFullMap;
         rb.classList.toggle('ready', s.reconFullMap);
         rb.classList.remove('active');
-        rb.textContent = s.reconFullMap ? '🛰 MAPA TOTAL ✓' : `🛰 Satélite ${mmss}`;
+        rb.textContent = s.reconFullMap ? t('recon_btn_sat_ok') : t('recon_btn_sat_t', { t: mmss });
       } else {
         rb.disabled = !s.reconReady;
         rb.classList.toggle('ready', s.reconReady);
         rb.classList.toggle('active', s.mode === 'recon');
-        rb.textContent = s.mode === 'recon' ? '🎯 MARCAR ZONA' : (s.reconReady ? '🛰 ¡ESCANEAR!' : `🛰 Espía ${mmss}`);
+        rb.textContent = s.mode === 'recon' ? t('recon_btn_mark') : (s.reconReady ? t('recon_btn_scan') : t('recon_btn_spy_t', { t: mmss }));
       }
     }
   }
@@ -4375,7 +5351,8 @@
     document.getElementById('lowPowerWarning').classList.toggle('hidden', !s.lowPower[PLAYER]);
 
     const rem = Math.max(0, Math.ceil(s.nextWaveTime - s.time));
-    document.getElementById('waveTimerLabel').textContent = `Oleada ${s.waveNum + 1} en ${Math.floor(rem / 60)}:${String(rem % 60).padStart(2, '0')}`;
+    const waveMmss = `${Math.floor(rem / 60)}:${String(rem % 60).padStart(2, '0')}`;
+    document.getElementById('waveTimerLabel').textContent = t('wave_in', { w: s.waveNum + 1, t: waveMmss });
     let aliveRivals = 0, totalRivals = 0;
     for (let p = 1; p < s.playerCount; p++) {
       if (areEnemies(s, p, PLAYER)) {
@@ -4384,39 +5361,41 @@
       }
     }
     const hasAlly = s.diplomacy === 'teams' && s.playerCount === 4;
-    document.getElementById('enemyCountLabel').textContent = `Rivales: ${aliveRivals}/${totalRivals}${hasAlly ? ' • 🤝 2v2' : ''}`;
+    document.getElementById('enemyCountLabel').textContent = `${t('rivals_lbl')}: ${aliveRivals}/${totalRivals}${hasAlly ? ' • 🤝 2v2' : ''}`;
 
     const selInfo = document.getElementById('selectionInfo'), stopBtn = document.getElementById('btnStopUnits');
     if (s.selectedUnits.size > 0) {
       const units = s.units.filter(u => s.selectedUnits.has(u.id)), counts = {};
       let r1 = 0, r2 = 0, r3 = 0;
       for (const u of units) {
-        counts[UNITS[u.type].name] = (counts[UNITS[u.type].name] || 0) + 1;
+        const un = uName(u.type);
+        counts[un] = (counts[un] || 0) + 1;
         if ((u.rank || 0) === 1) r1++;
         else if ((u.rank || 0) === 2) r2++;
         else if ((u.rank || 0) >= 3) r3++;
       }
       const vetParts = [];
-      if (r3) vetParts.push(`★${r3} Élite`);
-      if (r2) vetParts.push(`^^${r2} Esp.`);
-      if (r1) vetParts.push(`^${r1} Vet.`);
+      if (r3) vetParts.push(`★${r3} ${rankName(3)}`);
+      if (r2) vetParts.push(`^^${r2} ${rankName(2).slice(0, 4)}.`);
+      if (r1) vetParts.push(`^${r1} ${rankName(1).slice(0, 3)}.`);
       const vetStr = vetParts.length ? ` <span style="color:#facc15;">• ${vetParts.join(' ')}</span>` : '';
       const single = units.length === 1 ? units[0] : null;
-      const singleMeta = single ? ` • ${RANK_CFG[single.rank || 0].name} (${single.kills || 0} bajas)` : ' • Ctrl+1/2/3 grupo';
-      selInfo.innerHTML = `<div class="truncate" style="font-weight:800;color:#6ee7b7;">${units.length} ${units.length === 1 ? UNITS[single.type].name : 'unidades seleccionadas'}${vetStr}</div><div class="truncate" style="color:#cbd5e1;font-size:11px;">${Object.entries(counts).map(([k, v]) => `${v}× ${k}`).join(', ')}${singleMeta}</div>`;
+      const singleMeta = single ? ` • ${rankName(single.rank || 0)} (${t('sel_kills', { k: single.kills || 0 })})` : ` • ${t('sel_group_hint')}`;
+      const headline = single ? `1 ${uName(single.type)}` : t('sel_units', { n: units.length });
+      selInfo.innerHTML = `<div class="truncate" style="font-weight:800;color:#6ee7b7;">${headline}${vetStr}</div><div class="truncate" style="color:#cbd5e1;font-size:11px;">${Object.entries(counts).map(([k, v]) => `${v}× ${k}`).join(', ')}${singleMeta}</div>`;
       stopBtn.classList.remove('hidden');
     } else if (s.selectedBuildingId) {
       const b = s.buildings.find(x => x.id === s.selectedBuildingId);
       if (b) {
-        const extra = b.type === 'airfield' && b.slots ? ` • ✈ ${b.slots.filter(Boolean).length}/4 plazas` : '';
-        selInfo.innerHTML = `<div class="truncate" style="font-weight:800;color:#7dd3fc;">${BUILDINGS[b.type].name} (${Math.ceil(b.hp)}/${b.maxHp} HP${extra})</div><div class="truncate" style="color:#94a3b8;font-size:11px;">${BUILDINGS[b.type].desc}</div>`;
+        const extra = b.type === 'airfield' && b.slots ? ` • ✈ ${b.slots.filter(Boolean).length}/4` : '';
+        const rallyHint = PRODUCER_TYPES.has(b.type) ? ` • <span style="color:#38bdf8;">${t('sel_rally_hint')}</span>` : '';
+        selInfo.innerHTML = `<div class="truncate" style="font-weight:800;color:#7dd3fc;">${bName(b.type)} (${Math.ceil(b.hp)}/${b.maxHp} HP${extra})</div><div class="truncate" style="color:#94a3b8;font-size:11px;">${bDesc(b.type)}${rallyHint}</div>`;
       }
       stopBtn.classList.add('hidden');
     } else {
-      const fac = FACTIONS[s.playerFactionId];
       const cDef = getCountryDef(s.playerCountryId);
       const mapName = getMapDef(s.mapId).name;
-      selInfo.innerHTML = `<div class="truncate" style="font-weight:800;color:#f1f5f9;">${cDef.flag} ${cDef.name} (${fac.short}) — ${mapName} [${s.mapSize}] (${s.playerCount}J)</div><div class="truncate" style="color:#94a3b8;font-size:11px;">Galones de combate (^ / ^^ / ★) al abatir enemigos • Clic Der. mover/atacar • WASD cámara</div>`;
+      selInfo.innerHTML = `<div class="truncate" style="font-weight:800;color:#f1f5f9;">${cDef.flag} ${cName(cDef.id)} (${fShort(s.playerFactionId)}) — ${mapName} [${s.mapSize}] (${s.playerCount}P)</div><div class="truncate" style="color:#94a3b8;font-size:11px;">${t('sel_idle_hint')}</div>`;
       stopBtn.classList.add('hidden');
     }
     updateModeButtons();
@@ -4424,24 +5403,23 @@
 
   function showStartMenu(step = 1) {
     if (state) state.paused = true;
-    document.getElementById('modalTitle').textContent = 'IRON VOLT: CONFLICTO GLOBAL';
-    document.getElementById('modalSubtitle').textContent = '8 Países con armas únicas • Galones de Veteranía (^ ^^ ★) • 30 Mapas Únicos';
+    document.getElementById('modalTitle').textContent = t('modal_title');
+    document.getElementById('modalSubtitle').textContent = t('modal_sub');
     setWizardStep(step);
     document.getElementById('modalOverlay').classList.remove('hidden');
   }
 
-  function endGame(victory) {
-    state.gameOver = true;
+  function renderEndGameReport(victory) {
+    if (!state) return;
     const mins = Math.floor(state.time / 60), secs = String(Math.floor(state.time % 60)).padStart(2, '0');
-    document.getElementById('modalTitle').textContent = victory ? '🏆 ¡VICTORIA TOTAL!' : '💀 DERROTA — BASE CAÍDA';
-    document.getElementById('modalSubtitle').textContent = victory ? 'Has dominado tierra, mar y aire destruyendo todos los Centros de Mando rivales.' : 'Las fuerzas enemigas han destruido tu Centro de Mando.';
-    SFX.play(victory ? 'ready' : 'explosion');
+    document.getElementById('modalTitle').textContent = victory ? t('end_vic_title') : t('end_def_title');
+    document.getElementById('modalSubtitle').textContent = victory ? t('end_vic_sub') : t('end_def_sub');
     document.getElementById('endStatTime').textContent = `${mins}:${secs}`;
     document.getElementById('endStatKills').textContent = String(state.stats.enemiesKilled);
     document.getElementById('endStatBuilt').textContent = String(state.stats.buildingsBuilt);
 
     const mapLbl = document.getElementById('endReportMapLbl');
-    if (mapLbl) mapLbl.textContent = `${getMapDef(state.mapId).name} [${state.mapSize}] • ${state.playerCount} países • ${state.diplomacy === 'teams' ? 'Alianza Bloques' : 'Todos vs Todos'}`;
+    if (mapLbl) mapLbl.textContent = `${getMapDef(state.mapId).name} [${state.mapSize}] • ${state.playerCount}P • ${state.diplomacy === 'teams' ? t('dip_teams_short') : t('dip_ffa_short')}`;
 
     const tbody = document.getElementById('endCountryTableBody');
     if (tbody && state.countryStats) {
@@ -4451,11 +5429,11 @@
         const alive = hasBuilding(state, idx, 'hq');
         const isP = idx === PLAYER;
         const isAlly = !isP && areAllies(state, idx, PLAYER);
-        const badge = isP ? (victory ? '🏆 Tú' : '💀 Tú') : isAlly ? (alive ? '🤝 Aliado' : '💀 Aliado') : (alive ? '⚔ Activo' : '💀 Caído');
+        const badge = isP ? (victory ? t('badge_you_win') : t('badge_you_lose')) : isAlly ? (alive ? t('badge_ally') : t('badge_ally_dead')) : (alive ? t('badge_active') : t('badge_fallen'));
         const nameCol = state.playerColors[idx] || '#e2e8f0';
         totInf += cs.infLost; totVeh += cs.vehLost; totBld += cs.bldLost; totKills += cs.kills;
         return `<tr class="${isP ? 'player-row' : ''}">
-          <td><span style="font-weight:900;color:${nameCol};">${cDef.flag} ${cDef.name}</span> <span style="font-size:10.5px;color:#94a3b8;">(${badge})</span></td>
+          <td><span style="font-weight:900;color:${nameCol};">${cDef.flag} ${cName(cDef.id)}</span> <span style="font-size:10.5px;color:#94a3b8;">(${badge})</span></td>
           <td class="num" style="color:#fda4af;">${cs.infLost}</td>
           <td class="num" style="color:#fdba74;">${cs.vehLost}</td>
           <td class="num" style="color:#cbd5e1;">${cs.bldLost}</td>
@@ -4463,7 +5441,7 @@
         </tr>`;
       }).join('');
       const totalRow = `<tr class="total-row">
-        <td>TOTAL DEL CONFLICTO</td>
+        <td>${t('total_conflict')}</td>
         <td class="num">${totInf}</td>
         <td class="num">${totVeh}</td>
         <td class="num">${totBld}</td>
@@ -4471,7 +5449,14 @@
       </tr>`;
       tbody.innerHTML = rowsHtml + totalRow;
     }
+  }
 
+  function endGame(victory) {
+    state.gameOver = true;
+    state.lastVictory = victory;
+    SFX.play(victory ? 'ready' : 'explosion');
+    VOICE.say(victory ? 'victory' : 'defeat');
+    renderEndGameReport(victory);
     setWizardStep('end');
     document.getElementById('modalOverlay').classList.remove('hidden');
   }
@@ -4526,14 +5511,12 @@
           state.stats.buildingsBuilt++;
           if (placedId === 'refinery') spawnUnit(state, PLAYER, 'harvester', nb.x, Math.min(WORLD_H - 30, nb.y + 48));
           if (placedId === 'airfield') {
-            showRadio(state.playerFactionId === 'west_alliance'
-              ? '✈ Aeródromo listo (4 plazas). Enlace Satélite GPS iniciado (1:00 para revelar todo el mapa).'
-              : '✈ Aeródromo listo (4 plazas). Reloj del Escáner Espía iniciado (1:00).', 'sky');
+            showRadio(state.playerFactionId === 'west_alliance' ? t('r_af_west') : t('r_af_east'), 'sky');
           }
           state.queues[state.placing.queueKey] = null; state.placing = null;
           recalcPower(state); updateFog(state); updatePlacementUI(); syncBuildGrid(); updateModeButtons(); SFX.play('place');
         } else {
-          showRadio(def.navalOnly ? 'El Astillero Naval debe colocarse sobre agua costera cerca de tu base.' : 'Coloca la estructura en terreno despejado (sin riscos, agua ni vados) cerca de tu base.', 'rose');
+          showRadio(def.navalOnly ? t('r_place_sea_err') : t('r_place_land_err'), 'rose');
           SFX.play('alert');
         }
         return;
@@ -4542,6 +5525,20 @@
     } else if (e.button === 2) {
       if (state.placing) { state.placing = null; updatePlacementUI(); return; }
       if (state.mode !== 'normal') { state.mode = 'normal'; updateModeButtons(); return; }
+      if (state.selectedUnits.size === 0 && state.selectedBuildingId) {
+        const selB = state.buildings.find(b => b.id === state.selectedBuildingId && b.faction === PLAYER);
+        if (selB && PRODUCER_TYPES.has(selB.type)) {
+          selB.rally = {
+            x: Math.max(24, Math.min(WORLD_W - 24, mouse.wx)),
+            y: Math.max(24, Math.min(WORLD_H - 24, mouse.wy))
+          };
+          state.markers.push({ x: selB.rally.x, y: selB.rally.y, color: '#38bdf8', life: 0.65, maxLife: 0.65 });
+          state.markers.push({ x: selB.rally.x, y: selB.rally.y - 10, text: '⚑', color: '#7dd3fc', life: 1.0, maxLife: 1.0 });
+          SFX.play('place');
+          showRadio(t('rally_set', { n: bName(selB.type) }), 'sky');
+          return;
+        }
+      }
       issueUnitOrder(mouse.wx, mouse.wy);
     }
   });
@@ -4599,7 +5596,7 @@
     const eu = findUnitAt(s, wx, wy, 'enemy'), eb = !eu ? findBuildingAt(s, wx, wy, 'enemy') : null;
     const fb = (!eu && !eb) ? findBuildingAt(s, wx, wy, PLAYER) : null;
     if (eu && UNITS[eu.type].stealthAir) {
-      showRadio('⚠ B-2 Spirit furtivo total: inalcanzable por unidades normales. Solo la batería rusa S-400 puede interceptarlo.', 'rose');
+      showRadio(t('r_b2_stealth'), 'rose');
       SFX.play('alert');
       return;
     }
@@ -4665,7 +5662,7 @@
     else if (e.code === 'Escape') { state.placing = null; state.mode = 'normal'; updatePlacementUI(); updateModeButtons(); }
     else if (['Digit1', 'Digit2', 'Digit3'].includes(e.code)) {
       const g = Number(e.code.slice(-1));
-      if (e.ctrlKey || e.metaKey) { e.preventDefault(); state.controlGroups[g] = new Set(state.selectedUnits); showRadio(`Grupo táctico ${g} guardado (${state.selectedUnits.size} unidades).`, 'sky'); }
+      if (e.ctrlKey || e.metaKey) { e.preventDefault(); state.controlGroups[g] = new Set(state.selectedUnits); showRadio(t('r_group_saved', { g, n: state.selectedUnits.size }), 'sky'); }
       else if (state.controlGroups[g].size > 0) { state.selectedUnits = new Set(state.controlGroups[g]); state.selectedBuildingId = null; }
     }
   });
@@ -4674,7 +5671,7 @@
   function togglePause() {
     state.paused = !state.paused;
     document.getElementById('pausedBadge').classList.toggle('hidden', !state.paused);
-    document.getElementById('btnPause').textContent = state.paused ? '▶ Reanudar' : '⏸ Pausa';
+    document.getElementById('btnPause').textContent = state.paused ? t('btn_resume') : t('btn_pause');
     document.getElementById('btnPause').classList.toggle('active', state.paused);
   }
   function centerOnHQ() {
@@ -4711,7 +5708,7 @@
     const setFooterSummary = (c, isHover = false) => {
       if (!sumEl) return;
       const col = c.faction === 'west_alliance' ? '#7dd3fc' : '#f87171';
-      sumEl.innerHTML = `${isHover ? 'Vista previa' : 'Seleccionado'}: <b style="color:${col};">${c.flag} ${c.name}</b> — <span style="color:#fde047;">★ ${c.uniqueLabel}</span>`;
+      sumEl.innerHTML = `${isHover ? t('preview_lbl') : t('selected_lbl')}: <b style="color:${col};">${c.flag} ${cName(c.id)}</b> — <span style="color:#fde047;">★ ${cUniq(c.id)}</span>`;
     };
 
     const buildList = (el, ids, selClass) => {
@@ -4719,22 +5716,23 @@
       el.innerHTML = '';
       for (const id of ids) {
         const c = COUNTRIES[id];
+        const cn = cName(c.id), cu = cUniq(c.id), cd = cDesc(c.id);
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.id = `country_${c.id}`;
         btn.className = 'country-card' + (selectedCountryId === c.id ? ` ${selClass}` : '');
-        btn.title = `${c.uniqueLabel}: ${c.desc}`;
+        btn.title = `${cu}: ${cd}`;
         const spName = getUniqueSprite(c);
         btn.innerHTML = `
           <div class="country-top">
-            <span style="font-weight:900;font-size:13.5px;color:#f8fafc;">${c.flag} ${c.name}</span>
-            <span style="font-size:11px;color:#94a3b8;font-weight:700;">★ Especial</span>
+            <span style="font-weight:900;font-size:13.5px;color:#f8fafc;">${c.flag} ${cn}</span>
+            <span style="font-size:11px;color:#94a3b8;font-weight:700;">${t('special_tag')}</span>
           </div>
           <div class="country-tip">
-            <img src="${assetSrc(spName, 'png')}" alt="${c.uniqueLabel}" />
+            <img src="${assetSrc(spName, 'png')}" alt="${cu}" />
             <div>
-              <div class="country-tip-title">★ ${c.uniqueLabel}</div>
-              <div class="country-tip-body">${c.desc}</div>
+              <div class="country-tip-title">★ ${cu}</div>
+              <div class="country-tip-body">${cd}</div>
             </div>
           </div>
         `;
@@ -4781,8 +5779,7 @@
       const sum = document.getElementById('step2FactionSummary');
       if (sum) {
         const c = getCountryDef(selectedCountryId);
-        const fac = FACTIONS[c.faction];
-        sum.textContent = `${c.flag} ${c.name} (${fac.name}) — ★ ${c.uniqueLabel}`;
+        sum.textContent = `${c.flag} ${cName(c.id)} (${fName(c.faction)}) — ★ ${cUniq(c.id)}`;
         sum.style.color = c.faction === 'red_pact' ? '#f87171' : '#7dd3fc';
       }
       updateSkirmishDescriptions();
@@ -4803,7 +5800,7 @@
       else if (mapFilterCat !== 'all') catOk = m.cat === mapFilterCat;
       if (!catOk) return false;
       if (!q) return true;
-      return m.name.toLowerCase().includes(q) || m.desc.toLowerCase().includes(q) || m.tags.some(t => t.toLowerCase().includes(q));
+      return m.name.toLowerCase().includes(q) || m.desc.toLowerCase().includes(q) || m.tags.some(tg => tg.toLowerCase().includes(q));
     });
   }
 
@@ -4815,7 +5812,7 @@
     if (maps.length === 0) {
       const empty = document.createElement('div');
       empty.style.cssText = 'padding:18px;text-align:center;color:#94a3b8;font-size:12px;';
-      empty.textContent = 'No hay mapas que coincidan con ese filtro.';
+      empty.textContent = t('no_maps');
       list.appendChild(empty);
       return;
     }
@@ -4829,7 +5826,7 @@
           <div style="font-weight:800;font-size:12.5px;color:${m.id === selectedMapId ? '#fde68a' : '#f1f5f9'};" class="truncate">${b.icon} ${String(idx).padStart(2, '0')}. ${m.name}</div>
           <div style="font-size:10.5px;color:#94a3b8;margin-top:2px;" class="truncate">${m.tags.join(' • ')}</div>
         </div>
-        <span class="map-tag" style="color:${m.naval ? '#7dd3fc' : '#cbd5e1'};">${b.name}</span>
+        <span class="map-tag" style="color:${m.naval ? '#7dd3fc' : '#cbd5e1'};">${biomeName(m.biome)}</span>
       `;
       btn.onclick = () => {
         selectedMapId = m.id;
@@ -4849,15 +5846,16 @@
     const tagsEl = document.getElementById('previewMapTags');
     const sumEl = document.getElementById('previewSetupSummary');
     if (nameEl) nameEl.textContent = `${b.icon} ${m.name}`;
-    if (biomeEl) biomeEl.textContent = `Bioma: ${b.name}`;
+    if (biomeEl) biomeEl.textContent = `${t('biome_lbl')}: ${biomeName(m.biome)}`;
     if (descEl) descEl.textContent = m.desc;
     if (tagsEl) {
-      tagsEl.innerHTML = m.tags.map(t => `<span class="map-tag" style="color:#e2e8f0;">${t}</span>`).join('');
+      tagsEl.innerHTML = m.tags.map(tg => `<span class="map-tag" style="color:#e2e8f0;">${tg}</span>`).join('');
     }
     if (sumEl) {
       const c = getCountryDef(selectedCountryId);
-      const dipLbl = selectedPlayerCount === 2 ? '1v1' : (selectedDiplomacy === 'teams' ? (selectedPlayerCount === 4 ? '2v2 Bloques' : '1v2 Bloques') : 'Todos vs Todos');
-      sumEl.textContent = `${c.flag} ${c.name} • ${selectedPlayerCount}J (${dipLbl}) • Mapa ${selectedMapSize} • ${difficulty === 'hard' ? 'Veterano' : 'Normal'} • $${selectedStartCredits}`;
+      const dipLbl = selectedPlayerCount === 2 ? '1v1' : (selectedDiplomacy === 'teams' ? t('dip_teams_short') : t('dip_ffa_short'));
+      const diffLbl = difficulty === 'hard' ? t('diff_hard') : t('diff_normal');
+      sumEl.textContent = `${c.flag} ${cName(c.id)} • ${selectedPlayerCount}P (${dipLbl}) • ${selectedMapSize} • ${diffLbl} • $${selectedStartCredits}`;
     }
 
     const prevCanvas = document.getElementById('mapPreviewCanvas');
@@ -4872,16 +5870,16 @@
     pctx.fillStyle = b.miniLand;
     pctx.fillRect(0, 0, pw, ph);
     for (let r = 0; r < pr; r++) for (let c = 0; c < pc; c++) {
-      const t = topo.grid[r][c];
-      if (t === T_WATER) pctx.fillStyle = b.miniWater;
-      else if (t === T_FORD) pctx.fillStyle = b.miniFord;
-      else if (t === T_HIGH) pctx.fillStyle = b.miniHigh;
-      else if (t === T_RAMP) pctx.fillStyle = '#a3957a';
-      else if (t === T_CLIFF) pctx.fillStyle = b.miniCliff;
-      else if (t === T_CHASM) pctx.fillStyle = '#091416';
-      else if (t === T_BRIDGE) pctx.fillStyle = '#e2e8f0';
-      else if (t === T_ROAD) pctx.fillStyle = b.miniRoad;
-      else if (t === T_ROCK) pctx.fillStyle = '#6e6256';
+      const tile = topo.grid[r][c];
+      if (tile === T_WATER) pctx.fillStyle = b.miniWater;
+      else if (tile === T_FORD) pctx.fillStyle = b.miniFord;
+      else if (tile === T_HIGH) pctx.fillStyle = b.miniHigh;
+      else if (tile === T_RAMP) pctx.fillStyle = '#a3957a';
+      else if (tile === T_CLIFF) pctx.fillStyle = b.miniCliff;
+      else if (tile === T_CHASM) pctx.fillStyle = '#091416';
+      else if (tile === T_BRIDGE) pctx.fillStyle = '#e2e8f0';
+      else if (tile === T_ROAD) pctx.fillStyle = b.miniRoad;
+      else if (tile === T_ROCK) pctx.fillStyle = '#6e6256';
       else if (topo.ore[r][c] > 0) pctx.fillStyle = '#facc15';
       else continue;
       pctx.fillRect(c * sx, r * sy, Math.ceil(sx), Math.ceil(sy));
@@ -4901,24 +5899,85 @@
     const dEl = document.getElementById('diplomacyDesc');
     const diffEl = document.getElementById('diffDesc');
     const r = buildPlayerRoster(selectedCountryId, selectedPlayerCount, selectedDiplomacy);
-    const fmt = (id) => `${COUNTRIES[id].flag} ${COUNTRIES[id].name}`;
+    const fmt = (id) => `${COUNTRIES[id].flag} ${cName(id)}`;
     if (dEl) {
       if (selectedPlayerCount === 2) {
-        dEl.textContent = `Duelo 1 vs 1: ${fmt(r.countries[0])} vs ${fmt(r.countries[1])}.`;
+        dEl.textContent = t('duel_1v1', { a: fmt(r.countries[0]), b: fmt(r.countries[1]) });
       } else if (selectedDiplomacy === 'teams') {
         if (selectedPlayerCount === 4) {
-          dEl.textContent = `🤝 2 vs 2: ${fmt(r.countries[0])} + ${fmt(r.countries[2])} (Aliado IA) vs ${fmt(r.countries[1])} + ${fmt(r.countries[3])}.`;
+          dEl.textContent = t('teams_2v2', { a: fmt(r.countries[0]), ally: fmt(r.countries[2]), e1: fmt(r.countries[1]), e2: fmt(r.countries[3]) });
         } else {
-          dEl.textContent = `🤝 1 vs 2 por Bloques: ${fmt(r.countries[0])} vs alianza ${fmt(r.countries[1])} + ${fmt(r.countries[2])}.`;
+          dEl.textContent = t('teams_1v2', { a: fmt(r.countries[0]), e1: fmt(r.countries[1]), e2: fmt(r.countries[2]) });
         }
       } else {
-        dEl.textContent = `⚔ Todos contra Todos: ${r.countries.map(fmt).join(' vs ')} (cada país pelea por libre).`;
+        dEl.textContent = t('ffa_desc', { list: r.countries.map(fmt).join(' vs ') });
       }
     }
     if (diffEl) {
-      diffEl.textContent = difficulty === 'hard'
-        ? 'Veterano: más presión táctica sobre ti, oleadas más rápidas/grandes y reparación rápida (<90%).'
-        : 'Normal: sin sesgo contra ti; las IAs pelean entre ellas y reparan edificios dañados (<70%).';
+      diffEl.textContent = difficulty === 'hard' ? t('diff_hard_desc') : t('diff_normal_desc');
+    }
+  }
+
+  function applyLanguage(lang) {
+    if (!SUPPORTED_LANGS.includes(lang)) lang = 'es';
+    currentLang = lang;
+    try { if (typeof localStorage !== 'undefined') localStorage.setItem('iron_volt_lang', lang); } catch (_) {}
+    if (typeof document !== 'undefined') {
+      if (document.documentElement) document.documentElement.lang = lang;
+      document.title = t('page_title');
+    }
+
+    // Sync language selector controls (Modal cover pills + In-game top bar dropdown)
+    const topSel = document.getElementById('topLangSelect');
+    if (topSel) topSel.value = lang;
+    document.querySelectorAll('#modalLangBar .lang-pill[data-lang]').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.lang === lang);
+    });
+
+    // Update all static data-i18n and placeholder elements
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const k = el.getAttribute('data-i18n');
+      if (k) el.textContent = t(k);
+    });
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+      const k = el.getAttribute('data-i18n-placeholder');
+      if (k) el.placeholder = t(k);
+    });
+
+    // Sync live stateful toggle buttons & tooltip
+    const btnP = document.getElementById('btnPause');
+    if (btnP) btnP.textContent = state?.paused ? t('btn_resume') : t('btn_pause');
+    const btnF = document.getElementById('btnFog');
+    if (btnF) btnF.textContent = (!state || state.fogEnabled) ? t('btn_fog') : t('btn_visible');
+    const btnM = document.getElementById('btnMusic');
+    if (btnM) btnM.textContent = MUSIC.enabled ? t('btn_music') : t('btn_music_off');
+    const tip = document.getElementById('hoverTooltip');
+    if (tip) tip.textContent = t('hover_default');
+
+    // Sync modal title/subtitle or end-game report
+    if (state?.gameOver) {
+      renderEndGameReport(!!state.lastVictory);
+    } else {
+      const mt = document.getElementById('modalTitle');
+      const ms = document.getElementById('modalSubtitle');
+      if (mt) mt.textContent = t('modal_title');
+      if (ms) ms.textContent = t('modal_sub');
+    }
+
+    // Refresh dynamic panels
+    renderCountryPickers();
+    updateSkirmishDescriptions();
+    const sum2 = document.getElementById('step2FactionSummary');
+    if (sum2) {
+      const c = getCountryDef(selectedCountryId);
+      sum2.textContent = `${c.flag} ${cName(c.id)} (${fName(c.faction)}) — ★ ${cUniq(c.id)}`;
+    }
+    renderMapList();
+    renderMapPreview(selectedMapId);
+    if (state) {
+      renderBuildGrid(true);
+      updatePlacementUI();
+      updateHUD();
     }
   }
 
@@ -4943,6 +6002,15 @@
     if (dipFFA) { dipFFA.onclick = () => { selectedDiplomacy = 'ffa'; syncPickUI(); }; dipTeams.onclick = () => { selectedDiplomacy = 'teams'; syncPickUI(); }; }
     if (dNorm) { dNorm.onclick = () => { difficulty = 'normal'; syncPickUI(); }; dHard.onclick = () => { difficulty = 'hard'; syncPickUI(); }; }
     if (cStd) { cStd.onclick = () => { selectedStartCredits = 2000; syncPickUI(); }; cFast.onclick = () => { selectedStartCredits = 4000; syncPickUI(); }; cRich.onclick = () => { selectedStartCredits = 8000; syncPickUI(); }; }
+
+    // 6-Language Switcher (Modal cover pills + Top HUD dropdown)
+    document.querySelectorAll('#modalLangBar .lang-pill[data-lang]').forEach(btn => {
+      btn.onclick = () => applyLanguage(btn.dataset.lang);
+    });
+    const topLang = document.getElementById('topLangSelect');
+    if (topLang) {
+      topLang.onchange = () => applyLanguage(topLang.value);
+    }
 
     // Wizard navigation buttons & step tabs
     document.getElementById('stepTab1').onclick = () => setWizardStep(1);
@@ -4999,12 +6067,12 @@
     document.getElementById('factionDot').style.background = FACTIONS[state.playerFactionId].color;
     document.getElementById('modalOverlay').classList.add('hidden');
     document.getElementById('pausedBadge').classList.add('hidden');
-    document.getElementById('btnPause').textContent = '⏸ Pausa';
+    document.getElementById('btnPause').textContent = t('btn_pause');
     document.getElementById('btnPause').classList.remove('active');
     resizeCanvas(); centerOnHQ(); renderBuildGrid(true); updatePlacementUI(); updateHUD();
     const mDef = getMapDef(state.mapId);
     const cDef = getCountryDef(state.playerCountryId);
-    showRadio(`${cDef.flag} ${cDef.name} desplegado en ${mDef.name} [${state.mapSize}]. Arma exclusiva: ${cDef.uniqueLabel}.`, 'amber');
+    showRadio(t('r_deploy', { flag: cDef.flag, country: cName(cDef.id), map: mDef.name, sz: state.mapSize, uniq: cUniq(cDef.id) }), 'amber');
     SFX.play('ready');
   }
 
@@ -5017,11 +6085,11 @@
   };
   document.getElementById('btnFog').onclick = () => {
     if (!state) return; state.fogEnabled = !state.fogEnabled;
-    document.getElementById('btnFog').textContent = state.fogEnabled ? '🌫 Niebla' : '☀ Visible';
+    document.getElementById('btnFog').textContent = state.fogEnabled ? t('btn_fog') : t('btn_visible');
   };
   document.getElementById('btnMusic').onclick = () => {
     SFX.init(); MUSIC.enabled = !MUSIC.enabled;
-    const b = document.getElementById('btnMusic'); b.textContent = MUSIC.enabled ? '🎵 Música' : '🔇 Música'; b.classList.toggle('active', MUSIC.enabled);
+    const b = document.getElementById('btnMusic'); b.textContent = MUSIC.enabled ? t('btn_music') : t('btn_music_off'); b.classList.toggle('active', MUSIC.enabled);
   };
   document.getElementById('btnAudio').onclick = () => { SFX.enabled = !SFX.enabled; document.getElementById('btnAudio').textContent = SFX.enabled ? '🔊' : '🔇'; };
   document.getElementById('btnCenterHQ').onclick = () => { if (state) centerOnHQ(); };
@@ -5037,7 +6105,7 @@
   document.getElementById('btnRecon').onclick = () => {
     if (!state) return;
     if (state.playerFactionId === 'west_alliance') {
-      if (state.reconFullMap) showRadio('🛰 Satélite GPS activo: todo el mapa está visible mientras mantengas un Aeródromo.', 'sky');
+      if (state.reconFullMap) showRadio(t('r_sat_info'), 'sky');
       return;
     }
     if (!state.reconReady) return;
@@ -5080,6 +6148,7 @@
   window.addEventListener('resize', resizeCanvas);
   loadAllSprites();
   state = createInitialState();
+  applyLanguage(currentLang);
   resizeCanvas(); centerOnHQ(); renderBuildGrid(true); updateHUD(); render();
   requestAnimationFrame(loop);
 })();
